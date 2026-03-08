@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطبخي — دبلوم الطبخ الاحترافي</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=Tajawal:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bd:#3d1a06;--br:#8B4513;--bm:#A0522D;--bl:#c8824a;
+  --go:#c8a84b;--gl:#f0d080;
+  --cr:#f5f0e8;--cd:#ede6d8;--cm:#faf6ee;
+  --wh:#fff;--ik:#1a1208;--im:#3d2810;--il:#7a5c3a;
+  --gn:#2e7d32;--gb:#e8f5e9;--rd:#c62828;--rb:#ffebee;--bl2:#1565c0;--bb:#e3f2fd;
+  --sw:262px;--hh:60px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--cr);color:var(--ik);font-size:15px;line-height:1.65;overflow-x:hidden}
+
+/* SIDEBAR */
+#sb{position:fixed;top:0;right:0;width:var(--sw);height:100vh;background:var(--bd);display:flex;flex-direction:column;z-index:200;box-shadow:-3px 0 20px rgba(0,0,0,.22);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+#sb.hidden{transform:translateX(var(--sw))}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:199;backdrop-filter:blur(1px)}
+#overlay.on{display:block}
+#tog{width:36px;height:36px;border-radius:9px;background:var(--cm);border:1px solid rgba(139,69,19,.14);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;color:var(--br)}
+#tog:hover{background:var(--cr);border-color:var(--br)}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:11px}
+.sb-logo-icon{font-size:26px}
+.sb-logo-t{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:#fff;line-height:1}
+.sb-logo-s{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.2em;color:var(--go);text-transform:uppercase;margin-top:3px;opacity:.8}
+.sb-nav{flex:1;overflow-y:auto;padding:6px 0}
+.sb-nav::-webkit-scrollbar{width:3px}
+.sb-nav::-webkit-scrollbar-thumb{background:rgba(200,168,75,.22);border-radius:3px}
+.sb-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:rgba(200,168,75,.42);padding:12px 17px 5px}
+.sb-a{display:flex;align-items:center;gap:10px;padding:9px 17px;cursor:pointer;border-right:3px solid transparent;color:rgba(255,255,255,.58);font-size:13.5px;font-weight:500;transition:all .18s}
+.sb-a:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.9);border-right-color:rgba(200,168,75,.32)}
+.sb-a.on{background:rgba(200,168,75,.1);color:var(--gl);border-right-color:var(--go)}
+.sb-a-ic{font-size:14px;width:19px;text-align:center;flex-shrink:0}
+.sb-mod{border-top:1px solid rgba(255,255,255,.04)}
+.sb-mh{display:flex;align-items:center;gap:9px;padding:9px 17px;cursor:pointer;color:rgba(255,255,255,.5);font-size:13px;transition:all .18s}
+.sb-mh:hover{color:rgba(255,255,255,.78);background:rgba(255,255,255,.03)}
+.sb-mh.op{color:var(--gl)}
+.sb-mn{font-family:'Space Mono',monospace;font-size:9px;color:var(--go);opacity:.52;width:17px;flex-shrink:0}
+.sb-mh.op .sb-mn{opacity:1}
+.sb-ma{margin-right:auto;font-size:9px;opacity:.42;transition:transform .2s}
+.sb-mh.op .sb-ma{transform:rotate(180deg);opacity:1}
+.sb-mb{display:none}
+.sb-mb.op{display:block}
+.sb-ls{display:flex;align-items:center;gap:8px;padding:7px 17px 7px 38px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.38);transition:all .18s}
+.sb-ls:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.03)}
+.sb-ls.on{color:var(--go)}
+.sb-ls.dn{color:rgba(255,255,255,.28)}
+.sb-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.16);flex-shrink:0}
+.sb-ls.on .sb-dot{background:var(--go)}
+.sb-ls.dn .sb-dot{background:var(--gn)}
+.sb-ft{padding:13px 17px;border-top:1px solid rgba(255,255,255,.07)}
+.sb-pl{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:8px;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px}
+.sb-pt{height:4px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+.sb-pf{height:100%;background:linear-gradient(90deg,var(--bl),var(--go));border-radius:100px;transition:width .6s ease}
+
+/* MAIN */
+#main{margin-right:var(--sw);min-height:100vh;display:flex;flex-direction:column;transition:margin-right .35s cubic-bezier(.4,0,.2,1)}
+#main.full{margin-right:0}
+#topbar{height:var(--hh);background:var(--wh);border-bottom:1px solid rgba(139,69,19,.1);display:flex;align-items:center;padding:0 26px;gap:13px;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+#tb-bc{flex:1;font-size:13px;color:var(--il)}
+#tb-bc span{color:var(--br);font-weight:700}
+.tb-s{display:flex;align-items:center;gap:8px;background:var(--cm);border:1px solid rgba(139,69,19,.11);border-radius:100px;padding:7px 15px;min-width:200px;transition:border-color .2s}
+.tb-s:focus-within{border-color:var(--br)}
+.tb-s input{border:none;background:transparent;font-family:'Tajawal',sans-serif;font-size:13px;color:var(--ik);outline:none;flex:1;text-align:right}
+.tb-s input::placeholder{color:var(--il)}
+#content{flex:1;padding:26px 30px;max-width:900px}
+
+/* SHARED */
+.hero{border-radius:17px;padding:34px 42px;position:relative;overflow:hidden;margin-bottom:26px}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.03'%3E%3Cpath d='M50 50v-10h-5v10h-10v5h10v10h5v-10h10v-5h-10z'/%3E%3C/g%3E%3C/svg%3E")}
+.hi{position:relative}
+.hbadge{display:inline-block;background:rgba(200,168,75,.17);border:1px solid rgba(200,168,75,.33);color:var(--go);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;padding:5px 13px;border-radius:100px;margin-bottom:13px}
+.htitle{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:8px}
+.hsub{font-size:14px;color:rgba(255,235,190,.8);margin-bottom:22px;max-width:450px}
+.hstats{display:flex;gap:22px}
+.hs-n{font-family:'Playfair Display',serif;font-size:27px;font-weight:700;color:var(--gl);line-height:1}
+.hs-l{font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.36);margin-top:2px}
+.stl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--br);margin-bottom:13px;display:flex;align-items:center;gap:10px}
+.stl::after{content:'';flex:1;height:1px;background:rgba(139,69,19,.12)}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:26px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:26px}
+.card{background:var(--wh);border:1px solid rgba(139,69,19,.1);border-radius:13px;padding:19px;cursor:pointer;transition:all .22s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(139,69,19,.09);border-color:rgba(139,69,19,.22)}
+.c-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:11px}
+.c-em{font-size:25px}
+.c-nm{font-family:'Space Mono',monospace;font-size:8px;color:var(--il);letter-spacing:.14em;background:var(--cm);padding:3px 7px;border-radius:100px}
+.c-ti{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:700;color:var(--ik);margin-bottom:3px}
+.c-su{font-size:12px;color:var(--il);margin-bottom:11px}
+.c-bt{height:3px;background:var(--cd);border-radius:100px;overflow:hidden;margin-bottom:7px}
+.c-bf{height:100%;border-radius:100px;transition:width .8s ease}
+.c-ft{display:flex;align-items:center;justify-content:space-between}
+.c-ct{font-size:11px;color:var(--il)}
+.badge{font-family:'Space Mono',monospace;font-size:9px;padding:3px 8px;border-radius:100px;letter-spacing:.08em}
+.badge.new{background:rgba(200,168,75,.1);color:var(--br);border:1px solid rgba(200,168,75,.2)}
+.badge.wip{background:var(--bb);color:var(--bl2);border:1px solid rgba(21,101,192,.18)}
+.badge.done{background:var(--gb);color:var(--gn);border:1px solid rgba(46,125,50,.18)}
+.qa{background:var(--wh);border:1px solid rgba(139,69,19,.1);border-radius:12px;padding:17px;cursor:pointer;transition:all .2s;text-align:center}
+.qa:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(139,69,19,.08);border-color:rgba(139,69,19,.2)}
+.qa-ic{font-size:25px;margin-bottom:7px}
+.qa-ti{font-size:13px;font-weight:700;color:var(--ik);margin-bottom:3px}
+.qa-su{font-size:11px;color:var(--il)}
+
+/* LESSON */
+.l-hd{border-radius:15px;padding:24px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+.l-hd::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/svg%3E")}
+.l-hi{position:relative;display:flex;align-items:flex-start;gap:13px}
+.l-em{font-size:40px;line-height:1;flex-shrink:0}
+.l-nm{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+.l-ti{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:#fff;line-height:1.1}
+.l-su{font-size:13px;margin-top:4px;opacity:.82}
+.l-tgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;position:relative}
+.tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.88);padding:2px 10px;border-radius:100px;font-size:10px;font-family:'IBM Plex Mono',monospace}
+.l-body{background:var(--wh);border-radius:13px;padding:24px;border:1px solid rgba(139,69,19,.07)}
+
+/* LESSON CONTENT ELEMENTS */
+.ls{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--br);margin:19px 0 10px;display:flex;align-items:center;gap:10px}
+.ls::after{content:'';flex:1;height:1px;background:rgba(139,69,19,.12)}
+.ls:first-child{margin-top:0}
+.def{background:var(--cm);border:1px solid rgba(139,69,19,.08);border-right:3px solid var(--br);border-radius:8px;padding:12px 15px;font-size:13.5px;line-height:1.75}
+.fr{font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--br);color:#fff;padding:1px 6px;border-radius:3px}
+.pr{font-family:'IBM Plex Mono',monospace;font-size:10.5px;background:rgba(200,168,75,.12);color:var(--bd);padding:1px 6px;border-radius:3px;border:1px solid rgba(200,168,75,.3)}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vc{background:var(--cm);border:1px solid rgba(139,69,19,.08);border-radius:9px;padding:10px 12px}
+.vc-fr{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--br)}
+.vc-pr{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--go);background:rgba(200,168,75,.1);padding:1px 5px;border-radius:3px;margin-top:3px;display:inline-block;border:1px solid rgba(200,168,75,.2)}
+.vc-ar{font-size:13.5px;font-weight:700;color:var(--ik);margin-top:4px}
+.vc-desc{font-size:11px;color:var(--il);margin-top:3px;line-height:1.4}
+.tw{border:1px solid rgba(139,69,19,.1);border-radius:10px;overflow:hidden;margin:2px 0}
+.tw-hd{background:linear-gradient(135deg,var(--bd),var(--br));padding:11px 17px}
+.tw-hd-t{font-family:'Playfair Display',serif;font-size:14.5px;font-weight:700;color:#fff}
+.tw-hd-s{font-family:'IBM Plex Mono',monospace;font-size:8px;color:rgba(255,200,100,.62);letter-spacing:.1em;margin-top:2px}
+.tw-meta{display:flex;gap:18px;padding:7px 17px;background:var(--cm);border-bottom:1px solid rgba(139,69,19,.09)}
+.twm-l{font-family:'Space Mono',monospace;font-size:7.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--il)}
+.twm-v{font-size:12px;font-weight:700;color:var(--br)}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{background:var(--bd);color:#fff;padding:8px 12px;text-align:right;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+table.t td{padding:8px 12px;border-bottom:1px solid rgba(139,69,19,.07);vertical-align:top}
+table.t tr:nth-child(even) td{background:var(--cm)}
+table.t tr:last-child td{border-bottom:none}
+table.t .b{font-weight:700}
+table.t .q{font-family:'IBM Plex Mono',monospace;color:var(--br);font-size:11px}
+table.t .r{color:var(--il);font-size:11.5px}
+.tw-nt{background:var(--cm);border-top:1px solid rgba(139,69,19,.09);padding:8px 17px;font-size:12px;color:var(--im)}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:12px;background:var(--cm);border-radius:9px;padding:10px 14px;border:1px solid rgba(139,69,19,.06)}
+.sn{width:28px;height:28px;background:linear-gradient(135deg,var(--bd),var(--br));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:#fff;flex-shrink:0;font-weight:700}
+.sn.g{background:linear-gradient(135deg,#a07010,#d4a820)}
+.sn.r{background:linear-gradient(135deg,#7f0000,#c62828)}
+.s-fr{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--br);margin-bottom:2px}
+.s-ti{font-size:13.5px;font-weight:700;color:var(--ik)}
+.s-de{font-size:12px;color:var(--il);line-height:1.55;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.note{background:linear-gradient(135deg,#fff9ee,#fff5e0);border:1px solid rgba(139,69,19,.12);border-right:3px solid var(--go);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--im);line-height:1.65;margin-top:12px}
+.note.gr{background:var(--gb);border-right-color:var(--gn);color:#1b5e20}
+.note.bl{background:var(--bb);border-right-color:var(--bl2);color:#0d47a1}
+.note.re{background:var(--rb);border-right-color:var(--rd);color:#7f0000}
+.errs{display:flex;flex-direction:column;gap:7px}
+.err{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:9px;background:var(--wh);border:1px solid rgba(198,40,40,.09);border-radius:9px;padding:9px 12px;align-items:center}
+.e-w{font-size:12px;font-weight:700;color:var(--rd)}
+.e-y{font-size:11px;color:var(--il);line-height:1.4}
+.e-f{font-size:11px;font-weight:700;color:var(--gn);background:var(--gb);padding:4px 8px;border-radius:6px;text-align:center}
+.exams{display:flex;flex-direction:column;gap:8px}
+.exam{background:var(--wh);border:1px solid rgba(139,69,19,.09);border-radius:9px;padding:12px 16px}
+.eq{font-size:13px;font-weight:700;color:var(--ik);margin-bottom:6px}
+.eq::before{content:'Q : ';font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--br)}
+.ea{font-size:12px;color:var(--il);line-height:1.65;padding-right:12px;border-right:2px solid var(--go)}
+.kw{background:linear-gradient(135deg,#2a1a00,#6b4a10);border-radius:10px;padding:14px 18px;margin-top:16px}
+.kw-l{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,220,120,.55);margin-bottom:8px}
+.kw-ls{display:flex;flex-wrap:wrap;gap:6px}
+.kw-i{font-family:'IBM Plex Mono',monospace;font-size:10.5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:rgba(255,240,200,.82);padding:3px 10px;border-radius:100px}
+.ratio{display:flex;border-radius:10px;overflow:hidden;border:1px solid rgba(139,69,19,.12)}
+.rp{padding:15px;text-align:center}
+.rn{font-family:'Playfair Display',serif;font-size:34px;font-weight:900}
+.rl{font-size:10.5px;margin-top:3px}
+.rs{width:2px;background:rgba(139,69,19,.1)}
+.l-nav{display:flex;justify-content:space-between;margin-top:20px;gap:9px}
+.ln{display:flex;align-items:center;gap:7px;padding:10px 18px;border-radius:10px;border:1px solid rgba(139,69,19,.14);background:var(--wh);cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13.5px;font-weight:600;color:var(--br);transition:all .2s}
+.ln:hover{background:var(--cr);border-color:var(--br)}
+.ln.p{background:linear-gradient(135deg,var(--bd),var(--br));color:#fff;border-color:transparent}
+.ln.p:hover{opacity:.9}
+
+/* SEARCH */
+.s-bar{display:flex;align-items:center;gap:11px;background:var(--wh);border:2px solid rgba(139,69,19,.13);border-radius:12px;padding:12px 17px;margin-bottom:16px;transition:border-color .2s}
+.s-bar:focus-within{border-color:var(--br)}
+.s-bar input{flex:1;border:none;background:transparent;font-family:'Tajawal',sans-serif;font-size:16px;color:var(--ik);outline:none;text-align:right}
+.s-bar input::placeholder{color:rgba(139,69,19,.26)}
+.vlist{display:flex;flex-direction:column;gap:7px}
+.vr{background:var(--wh);border:1px solid rgba(139,69,19,.08);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:13px;transition:all .18s}
+.vr:hover{border-color:rgba(139,69,19,.2);box-shadow:0 4px 10px rgba(139,69,19,.06)}
+.vr-fr{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--br);min-width:130px}
+.vr-pr{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--go);background:rgba(200,168,75,.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(200,168,75,.2);white-space:nowrap}
+.vr-ar{font-size:14px;font-weight:700;color:var(--ik);flex:1}
+.vr-de{font-size:11.5px;color:var(--il);flex:2}
+.vr-m{font-family:'Space Mono',monospace;font-size:8.5px;color:var(--il);background:var(--cm);padding:2px 7px;border-radius:100px;white-space:nowrap}
+50%{opacity:.5}}
+.ap-ic{font-size:22px;flex-shrink:0}
+/* QUIZ */
+.q-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.qm{background:var(--wh);border:1px solid rgba(139,69,19,.1);border-radius:12px;padding:18px;cursor:pointer;transition:all .22s}
+.qm:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(139,69,19,.09)}
+.qm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.qm-em{font-size:24px}
+.qm-nm{font-family:'Space Mono',monospace;font-size:8px;color:var(--il);background:var(--cm);padding:3px 7px;border-radius:100px}
+.qm-na{font-family:'Playfair Display',serif;font-size:14.5px;font-weight:700;color:var(--ik)}
+.qm-su{font-size:11px;color:var(--il);margin-top:2px}
+.qm-bs{font-family:'Space Mono',monospace;font-size:9px;color:var(--gn);margin-top:7px}
+.q-hd{background:var(--wh);border:1px solid rgba(139,69,19,.1);border-radius:12px;padding:17px 20px;margin-bottom:16px;display:flex;align-items:center;gap:13px}
+.qh-i{flex:1}
+.qh-t{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ik)}
+.qh-s{font-size:12px;color:var(--il);margin-top:2px}
+.qh-p{display:flex;align-items:center;gap:9px}
+.qh-pt{width:100px;height:5px;background:var(--cd);border-radius:100px;overflow:hidden}
+.qh-pf{height:100%;background:linear-gradient(90deg,var(--br),var(--go));border-radius:100px;transition:width .4s}
+.qh-c{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--il);white-space:nowrap}
+.q-card{background:var(--wh);border:1px solid rgba(139,69,19,.1);border-radius:14px;padding:28px;margin-bottom:13px}
+.q-nl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--br);opacity:.62;margin-bottom:10px}
+.q-txt{font-size:16.5px;font-weight:700;color:var(--ik);margin-bottom:20px;line-height:1.5}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.qo{display:flex;align-items:center;gap:12px;background:var(--cm);border:2px solid rgba(139,69,19,.09);border-radius:9px;padding:12px 16px;cursor:pointer;transition:all .18s;font-size:13.5px;color:var(--ik);font-weight:500}
+.qo:hover{border-color:var(--br);background:var(--cr)}
+.qo.sl{border-color:var(--br);background:rgba(139,69,19,.05)}
+.qo.ok{border-color:var(--gn);background:var(--gb);color:var(--gn)}
+.qo.no{border-color:var(--rd);background:var(--rb);color:var(--rd)}
+.ql{width:26px;height:26px;border-radius:50%;background:rgba(139,69,19,.1);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;flex-shrink:0;transition:all .18s}
+.qo.sl .ql{background:var(--br);color:#fff}
+.qo.ok .ql{background:var(--gn);color:#fff}
+.qo.no .ql{background:var(--rd);color:#fff}
+.q-fb{border-radius:8px;padding:12px 16px;font-size:12.5px;line-height:1.6;margin-top:12px;display:none}
+.q-fb.ok{background:var(--gb);color:#1b5e20;border:1px solid rgba(46,125,50,.18);display:block}
+.q-fb.no{background:var(--rb);color:#7f0000;border:1px solid rgba(198,40,40,.18);display:block}
+.q-acts{display:flex;gap:9px;margin-top:13px}
+.qb{padding:10px 20px;border-radius:9px;border:none;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13.5px;font-weight:700;transition:all .2s}
+.qb.p{background:linear-gradient(135deg,var(--bd),var(--br));color:#fff}
+.qb.p:hover{opacity:.9;transform:translateY(-1px)}
+.qb.s{background:var(--wh);border:1px solid rgba(139,69,19,.2);color:var(--br)}
+.qb.s:hover{background:var(--cr)}
+.qb:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.q-res{text-align:center;padding:44px 26px;background:var(--wh);border-radius:14px;border:1px solid rgba(139,69,19,.1)}
+.qr-em{font-size:58px;margin-bottom:13px}
+.qr-t{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--ik);margin-bottom:5px}
+.qr-s{font-family:'Space Mono',monospace;font-size:44px;font-weight:700;color:var(--br);margin:13px 0}
+.qr-sub{font-size:13.5px;color:var(--il);margin-bottom:22px}
+.qr-ac{display:flex;justify-content:center;gap:10px}
+
+/* PROGRESS */
+.pg-st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.pgsc{background:var(--wh);border:1px solid rgba(139,69,19,.1);border-radius:12px;padding:19px;text-align:center}
+.pgsc-n{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--br)}
+.pgsc-l{font-family:'Space Mono',monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--il);margin-top:4px}
+.pg-ml{display:flex;flex-direction:column;gap:10px}
+.pgm{background:var(--wh);border:1px solid rgba(139,69,19,.08);border-radius:11px;padding:16px 19px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:all .2s}
+.pgm:hover{border-color:rgba(139,69,19,.2)}
+.pgm-em{font-size:21px;flex-shrink:0}
+.pgm-i{flex:1}
+.pgm-t{font-size:14px;font-weight:700;color:var(--ik);margin-bottom:5px}
+.pgm-tr{height:4px;background:var(--cd);border-radius:100px;overflow:hidden}
+.pgm-f{height:100%;border-radius:100px;transition:width 1s ease}
+.pgm-m{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;color:var(--il)}
+.pgm-p{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--br);min-width:36px;text-align:left}
+
+/* ANIM */
+@keyframes fu{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fu .36s ease forwards}
+.fu1{animation-delay:.05s;opacity:0}
+.fu2{animation-delay:.1s;opacity:0}
+.fu3{animation-delay:.15s;opacity:0}
+.page{display:none}
+.page.on{display:block}
+
+/* ══ AUDIO PLAYER v2 ══ */
+#ap{background:linear-gradient(135deg,#1a0a00,#3d1a06);border-radius:14px;padding:14px 18px;margin-bottom:18px;display:none;direction:rtl}
+#ap.on{display:block}
+.ap-row1{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ap-icon{font-size:20px;flex-shrink:0}
+.ap-title{flex:1;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff;line-height:1.2}
+.ap-status{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding:2px 8px;border-radius:100px;flex-shrink:0}
+.ap-status.idle{color:rgba(200,168,75,.6);background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.15)}
+.ap-status.playing{color:#fff;background:rgba(200,168,75,.25);border:1px solid rgba(200,168,75,.4);animation:apblink 1.2s infinite}
+.ap-status.loading{color:rgba(255,255,255,.45);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+@keyframes apblink{0%,100%{opacity:1}50%{opacity:.5}}
+.ap-track{height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-bottom:10px;cursor:pointer}
+.ap-fill{height:100%;background:linear-gradient(90deg,var(--bl),var(--go));border-radius:2px;width:0%;transition:width .35s ease}
+.ap-ctrls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ap-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 13px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.7);transition:all .18s;white-space:nowrap}
+.ap-btn:hover:not(:disabled){background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.25)}
+.ap-btn:disabled{opacity:.25;cursor:not-allowed}
+.ap-btn.main{background:linear-gradient(135deg,var(--bl),var(--go));border-color:transparent;color:#fff;padding:7px 18px;font-size:13.5px}
+.ap-btn.main:hover{opacity:.88}
+.ap-counter{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);margin-right:auto}
+.ap-txt{font-size:13px;color:rgba(255,235,190,.8);line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);min-height:24px;font-style:italic}
+
+
+.speak-btn{background:none;border:1px solid rgba(139,69,19,.2);border-radius:100px;width:28px;height:28px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s;color:var(--br)}
+.speak-btn:hover{background:var(--cr);border-color:var(--br)}
+.speak-btn.speaking{background:rgba(200,168,75,.15);border-color:var(--go);animation:spkpulse .8s infinite}
+@keyframes spkpulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+</style>
+</head>
+<body>
+<aside id="sb">
+  <div class="sb-logo">
+    <span class="sb-logo-icon">🍳</span>
+    <div><div class="sb-logo-t">مطبخي</div><div class="sb-logo-s">Diplôme · Cuisine Pro</div></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-lbl">التنقل</div>
+    <div class="sb-a on" id="nav-home" onclick="gP('home')"><span class="sb-a-ic">🏠</span>الرئيسية</div>
+    <div class="sb-a" id="nav-progress" onclick="gP('progress')"><span class="sb-a-ic">📈</span>تقدمي</div>
+    <div class="sb-a" id="nav-search" onclick="gP('search')"><span class="sb-a-ic">🔍</span>المصطلحات</div>
+    <div class="sb-a" id="nav-quiz" onclick="gP('quiz')"><span class="sb-a-ic">🧠</span>Quiz</div>
+    <div class="sb-lbl" style="margin-top:5px">الدروس</div>
+    <div id="sb-mods"></div>
+  </nav>
+  <div class="sb-ft">
+    <div class="sb-pl"><span>التقدم</span><span id="sb-pct">0%</span></div>
+    <div class="sb-pt"><div class="sb-pf" id="sb-bar" style="width:0%"></div></div>
+  </div>
+</aside>
+
+<div id="overlay" onclick="togSB()"></div>
+<main id="main">
+  <div id="topbar">
+    <button id="tog" onclick="togSB()" title="القائمة">☰</button>
+    <div id="tb-bc">🏠 <span>الرئيسية</span></div>
+    <div class="tb-s">
+      <span>🔍</span>
+      <input type="text" placeholder="ابحث في المصطلحات..." id="tb-si" oninput="tbS(this.value)">
+    </div>
+  </div>
+  <div id="content">
+
+    <!-- HOME -->
+    <div id="page-home" class="page on">
+      <div class="hero fu" style="background:linear-gradient(135deg,#3d1a06,#8B4513,#c8824a)">
+        <div class="hi">
+          <div class="hbadge">منصة دراسة شخصية</div>
+          <div class="htitle">أهلاً في مطبخي 👨‍🍳</div>
+          <div class="hsub">كل محتوى دبلوم الطبخ الاحترافي — دروس، مصطلحات، Quiz، وتتبع التقدم</div>
+          <div class="hstats">
+            <div><div class="hs-n">6</div><div class="hs-l">Modules</div></div>
+            <div><div class="hs-n" id="h-tl">—</div><div class="hs-l">درس</div></div>
+            <div><div class="hs-n">60+</div><div class="hs-l">مصطلح</div></div>
+            <div><div class="hs-n">6</div><div class="hs-l">Quiz</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="stl fu fu1">ابدأ من هنا</div>
+      <div class="g3 fu fu1">
+        <div class="qa" onclick="gL(1,0)"><div class="qa-ic">📖</div><div class="qa-ti">أول درس</div><div class="qa-su">Module 01 · السلطات</div></div>
+        <div class="qa" onclick="gP('quiz')"><div class="qa-ic">🧠</div><div class="qa-ti">Quiz تفاعلي</div><div class="qa-su">اختبر معلوماتك</div></div>
+        <div class="qa" onclick="gP('search')"><div class="qa-ic">🔍</div><div class="qa-ti">المصطلحات</div><div class="qa-su">60+ مصطلح فرنسي</div></div>
+      </div>
+      <div class="stl fu fu2">الـ 6 Modules</div>
+      <div class="g2 fu fu2" id="home-cards"></div>
+    </div>
+
+    <!-- LESSON -->
+    <div id="page-lesson" class="page">
+      <div class="l-hd fu" id="l-hd"></div>
+      <div id="ap"></div>
+      <div class="l-body fu fu1" id="l-body"></div>
+      <div class="l-nav fu fu2" id="l-nav"></div>
+    </div>
+
+    <!-- SEARCH -->
+    <div id="page-search" class="page">
+      <div class="hero fu" style="background:linear-gradient(135deg,#1a2a50,#2563a8,#5090d8)">
+        <div class="hi"><div class="hbadge">Vocabulaire</div><div class="htitle" style="font-size:26px">المصطلحات 🔍</div><div class="hsub">60+ مصطلح مع النطق والمعنى</div></div>
+      </div>
+      <div class="s-bar fu fu1">
+        <span style="font-size:18px;color:var(--br);opacity:.5">🔍</span>
+        <input type="text" id="s-in" placeholder="ابحث بالفرنسية أو العربية..." oninput="fV(this.value)">
+      </div>
+      <div class="vlist fu fu2" id="s-res"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="page-quiz" class="page">
+      <div class="hero fu" style="background:linear-gradient(135deg,#1a1a3a,#3a1a5a,#6a3a9a)">
+        <div class="hi"><div class="hbadge">Évaluation</div><div class="htitle" style="font-size:26px">Quiz تفاعلي 🧠</div><div class="hsub">10 أسئلة لكل Module</div></div>
+      </div>
+      <div id="q-sel" class="fu fu1"></div>
+      <div id="q-act" style="display:none">
+        <div class="q-hd"><div class="qh-i"><div class="qh-t" id="qt-t"></div><div class="qh-s" id="qt-s"></div></div>
+        <div class="qh-p"><div class="qh-pt"><div class="qh-pf" id="qt-pf" style="width:10%"></div></div><div class="qh-c" id="qt-c">1/10</div></div></div>
+        <div class="q-card" id="q-cd"></div>
+        <div class="q-acts">
+          <button class="qb p" id="q-sub" onclick="subA()" disabled>تأكيد</button>
+          <button class="qb s" id="q-nxt" onclick="nxtQ()" style="display:none">التالي →</button>
+        </div>
+      </div>
+      <div class="q-res" id="q-res" style="display:none"></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="page-progress" class="page">
+      <div class="hero fu" style="background:linear-gradient(135deg,#0d1a2e,#1a3050,#2a5080)">
+        <div class="hi"><div class="hbadge">Progression</div><div class="htitle" style="font-size:26px">تقدمي 📈</div><div class="hsub">تتبع رحلتك في دبلوم الطبخ</div></div>
+      </div>
+      <div class="pg-st fu fu1">
+        <div class="pgsc"><div class="pgsc-n" id="pg-d">0</div><div class="pgsc-l">دروس منجزة</div></div>
+        <div class="pgsc"><div class="pgsc-n" id="pg-a">—</div><div class="pgsc-l">متوسط Quiz</div></div>
+        <div class="pgsc"><div class="pgsc-n" id="pg-p">0%</div><div class="pgsc-l">التقدم الكلي</div></div>
+      </div>
+      <div class="stl fu fu2">التفصيل</div>
+      <div class="pg-ml fu fu2" id="pg-list"></div>
+      <div style="margin-top:22px" class="fu fu3" id="reset-box">
+        <div style="background:var(--wh);border:1px solid rgba(139,69,19,.1);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--ik)">🗑️ إعادة ضبط التقدم</div>
+            <div style="font-size:12px;color:var(--il);margin-top:2px">يمسح كل الدروس المنجزة + نتائج Quiz</div>
+          </div>
+          <div id="reset-confirm" style="display:flex;gap:8px">
+            <button onclick="showResetConfirm()" style="background:var(--rb);border:1px solid rgba(198,40,40,.2);color:var(--rd);font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;padding:8px 18px;border-radius:8px;cursor:pointer">إعادة ضبط</button>
+          </div>
+          <div id="reset-ask" style="display:none;gap:8px;align-items:center">
+            <span style="font-size:13px;color:var(--rd);font-weight:700">واش متأكد؟</span>
+            <button onclick="doReset()" style="background:var(--rd);border:none;color:#fff;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;padding:8px 16px;border-radius:8px;cursor:pointer">نعم، امسح</button>
+            <button onclick="cancelReset()" style="background:var(--cm);border:1px solid rgba(139,69,19,.15);color:var(--ik);font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;padding:8px 16px;border-radius:8px;cursor:pointer">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+<script>
+// ══ DATA: MODULES ══
+const M={
+  1:{n:'المقبلات والسلطات',f:'Entrées & Salades',e:'🥗',c:'#2e7d45'},
+  2:{n:'الحساء',f:'Les Potages',e:'🍜',c:'#1565c0'},
+  3:{n:'الصلصات',f:'Les Sauces',e:'🥣',c:'#6b2d8b'},
+  4:{n:'الأطباق الرئيسية',f:'Plats Principaux',e:'🥩',c:'#a04020'},
+  5:{n:'المرافقات',f:'Les Garnitures',e:'🌽',c:'#2e6b2e'},
+  6:{n:'العجائن',f:'Les Pâtes',e:'🥐',c:'#8b6010'}
+};
+
+// ══ DATA: LESSONS ══
+const L={};
+
+L[1]=[
+{t:'Les Salades Classiques',s:'السلطات الكلاسيكية',tg:['César','Chef','Niçoise','Macédoine'],
+g:'linear-gradient(135deg,#1a3a20,#2e7d45)',sc:'rgba(180,255,200,.85)',
+h:`<div class="ls">المصطلحات</div>
+<div class="vg">
+<div class="vc"><div class="vc-fr">Entrée</div><div class="vc-pr">"أونتري"</div><div class="vc-ar">المقبل</div><div class="vc-desc">الطبق قبل الرئيسي</div></div>
+<div class="vc"><div class="vc-fr">Vinaigrette</div><div class="vc-pr">"فينيغريت"</div><div class="vc-ar">صوص خل + زيت</div><div class="vc-desc">نسبة 3:1</div></div>
+<div class="vc"><div class="vc-fr">Croûton</div><div class="vc-pr">"كروتون"</div><div class="vc-ar">خبز محمص</div><div class="vc-desc">مكعبات بالزبدة</div></div>
+<div class="vc"><div class="vc-fr">Anchois</div><div class="vc-pr">"أونشوا"</div><div class="vc-ar">الأنشوفة</div><div class="vc-desc">سمك مملح — Umami</div></div>
+<div class="vc"><div class="vc-fr">Parmesan</div><div class="vc-pr">"بارميزان"</div><div class="vc-ar">جبن مبشور</div><div class="vc-desc">إيطالي — نكهة قوية</div></div>
+<div class="vc"><div class="vc-fr">Câpre</div><div class="vc-pr">"كابر"</div><div class="vc-ar">الكبار</div><div class="vc-desc">حامض + مالح</div></div>
+</div>
+<div class="ls">Salade César</div>
+<div class="two">
+<div class="tw"><table class="t"><tr><th>مكون</th><th>كمية</th><th>إعداد</th></tr>
+<tr><td class="b">خس روماني</td><td class="q">2 رأس</td><td class="r">مقطع يدوياً</td></tr>
+<tr><td class="b">صدر دجاج</td><td class="q">400g</td><td class="r">مشوي + شرائح</td></tr>
+<tr><td class="b">Croûtons</td><td class="q">80g</td><td class="r">محمص بالزبدة</td></tr>
+<tr><td class="b">بارميزان</td><td class="q">60g</td><td class="r">مبشور فوق</td></tr>
+<tr><td class="b">طماطم كرزية</td><td class="q">12 حبة</td><td class="r">نصفين</td></tr>
+</table></div>
+<div class="tw"><table class="t"><tr><th>صوص سيزر</th><th>كمية</th><th>دور</th></tr>
+<tr><td class="b">مايونيز</td><td class="q">3 م.ك</td><td class="r">القاعدة</td></tr>
+<tr><td class="b">زيت زيتون</td><td class="q">2 م.ك</td><td class="r">نعومة</td></tr>
+<tr><td class="b">Moutarde</td><td class="q">1 م.ص</td><td class="r">استحلاب</td></tr>
+<tr><td class="b">أنشوفة ⭐</td><td class="q">3 قطع</td><td class="r">عمق النكهة</td></tr>
+<tr><td class="b">عصير ليمون</td><td class="q">½ حبة</td><td class="r">حموضة</td></tr>
+<tr><td class="b">ثوم</td><td class="q">1 فص</td><td class="r">نكهة</td></tr>
+</table></div></div>
+<div class="note gr">💡 السر: الأنشوفة في الصوص ما كتبانش — لكن هي اللي كتعطي العمق الحقيقي للسيزر.</div>
+<div class="ls">Salade de Chef</div>
+<div class="tw"><table class="t"><tr><th>مكون</th><th>كمية</th><th>تقطيع</th></tr>
+<tr><td class="b">بطاطا مطهية</td><td class="q">150g</td><td class="r">Mirepoix</td></tr>
+<tr><td class="b">جزر مسلوق</td><td class="q">1 حبة</td><td class="r">Brunoise</td></tr>
+<tr><td class="b">خيار</td><td class="q">½ حبة</td><td class="r">Rondelles</td></tr>
+<tr><td class="b">شمندر مطهي</td><td class="q">1 حبة</td><td class="r">Mirepoix</td></tr>
+<tr><td class="b">أنشوفة</td><td class="q">4 قطع</td><td class="r">تزيين</td></tr>
+<tr><td class="b">بيض مسلوق</td><td class="q">2 حبة</td><td class="r">أرباع</td></tr>
+<tr><td class="b">Câpre</td><td class="q">1 م.ك</td><td class="r">كاملة</td></tr>
+</table></div>
+<div class="note">🎨 سلطة الشيف تُقدم مرتبة لا مخلوطة — كل مكون في مكانه. الصوص Vinaigrette جانباً.</div>
+<div class="ls">Niçoise & Macédoine</div>
+<div class="two">
+<div class="tw"><div class="tw-hd"><div class="tw-hd-t">Niçoise <span class="vc-pr">"نيصواز"</span></div><div class="tw-hd-s">من مدينة Nice</div></div>
+<table class="t">
+<tr><td class="b">تونة</td><td class="q">150g</td></tr>
+<tr><td class="b">فاصوليا خضراء</td><td class="q">100g</td></tr>
+<tr><td class="b">طماطم</td><td class="q">2 حبة</td></tr>
+<tr><td class="b">بيض مسلوق</td><td class="q">2 حبة</td></tr>
+<tr><td class="b">زيتون أسود</td><td class="q">50g</td></tr>
+<tr><td class="b">أنشوفة</td><td class="q">4 قطع</td></tr>
+</table></div>
+<div class="tw"><div class="tw-hd"><div class="tw-hd-t">Macédoine <span class="vc-pr">"ماسيدوان"</span></div></div>
+<table class="t">
+<tr><td class="b">جزر مسلوق</td><td class="r">مكعبات 5mm</td></tr>
+<tr><td class="b">فاصوليا خضراء</td><td class="r">تقطيع 5mm</td></tr>
+<tr><td class="b">بازلاء</td><td class="r">كاملة</td></tr>
+<tr><td class="b">ذرة</td><td class="r">حبوب</td></tr>
+</table>
+<div class="tw-nt">صوص: مايونيز خفيف</div></div>
+</div>`},
+
+{t:'Vinaigrette & Technique',s:'القاعدة الذهبية 3:1 + أنواع الصوص',tg:['Vinaigrette','Émulsion','Moutarde','Osmose'],
+g:'linear-gradient(135deg,#1a3050,#2563a8)',sc:'rgba(180,220,255,.85)',
+h:`<div class="ls">القاعدة الذهبية</div>
+<div class="ratio">
+<div class="rp" style="background:linear-gradient(135deg,#fff9ee,#fff0cc);flex:3"><div class="rn" style="color:var(--br)">3</div><div class="rl" style="color:var(--bm)">زيت — Huile d'olive</div></div>
+<div class="rs"></div>
+<div class="rp" style="background:linear-gradient(135deg,#ffeedd,#ffd0aa);flex:1"><div class="rn" style="color:#c85000">1</div><div class="rl" style="color:#8b3500">خل — Vinaigre</div></div>
+</div>
+<div class="ls">خطوات التحضير</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Sel + Moutarde + Poivre</div><div class="s-ti">ابدأ بالموتارد</div><div class="s-de">الموتارد هو <strong>Agent émulsifiant</strong> <span class="pr">"أجون إيموليسيفيون"</span> — يربط الزيت والخل. بدونه الصوص ينفصل دائماً.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="s-fr">Incorporer le vinaigre</div><div class="s-ti">ذيّب الموتارد في الخل</div><div class="s-de">قلّب حتى يتجانس الموتارد مع الخل تماماً.</div></div></div>
+<div class="step"><div class="sn g">03</div><div><div class="s-fr">Émulsionner ⭐</div><div class="s-ti">الزيت بخيط رفيع مع الخفق المستمر</div><div class="s-de">زيد الزيت ببطء جداً بخيط رفيع مع الخفق. دفعة واحدة = الصوص ينفصل ولا يتشكل.</div></div></div>
+</div>
+<div class="ls">أنواع Vinaigrette</div>
+<div class="tw"><table class="t"><tr><th>النوع</th><th>الإضافة</th><th>الاستعمال</th></tr>
+<tr><td class="b">Classique</td><td>خل أبيض + موتارد</td><td class="r">كل السلطات</td></tr>
+<tr><td class="b">au Citron</td><td>عصير ليمون بدل الخل</td><td class="r">نيصواز + سمك</td></tr>
+<tr><td class="b">Balsamique</td><td>خل بلسامي + عسل</td><td class="r">سلطات دافئة</td></tr>
+<tr><td class="b">Moutarde Forte</td><td>موتارد زيادة</td><td class="r">لحم + دجاج</td></tr>
+</table></div>
+<div class="ls">الأخطاء الشائعة</div>
+<div class="errs">
+<div class="err"><div class="e-w">❌ الصوص ينفصل</div><div class="e-y">ما زديتيش الموتارد أو الزيت سريع</div><div class="e-f">✓ موتارد أولاً + زيت ببطء</div></div>
+<div class="err"><div class="e-w">❌ حامض بزاف</div><div class="e-y">خل كثير — نسبة غلطة</div><div class="e-f">✓ 3 زيت : 1 خل دائماً</div></div>
+<div class="err"><div class="e-w">❌ خضر رخوة</div><div class="e-y">الصوص زدتيه مبكراً</div><div class="e-f">✓ الصوص في اللحظة الأخيرة</div></div>
+</div>
+<div class="note re">⚠️ <strong>Osmose</strong> <span class="pr">"أوسموز"</span>: الملح يسحب الماء من الخضر — تخسر قوامها المقرمش. الصوص دائماً في الأخير.</div>`},
+
+{t:'Taillage — التقطيع الاحترافي',s:'8 أنواع تقطيع + Fiche سلطة الشيف',tg:['Brunoise','Julienne','Mirepoix','Chiffonade','Paysanne'],
+g:'linear-gradient(135deg,#3a1a06,#8B4513)',sc:'rgba(255,220,150,.85)',
+h:`<div class="ls">لماذا التقطيع مهم؟</div>
+<div class="def">التقطيع الموحد <span class="fr">Taillage</span> <span class="pr">"تاياج"</span> ضروري لـ: <strong>الطهي المتساوي</strong> (كل قطعة تنضج في نفس الوقت) + <strong>التقديم الاحترافي</strong> (المظهر المنظم يعكس مستوى الطاهي).</div>
+<div class="ls">جدول التقطيع الكامل</div>
+<div class="tw"><table class="t"><tr><th>الاسم</th><th>النطق</th><th>الحجم</th><th>الاستعمال</th></tr>
+<tr><td class="b">Brunoise</td><td class="q">"بروانوا"</td><td>2×2×2mm</td><td class="r">صوص، حشوات، تزيين</td></tr>
+<tr><td class="b">Mirepoix</td><td class="q">"ميربوا"</td><td>1×1×1cm</td><td class="r">مرق، صوص بني</td></tr>
+<tr><td class="b">Macédoine</td><td class="q">"ماسيدوان"</td><td>5×5×5mm</td><td class="r">سلطات، مرافقات</td></tr>
+<tr><td class="b">Julienne</td><td class="q">"جوليين"</td><td>3mm×5cm</td><td class="r">تزيين، سلطات نيئة</td></tr>
+<tr><td class="b">Jardinière</td><td class="q">"جاردينيير"</td><td>4mm×4cm</td><td class="r">مرافقات خضار</td></tr>
+<tr><td class="b">Paysanne</td><td class="q">"بيزان"</td><td>1×1×3mm</td><td class="r">شوربات</td></tr>
+<tr><td class="b">Chiffonade</td><td class="q">"شيفونادا"</td><td>خيوط رفيعة</td><td class="r">خس، أعشاب</td></tr>
+<tr><td class="b">Rondelles</td><td class="q">"رونديل"</td><td>شرائح دائرية</td><td class="r">جزر، خيار، كوسة</td></tr>
+</table></div>
+<div class="ls">Fiche Technique — Salade de Chef (4 personnes)</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Fiche — Salade de Chef</div><div class="tw-hd-s">TAILLAGE · MODULE 01 · 4 PERSONNES</div></div>
+<div class="tw-meta">
+<div><div class="twm-l">الوقت</div><div class="twm-v">25 دق</div></div>
+<div><div class="twm-l">الصوص</div><div class="twm-v">Vinaigrette</div></div>
+<div><div class="twm-l">التقديم</div><div class="twm-v">مرتب</div></div>
+</div>
+<table class="t"><tr><th>مكون</th><th>كمية</th><th>تقطيع</th><th>دور</th></tr>
+<tr><td class="b">بطاطا مطهية</td><td class="q">150g</td><td>Mirepoix</td><td class="r">القاعدة</td></tr>
+<tr><td class="b">جزر مسلوق</td><td class="q">1 حبة</td><td>Brunoise</td><td class="r">لون + نكهة</td></tr>
+<tr><td class="b">خيار</td><td class="q">½ حبة</td><td>Rondelles</td><td class="r">قرمشة</td></tr>
+<tr><td class="b">شمندر مطهي</td><td class="q">1 حبة</td><td>Mirepoix</td><td class="r">اللون الأحمر</td></tr>
+<tr><td class="b">أنشوفة</td><td class="q">4 قطع</td><td>كاملة</td><td class="r">تزيين + نكهة</td></tr>
+<tr><td class="b">بيض مسلوق صلب</td><td class="q">2 حبة</td><td>أرباع</td><td class="r">بروتين + تزيين</td></tr>
+<tr><td class="b">Câpre</td><td class="q">1 م.ك</td><td>كاملة</td><td class="r">حامض مالح</td></tr>
+<tr><td class="b">بارميزان</td><td class="q">30g</td><td>مبشور</td><td class="r">نكهة</td></tr>
+</table></div>`},
+
+{t:'Fiche & Révision — Module 01',s:'ملخص + أسئلة الامتحان المحتملة',tg:['Révision','Fiche','Examen'],
+g:'linear-gradient(135deg,#2a1a00,#6b4010)',sc:'rgba(255,230,150,.85)',
+h:`<div class="ls">ملخص السلطات</div>
+<div class="tw"><table class="t"><tr><th>السلطة</th><th>المكونات الأساسية</th><th>الصوص</th></tr>
+<tr><td class="b">César</td><td>خس + دجاج + كروتون + بارميزان</td><td class="r">مايونيز + أنشوفة</td></tr>
+<tr><td class="b">Niçoise</td><td>تونة + فاصوليا + بيض + زيتون</td><td class="r">Vinaigrette</td></tr>
+<tr><td class="b">de Chef</td><td>بطاطا + جزر + شمندر + خيار + أنشوفة</td><td class="r">Vinaigrette</td></tr>
+<tr><td class="b">Macédoine</td><td>جزر + فاصوليا + بازلاء + ذرة</td><td class="r">مايونيز خفيف</td></tr>
+<tr><td class="b">Crudités</td><td>جزر + ملفوف + خيار + فجل (نيء)</td><td class="r">Vinaigrette / ليمون</td></tr>
+</table></div>
+<div class="ls">ملخص التقطيع</div>
+<div class="tw"><table class="t"><tr><th>الاسم</th><th>الحجم</th><th>الاستعمال</th></tr>
+<tr><td class="b">Brunoise</td><td class="q">2mm</td><td class="r">صوص، حشوات، تزيين</td></tr>
+<tr><td class="b">Mirepoix</td><td class="q">1cm</td><td class="r">مرق وصوص فقط</td></tr>
+<tr><td class="b">Julienne</td><td class="q">3mm×5cm</td><td class="r">تزيين، سلطات نيئة</td></tr>
+<tr><td class="b">Chiffonade</td><td class="q">خيوط</td><td class="r">خس، أعشاب</td></tr>
+<tr><td class="b">Paysanne</td><td class="q">1×1×3mm</td><td class="r">شوربات</td></tr>
+</table></div>
+<div class="ls">أسئلة الامتحان</div>
+<div class="exams">
+<div class="exam"><div class="eq">ما نسبة Vinaigrette الصحيحة ولماذا الموتارد ضروري؟</div><div class="ea">النسبة: <strong>3 زيت : 1 خل</strong>. الموتارد = Agent émulsifiant يربط الزيت والخل باش يتشكل صوص متجانس. بدونه ينفصل.</div></div>
+<div class="exam"><div class="eq">لماذا لا نخلط الصوص مع السلطة مبكراً؟</div><div class="ea">الملح يسحب الماء من الخضر بظاهرة <strong>Osmose</strong> — تفقد القوام المقرمش. الصوص يُضاف في اللحظة الأخيرة فقط.</div></div>
+<div class="exam"><div class="eq">ما دور الأنشوفة في صوص السيزر؟</div><div class="ea">تعطي نكهة <strong>Umami</strong> عميقة. ما تبانش كطعم أنشوفة — تذوب في الصوص وتعطي "العمق" اللي يميز السيزر الحقيقي.</div></div>
+<div class="exam"><div class="eq">ما الفرق بين Julienne وBrunoise؟</div><div class="ea">Julienne = أعواد 3mm×5cm للتزيين. Brunoise = مكعبات 2mm للصوص والحشوات. Brunoise مشتق من Julienne — نقطع الجوليين مرة ثانية.</div></div>
+</div>
+<div class="kw"><div class="kw-l">🏆 كلمات مفتاحية</div><div class="kw-ls">
+<span class="kw-i">Vinaigrette</span><span class="kw-i">Émulsifiant</span><span class="kw-i">Osmose</span>
+<span class="kw-i">Croûton</span><span class="kw-i">Anchois</span><span class="kw-i">Câpre</span>
+<span class="kw-i">Moutarde</span><span class="kw-i">Taillage</span><span class="kw-i">Brunoise</span>
+<span class="kw-i">Julienne</span><span class="kw-i">Mirepoix</span><span class="kw-i">Chiffonade</span>
+<span class="kw-i">Paysanne</span><span class="kw-i">Umami</span>
+</div></div>`}
+];
+
+// ── MODULE 02 ──
+L[2]=[
+{t:'Les Potages — الأنواع الخمسة',s:'الحساء الكلاسيكي وطريقة التحضير',tg:['Crécy','Parmentier','Saint-Germain','Suage','Frémissement'],
+g:'linear-gradient(135deg,#1a3a2e,#2e7d52,#3aaa72)',sc:'rgba(150,255,190,.85)',
+h:`<div class="ls">التعريف</div>
+<div class="def"><span class="fr">Potage</span> <span class="pr">"بوتاج"</span> — حساء مكثف من خضر مطبوخة ومطحونة ومصفاة. الفرق عن الشوربة العادية: الـ Potage كيكون <strong>ناعم وحريري</strong> بعد الطحن والتصفية.</div>
+<div class="ls">المصطلحات الأساسية</div>
+<div class="vg">
+<div class="vc"><div class="vc-fr">Suage</div><div class="vc-pr">"سواج"</div><div class="vc-ar">التدبال بالزبدة</div><div class="vc-desc">طهي بدون تحمير</div></div>
+<div class="vc"><div class="vc-fr">Frémissement</div><div class="vc-pr">"فريميسمون"</div><div class="vc-ar">نار هادية</div><div class="vc-desc">80-85°C فقاعات صغيرة</div></div>
+<div class="vc"><div class="vc-fr">Mouiller</div><div class="vc-pr">"موييي"</div><div class="vc-ar">إضافة السائل</div><div class="vc-desc">المرق أو الماء</div></div>
+<div class="vc"><div class="vc-fr">Mixer</div><div class="vc-pr">"ميكسي"</div><div class="vc-ar">الطحن</div><div class="vc-desc">بالخلاط الكهربائي</div></div>
+<div class="vc"><div class="vc-fr">Chinois</div><div class="vc-pr">"شينوا"</div><div class="vc-ar">المصفاة المخروطية</div><div class="vc-desc">للحصول على قوام حريري</div></div>
+<div class="vc"><div class="vc-fr">Liaison</div><div class="vc-pr">"ليازون"</div><div class="vc-ar">التكثيف</div><div class="vc-desc">كريمة أو صفار + كريمة</div></div>
+</div>
+<div class="ls">الأنواع الخمسة الكلاسيكية</div>
+<div class="tw"><table class="t">
+<tr><th>الاسم</th><th>النطق</th><th>الخضرة الأساسية</th><th>اللون</th><th>الطعم</th></tr>
+<tr><td class="b">Crécy</td><td class="q">"كريسي"</td><td>جزر</td><td>برتقالي جميل</td><td class="r">حلو خفيف</td></tr>
+<tr><td class="b">Parmentier</td><td class="q">"بارمونتييي"</td><td>بطاطا + كراث</td><td>أبيض كريمي</td><td class="r">كريمي ثقيل</td></tr>
+<tr><td class="b">Saint-Germain</td><td class="q">"سان جيرمان"</td><td>بازلاء</td><td>أخضر مميز</td><td class="r">خفيف ومنعش</td></tr>
+<tr><td class="b">Rialouse</td><td class="q">"ريالوز"</td><td>لفت</td><td>أبيض فاتح</td><td class="r">خفيف وصحي</td></tr>
+<tr><td class="b">Cultivateur</td><td class="q">"كولتيفاتور"</td><td>خضار مشكلة</td><td>ملون</td><td class="r">غني ومركب</td></tr>
+</table></div>
+<div class="ls">خطوات التحضير — Méthode Classique</div>
+<div class="steps">
+<div class="step"><div class="sn g">01</div><div><div class="s-fr">Suage ⭐ — "سواج"</div><div class="s-ti">التدبال بالزبدة — الخطوة الأهم</div><div class="s-de">دبّل الخضر في <strong>الزبدة على نار هادية</strong> حتى تلين (5-8 دقائق). <strong>ممنوع التحمير</strong> — الهدف فقط إطلاق النكهة وتليين الخضر. التحمير يغير لون ونكهة الحساء.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="s-fr">Mouiller — إضافة المرق</div><div class="s-ti">الـ Fond الساخن + الخضرة الرئيسية</div><div class="s-de">زيد Fond Blanc الساخن + الخضرة الأساسية (جزر للكريسي مثلاً). طيّب على <span class="fr">Frémissement</span> حتى تلين الخضر تماماً (20-25 دقيقة).</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Mixer + Passer au Chinois</div><div class="s-ti">الطحن ثم التصفية</div><div class="s-de">اطحن بالخلاط ثم صفّي في <span class="fr">Chinois</span> بضغط الملعقة. هاد القدم يعطي القوام الحريري الاحترافي اللي يميز الـ Potage عن الشوربة العادية.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">Liaison + Assaisonnement</div><div class="s-ti">التكثيف والتتبيل</div><div class="s-de">زيد <strong>الكريمة في الأخير</strong>. لا تغلّي بعد الكريمة — فقط حمّي خفيف. ملح + فلفل + جوزة الطيب للذوق.</div></div></div>
+</div>
+<div class="note">💡 الفرق بين <strong>Potage Lié</strong> و<strong>Crème</strong>: إذا زدتي <span class="fr">Roux</span> قبل المرق يولي <strong>Crème</strong>. بلا Roux يبقى <strong>Potage Lié</strong> (الكثافة من الخضر نفسها).</div>`},
+
+{t:'Les Fonds — المرق الأساسي',s:'Fond Blanc + Fond Brun + Bouquet Garni + Mirepoix',tg:['Fond Blanc','Fond Brun','Bouquet Garni','Mirepoix','Écumage'],
+g:'linear-gradient(135deg,#0d2a1a,#1a5a30,#2a8a50)',sc:'rgba(150,255,180,.85)',
+h:`<div class="ls">ما هو الـ Fond؟</div>
+<div class="def"><span class="fr">Fond</span> <span class="pr">"فون"</span> — المرق الأساسي هو <strong>قاعدة كل الصلصات والحساء</strong> في المطبخ الفرنسي الاحترافي. بدون Fond جيد ما كيمكنش دير صوص أو حساء احترافي. Escoffier سماه "العمود الفقري للمطبخ الفرنسي".</div>
+<div class="ls">Fond Blanc vs Fond Brun</div>
+<div class="two">
+<div class="tw"><div class="tw-hd"><div class="tw-hd-t">Fond Blanc <span style="font-size:11px;opacity:.7">"فون بلون"</span></div><div class="tw-hd-s">المرق الأبيض</div></div>
+<table class="t">
+<tr><th>المكون</th><th>الكمية</th></tr>
+<tr><td class="b">عظام دجاج أو عجل</td><td class="q">1kg</td></tr>
+<tr><td class="b">ماء بارد</td><td class="q">3L</td></tr>
+<tr><td class="b">Mirepoix</td><td class="q">200g</td></tr>
+<tr><td class="b">Bouquet Garni</td><td class="q">1</td></tr>
+<tr><td class="b">ملح</td><td class="q">QS</td></tr>
+</table>
+<div class="tw-nt">⬜ بدون تحمير — لون فاتح<br>مع: Béchamel · Velouté · حساء أبيض</div></div>
+<div class="tw"><div class="tw-hd" style="background:linear-gradient(135deg,#2a0a00,#6b2010)"><div class="tw-hd-t">Fond Brun <span style="font-size:11px;opacity:.7">"فون برون"</span></div><div class="tw-hd-s">المرق البني</div></div>
+<table class="t">
+<tr><th>المكون</th><th>الكمية</th></tr>
+<tr><td class="b">عظام بقر + عجل</td><td class="q">1kg</td></tr>
+<tr><td class="b">ماء بارد</td><td class="q">3L</td></tr>
+<tr><td class="b">Mirepoix محمر</td><td class="q">200g</td></tr>
+<tr><td class="b">معجون طماطم</td><td class="q">2 م.ك</td></tr>
+<tr><td class="b">Bouquet Garni</td><td class="q">1</td></tr>
+</table>
+<div class="tw-nt">🟤 العظام تُحمر في الفرن 220°C<br>مع: Espagnole · Demi-glace · صوص بني</div></div>
+</div>
+<div class="ls">Mirepoix <span class="pr">"ميربوا"</span> — الثالوث الأساسي</div>
+<div class="tw"><table class="t">
+<tr><th>المكون</th><th>النسبة</th><th>الدور</th></tr>
+<tr><td class="b">بصل أبيض</td><td class="q">50%</td><td class="r">القاعدة العطرية</td></tr>
+<tr><td class="b">جزر</td><td class="q">25%</td><td class="r">حلاوة + لون</td></tr>
+<tr><td class="b">كرفس <span class="pr">Céleri</span></td><td class="q">25%</td><td class="r">عمق النكهة</td></tr>
+</table><div class="tw-nt">التقطيع: مكعبات 1cm — ما يهمش الشكل لأن الـ Mirepoix يُصفى في الأخير</div></div>
+<div class="ls">Bouquet Garni <span class="pr">"بوكي غارني"</span></div>
+<div class="tw"><table class="t">
+<tr><th>المكون</th><th>الدور</th></tr>
+<tr><td class="b">Laurier <span class="pr">"لوريي"</span> (ورق الغار)</td><td class="r">نكهة عميقة ومرة خفيفة</td></tr>
+<tr><td class="b">Thym <span class="pr">"تان"</span> (الزعتر)</td><td class="r">عطر مميز</td></tr>
+<tr><td class="b">Persil <span class="pr">"بيرسي"</span> (البقدونس)</td><td class="r">خضرة + نكهة</td></tr>
+</table><div class="tw-nt">يُربط بخيط أو يُغلف بورقة كراث — يُزال قبل التقديم</div></div>
+<div class="ls">طريقة تحضير Fond Blanc</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Départ à froid</div><div class="s-ti">ابدأ بماء بارد ⭐</div><div class="s-de">حط العظام في ماء <strong>بارد</strong> — الماء البارد يخلي البروتينات تخرج ببطء وتعطي مرق صافٍ. الماء الساخن يغلق المسام فوراً ويعكر المرق.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="s-fr">Écumage <span class="pr">"إيكيماج"</span> ⭐</div><div class="s-ti">إزالة الرغوة — الخطوة الحاسمة</div><div class="s-de">لما يبدأ يسخن تظهر رغوة بيضاء/رمادية — أزلها فوراً بالمغرفة المثقبة. بدون Écumage المرق يبقى عكر ومر.</div></div></div>
+<div class="step"><div class="sn g">03</div><div><div class="s-fr">Frémissement — طول الطهي</div><div class="s-ti">نار هادية 80-85°C — 3-4 ساعات</div><div class="s-de"><strong>ممنوع الغليان العنيف</strong> — يعكر المرق ويكسر الدهون. فقاعات صغيرة هادية هي المعيار.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">Passer au Chinois</div><div class="s-ti">التصفية النهائية</div><div class="s-de">صفّي في Chinois واترك يبرد. الدهن يطلع فوق بعد التبريد — أزله بملعقة.</div></div></div>
+</div>
+<div class="note re">⚠️ <strong>أخطاء Fond الشائعة:</strong><br>❌ ماء ساخن من البداية → مرق عكر<br>❌ غليان عنيف → مرق بني معكر<br>❌ ما عملتيش Écumage → مرق مر<br>❌ ما صفيتيش في Chinois → مرق خشن</div>`},
+
+{t:'Fiche Technique — Potage Crécy',s:'تحضير كامل مع الكميات والوقت',tg:['Fiche','Crécy','Fond Blanc','Liaison'],
+g:'linear-gradient(135deg,#3a1a00,#8a4a00,#c87000)',sc:'rgba(255,210,100,.85)',
+h:`<div class="ls">Fiche Technique Complète</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Potage Crécy — حساء الجزر</div><div class="tw-hd-s">FICHE TECHNIQUE · MODULE 02 · 4 PERSONNES</div></div>
+<div class="tw-meta">
+<div><div class="twm-l">الأشخاص</div><div class="twm-v">4</div></div>
+<div><div class="twm-l">الوقت</div><div class="twm-v">45 دق</div></div>
+<div><div class="twm-l">الصعوبة</div><div class="twm-v">متوسط</div></div>
+<div><div class="twm-l">القوام</div><div class="twm-v">حريري</div></div>
+</div>
+<table class="t">
+<tr><th>المكون</th><th>الكمية</th><th>الإعداد</th><th>الدور</th></tr>
+<tr><td class="b">جزر</td><td class="q">600g</td><td>Mirepoix</td><td class="r">⭐ الخضرة الأساسية</td></tr>
+<tr><td class="b">بصل أبيض</td><td class="q">1 حبة</td><td>Émincé</td><td class="r">قاعدة النكهة</td></tr>
+<tr><td class="b">كراث <span class="pr">Poireau</span></td><td class="q">1 ساق</td><td>Émincé</td><td class="r">نكهة إضافية</td></tr>
+<tr><td class="b">زبدة</td><td class="q">40g</td><td>—</td><td class="r">للـ Suage</td></tr>
+<tr><td class="b">Fond Blanc</td><td class="q">1L</td><td>ساخن</td><td class="r">السائل الأساسي</td></tr>
+<tr><td class="b">Bouquet Garni</td><td class="q">1</td><td>مربوط</td><td class="r">العطر</td></tr>
+<tr><td class="b">كريمة سائلة</td><td class="q">100ml</td><td>—</td><td class="r">Liaison في الأخير</td></tr>
+<tr><td class="b">ملح + فلفل</td><td class="q">QS</td><td>—</td><td class="r">تتبيل</td></tr>
+<tr><td class="b">جوزة الطيب</td><td class="q">رشة</td><td>—</td><td class="r">نكهة</td></tr>
+</table></div>
+<div class="ls">خطوات التنفيذ المفصلة</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Suage — 7 دقائق</div><div class="s-ti">دبّل البصل + الكراث في الزبدة</div><div class="s-de">قدر ثقيل على نار هادية — زبدة + بصل + كراث. قلّب حتى يلينوا ويصيروا شفافين. <strong>ممنوع التحمير</strong> — الحساء يولي مر.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="s-fr">Mouiller — إضافة الجزر + Fond</div><div class="s-ti">زيد الجزر ثم Fond Blanc الساخن</div><div class="s-de">زيد الجزر المقطع + Fond Blanc الساخن. زيد Bouquet Garni. رفع النار حتى يبدأ Frémissement ثم خفف.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Cuisson — 25 دقيقة</div><div class="s-ti">نار هادية حتى ينضج الجزر</div><div class="s-de">على Frémissement (80-85°C) حتى ينضج الجزر تماماً — اختبر بطرف السكين. أزل Bouquet Garni.</div></div></div>
+<div class="step"><div class="sn g">04</div><div><div class="s-fr">Mixer + Chinois ⭐</div><div class="s-ti">الطحن ثم التصفية</div><div class="s-de">اطحن بالخلاط 2-3 دقائق حتى يصير ناعم تماماً. صفّي في Chinois بضغط ملعقة خشبية. هاد القدم يعطي القوام الحريري.</div></div></div>
+<div class="step"><div class="sn">05</div><div><div class="s-fr">Liaison + Assaisonnement</div><div class="s-ti">الكريمة في الأخير</div><div class="s-de">زيد الكريمة السائلة وقلّب. حمّي خفيف — <strong>لا تغلّي</strong> بعد الكريمة. ملح + فلفل + جوزة الطيب. تذوق وصحح.</div></div></div>
+</div>
+<div class="ls">الأخطاء الشائعة</div>
+<div class="errs">
+<div class="err"><div class="e-w">❌ لون بني للحساء</div><div class="e-y">التحمير في خطوة Suage</div><div class="e-f">✓ نار هادية + بدون تحمير</div></div>
+<div class="err"><div class="e-w">❌ قوام خشن</div><div class="e-y">ما صفيتيش في Chinois</div><div class="e-f">✓ Mixer + Chinois دائماً</div></div>
+<div class="err"><div class="e-w">❌ الكريمة تتقطع</div><div class="e-y">غليان بعد الكريمة</div><div class="e-f">✓ حمّي خفيف فقط بعد الكريمة</div></div>
+<div class="err"><div class="e-w">❌ بدون نكهة</div><div class="e-y">Fond ماء عادي أو ملح ناقص</div><div class="e-f">✓ Fond Blanc حقيقي + تذوق دائماً</div></div>
+</div>`},
+
+{t:'Fiche & Révision — Module 02',s:'ملخص + أسئلة الامتحان المحتملة',tg:['Révision','Fiche','Examen','Fond'],
+g:'linear-gradient(135deg,#0d2010,#1a4a20,#2a7a40)',sc:'rgba(180,255,200,.85)',
+h:`<div class="ls">ملخص الأنواع الخمسة</div>
+<div class="tw"><table class="t">
+<tr><th>الاسم</th><th>الخضرة</th><th>اللون</th><th>الصوص</th></tr>
+<tr><td class="b">Crécy</td><td>جزر</td><td>برتقالي</td><td class="r">كريمة</td></tr>
+<tr><td class="b">Parmentier</td><td>بطاطا + كراث</td><td>أبيض كريمي</td><td class="r">كريمة</td></tr>
+<tr><td class="b">Saint-Germain</td><td>بازلاء</td><td>أخضر</td><td class="r">كريمة</td></tr>
+<tr><td class="b">Rialouse</td><td>لفت</td><td>أبيض فاتح</td><td class="r">كريمة</td></tr>
+<tr><td class="b">Cultivateur</td><td>خضار مشكلة</td><td>ملون</td><td class="r">كريمة</td></tr>
+</table></div>
+<div class="ls">Fond Blanc vs Fond Brun</div>
+<div class="tw"><table class="t">
+<tr><th></th><th>Fond Blanc</th><th>Fond Brun</th></tr>
+<tr><td class="b">العظام</td><td>دجاج / عجل</td><td class="r">بقر / عجل</td></tr>
+<tr><td class="b">التحمير</td><td>بدون تحمير</td><td class="r">تحمير في الفرن 220°C</td></tr>
+<tr><td class="b">اللون</td><td>فاتح / شفاف</td><td class="r">بني غامق</td></tr>
+<tr><td class="b">الاستعمال</td><td>Béchamel، Velouté، حساء</td><td class="r">Espagnole، Demi-glace</td></tr>
+<tr><td class="b">الوقت</td><td>3-4 ساعات</td><td class="r">6-8 ساعات</td></tr>
+</table></div>
+<div class="ls">أسئلة الامتحان</div>
+<div class="exams">
+<div class="exam"><div class="eq">ما هو Suage ولماذا ممنوع التحمير؟</div><div class="ea">Suage = طهي الخضر في الزبدة على نار هادية بدون تحمير. التحمير ممنوع لأنه يغير لون الحساء ويعطيه مرارة تفسد الطعم.</div></div>
+<div class="exam"><div class="eq">لماذا نبدأ الـ Fond بماء بارد؟</div><div class="ea">الماء البارد يخلي البروتينات تخرج من العظام تدريجياً وببطء — تظهر كرغوة تُزال (Écumage). النتيجة: مرق صافٍ ونظيف. الماء الساخن يغلق المسام فوراً ويحبس الشوائب داخل المرق.</div></div>
+<div class="exam"><div class="eq">ما الفرق بين Potage Lié وCrème؟</div><div class="ea">Potage Lié = تكثيف طبيعي من الخضر نفسها. Crème = يُضاف Roux في البداية كعامل تكثيف إضافي. الـ Crème أثقل وأكثر كثافة من Potage Lié.</div></div>
+<div class="exam"><div class="eq">ما مكونات Bouquet Garni؟</div><div class="ea">Laurier (ورق الغار) + Thym (الزعتر) + Persil (البقدونس). يُربط بخيط أو يُغلف بورقة كراث. يُزال دائماً قبل التقديم أو الطحن.</div></div>
+<div class="exam"><div class="eq">ما هو Frémissement ولماذا مهم؟</div><div class="ea">Frémissement = غلي هادئ على 80-85°C مع فقاعات صغيرة. مهم لأن الغليان العنيف يعكر المرق ويكسر الدهون فيصير مر وبشع المظهر.</div></div>
+</div>
+<div class="kw"><div class="kw-l">🏆 كلمات مفتاحية</div><div class="kw-ls">
+<span class="kw-i">Potage</span><span class="kw-i">Suage</span><span class="kw-i">Frémissement</span>
+<span class="kw-i">Fond Blanc</span><span class="kw-i">Fond Brun</span><span class="kw-i">Écumage</span>
+<span class="kw-i">Mirepoix</span><span class="kw-i">Bouquet Garni</span><span class="kw-i">Chinois</span>
+<span class="kw-i">Liaison</span><span class="kw-i">Mixer</span><span class="kw-i">Mouiller</span>
+</div></div>`}
+];
+
+// ── MODULE 03 ──
+L[3]=[
+{t:'Les 5 Sauces Mères',s:'الصلصات الأم الخمس — أساس المطبخ الفرنسي',tg:['Béchamel','Velouté','Espagnole','Hollandaise','Tomate'],
+g:'linear-gradient(135deg,#3a1a40,#6b2d8b,#9a5dc0)',sc:'rgba(220,180,255,.85)',
+h:`<div class="ls">ما هي الصلصات الأم؟</div>
+<div class="def"><span class="fr">Sauces Mères</span> <span class="pr">"صوص ميير"</span> — الصلصات الأم الخمس هي <strong>القاعدة الأساسية لكل الصلصات الفرنسية</strong>. صنّفها Auguste Escoffier في كتابه "Le Guide Culinaire" 1903. كل صلصة في المطبخ الفرنسي مشتقة من واحدة منها.</div>
+<div class="ls">الصلصات الأم الخمس</div>
+<div class="tw"><table class="t">
+<tr><th>الاسم</th><th>النطق</th><th>القاعدة السائلة</th><th>عامل التكثيف</th><th>اللون</th></tr>
+<tr><td class="b">Béchamel</td><td class="q">"بيشاميل"</td><td>حليب</td><td>Roux Blanc</td><td class="r">⬜ أبيض</td></tr>
+<tr><td class="b">Velouté</td><td class="q">"فيلوتي"</td><td>Fond Blanc</td><td>Roux Blond</td><td class="r">🟡 ذهبي</td></tr>
+<tr><td class="b">Espagnole</td><td class="q">"إيسبانيول"</td><td>Fond Brun</td><td>Roux Brun</td><td class="r">🟤 بني</td></tr>
+<tr><td class="b">Hollandaise</td><td class="q">"أولوندييز"</td><td>زبدة مذابة</td><td>صفار البيض</td><td class="r">🟡 أصفر فاتح</td></tr>
+<tr><td class="b">Tomate</td><td class="q">"طوماط"</td><td>طماطم + Fond</td><td>تقليص طبيعي</td><td class="r">🔴 أحمر</td></tr>
+</table></div>
+<div class="ls">الرو — Roux <span class="pr">"رو"</span> — عامل التكثيف الأساسي</div>
+<div class="def"><span class="fr">Roux</span> = <strong>زبدة + دقيق بنفس الوزن</strong> يُطهيان معاً. الفرق بين الأنواع الثلاثة هو <strong>مدة الطهي</strong> فقط.</div>
+<div class="tw"><table class="t">
+<tr><th>النوع</th><th>مدة الطهي</th><th>اللون</th><th>الاستعمال</th></tr>
+<tr><td class="b">Roux Blanc</td><td class="q">2-3 دقائق</td><td>⬜ أبيض</td><td class="r">Béchamel</td></tr>
+<tr><td class="b">Roux Blond</td><td class="q">4-5 دقائق</td><td>🟡 ذهبي</td><td class="r">Velouté</td></tr>
+<tr><td class="b">Roux Brun</td><td class="q">8-10 دقائق</td><td>🟤 بني</td><td class="r">Espagnole</td></tr>
+</table></div>
+<div class="note">💡 <strong>السر:</strong> السائل البارد على الرو الساخن — هاد التقنية تمنع تكوّن الكتل <span class="fr">Grumeaux</span> <span class="pr">"غرومو"</span>. عكسها: سائل ساخن على رو بارد.</div>
+<div class="ls">Béchamel & مشتقاتها</div>
+<div class="tw"><table class="t">
+<tr><th>المشتق</th><th>الإضافة</th><th>الاستعمال</th></tr>
+<tr><td class="b">Mornay <span class="pr">"مورني"</span></td><td>+ جبن Gruyère مبشور</td><td class="r">Croque-monsieur، Lasagne</td></tr>
+<tr><td class="b">Soubise <span class="pr">"سوبيز"</span></td><td>+ بصل مطهي مهروس</td><td class="r">لحم العجل</td></tr>
+<tr><td class="b">Crème <span class="pr">"كريم"</span></td><td>+ كريمة سائلة</td><td class="r">صلصة خفيفة</td></tr>
+</table></div>
+<div class="ls">Velouté & مشتقاتها</div>
+<div class="tw"><table class="t">
+<tr><th>المشتق</th><th>الإضافة</th><th>الاستعمال</th></tr>
+<tr><td class="b">Suprême <span class="pr">"سوبريم"</span></td><td>+ كريمة + زبدة</td><td class="r">دجاج</td></tr>
+<tr><td class="b">Allemande <span class="pr">"الموند"</span></td><td>+ صفار + كريمة</td><td class="r">لحم بتلو</td></tr>
+<tr><td class="b">Vin Blanc <span class="pr">"فان بلون"</span></td><td>+ نبيذ أبيض + Échalotes</td><td class="r">سمك</td></tr>
+</table></div>`},
+
+{t:'Hollandaise & Béarnaise',s:'الصلصات الأم بالإيمولسيون — تقنية البان ماري',tg:['Hollandaise','Béarnaise','Bain-marie','Émulsion','Monter'],
+g:'linear-gradient(135deg,#1a3a10,#2e7a20,#5aaa40)',sc:'rgba(180,255,150,.85)',
+h:`<div class="ls">الإيمولسيون الدافئة — Émulsion Chaude</div>
+<div class="def">Hollandaise و Béarnaise هما صلصتا <span class="fr">Émulsion Chaude</span> <span class="pr">"إيموليسيون شود"</span> — مشتقتان من الزبدة المذابة والبيض على حرارة هادية. لا يوجد فيهما Roux — التكثيف يأتي فقط من البيض.</div>
+<div class="ls">Hollandaise — المكونات والخطوات</div>
+<div class="two">
+<div class="tw"><table class="t">
+<tr><th>مكون</th><th>كمية</th><th>دور</th></tr>
+<tr><td class="b">صفار بيض</td><td class="q">3 صفارات</td><td class="r">⭐ القاعدة</td></tr>
+<tr><td class="b">زبدة مذابة Clarifiée</td><td class="q">200g</td><td class="r">الجسم</td></tr>
+<tr><td class="b">عصير ليمون</td><td class="q">1 م.ك</td><td class="r">حموضة + استقرار</td></tr>
+<tr><td class="b">ماء بارد</td><td class="q">2 م.ك</td><td class="r">تخفيف الصفار</td></tr>
+<tr><td class="b">ملح + فلفل أبيض</td><td class="q">QS</td><td class="r">تتبيل</td></tr>
+</table></div>
+<div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Réduction</div><div class="s-ti">ضع الصفار + ماء في قدر</div><div class="s-de">قدر صغير، خفق الصفار مع الماء البارد حتى يتجانسا.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Bain-marie ⭐ <span class="pr">"بان ماري"</span></div><div class="s-ti">خفق على بخار ماء 65°C</div><div class="s-de">ضع القدر فوق ماء ساخن — <strong>لا يلامس الماء</strong>. خفق باستمرار حتى يصير الصفار <span class="fr">Ruban</span> <span class="pr">"روبون"</span> (شريطة تسقط ببطء).</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Monter au beurre</div><div class="s-ti">الزبدة المذابة قطرة قطرة</div><div class="s-de">زيد الزبدة المذابة الدافئة ببطء مع الخفق المستمر. ببطء = إيمولسيون ناجحة.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">Assaisonnement</div><div class="s-ti">ليمون + ملح + فلفل</div><div class="s-de">اضبط الحموضة بالليمون وتذوق.</div></div></div>
+</div></div></div>
+<div class="ls">Béarnaise — الفرق الجوهري</div>
+<div class="def"><strong>Béarnaise = Hollandaise + Réduction عطرية</strong><br>بدل الليمون نستعمل <span class="fr">Réduction</span> <span class="pr">"ريدوكسيون"</span> من: خل نبيذ أبيض + Échalotes <span class="pr">"إيشالوت"</span> + Estragon <span class="pr">"إستراغون"</span> (طرخون) + فلفل أسود حبوب.</div>
+<div class="tw"><table class="t">
+<tr><th>مكون الـ Réduction</th><th>الكمية</th><th>الدور</th></tr>
+<tr><td class="b">خل نبيذ أبيض</td><td class="q">50ml</td><td class="r">حموضة + نكهة</td></tr>
+<tr><td class="b">Échalotes مفرومة</td><td class="q">2 حبة</td><td class="r">عطر</td></tr>
+<tr><td class="b">Estragon (طرخون) ⭐</td><td class="q">1 م.ك</td><td class="r">النكهة المميزة</td></tr>
+<tr><td class="b">فلفل أسود حبوب</td><td class="q">5 حبات</td><td class="r">حدة خفيفة</td></tr>
+</table></div>
+<div class="note gr">🥩 Béarnaise تُقدم دائماً مع <strong>Steak grillé</strong> — هذا هو الزواج الكلاسيكي في المطعم الاحترافي.</div>
+<div class="ls">الأخطاء الشائعة</div>
+<div class="errs">
+<div class="err"><div class="e-w">❌ الصلصة تتقطع</div><div class="e-y">الحرارة عالية أو الزبدة سريعة</div><div class="e-f">✓ 65°C + زبدة ببطء</div></div>
+<div class="err"><div class="e-w">❌ الصفار يطبخ</div><div class="e-y">الماء يغلي تحت القدر</div><div class="e-f">✓ بخار فقط — لا غليان</div></div>
+<div class="err"><div class="e-w">❌ الصلصة تتصلب</div><div class="e-y">تبريد الصلصة بعد التحضير</div><div class="e-f">✓ قدّم فوراً أو احفظ دافئ</div></div>
+</div>`},
+
+{t:'Mayonnaise & المشتقات',s:'صلصة المايونيز + Rémoulade + Tartare + Gribiche',tg:['Mayonnaise','Rémoulade','Tartare','Gribiche','Émulsion froide'],
+g:'linear-gradient(135deg,#3a2a00,#8a6a00,#c8a020)',sc:'rgba(255,230,120,.85)',
+h:`<div class="ls">المايونيز — Mayonnaise <span class="pr">"مايونيز"</span></div>
+<div class="def">المايونيز هي <span class="fr">Émulsion Froide</span> <span class="pr">"إيموليسيون فروادا"</span> — إيمولسيون باردة من الزيت والصفار. الفرق عن Hollandaise: <strong>بدون حرارة</strong>. سر النجاح: الزيت ببطء شديد في البداية.</div>
+<div class="ls">المكونات والخطوات</div>
+<div class="two">
+<div class="tw"><table class="t">
+<tr><th>مكون</th><th>كمية</th><th>دور</th></tr>
+<tr><td class="b">صفار بيض ⭐</td><td class="q">2 صفارات</td><td class="r">الإيمولسيون</td></tr>
+<tr><td class="b">زيت محايد</td><td class="q">250ml</td><td class="r">الجسم</td></tr>
+<tr><td class="b">Moutarde Dijon</td><td class="q">1 م.ص</td><td class="r">مستحلب + نكهة</td></tr>
+<tr><td class="b">خل أبيض / ليمون</td><td class="q">1 م.ك</td><td class="r">حموضة + استقرار</td></tr>
+<tr><td class="b">ملح + فلفل</td><td class="q">QS</td><td class="r">تتبيل</td></tr>
+</table></div>
+<div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Préparer la base</div><div class="s-ti">صفار + موتارد + خل + ملح</div><div class="s-de">في طاسة: صفار + موتارد + خل + ملح. خفق حتى يتجانس. <strong>المكونات بنفس درجة الحرارة</strong> — المايونيز تتقطع إذا البيض بارد والزيت دافئ.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Incorporer l'huile ⭐</div><div class="s-ti">الزيت قطرة قطرة في البداية</div><div class="s-de">في البداية: قطرة قطرة مع الخفق. لما الإيمولسيون تتشكل (بعد 50ml) يمكن تسريع الزيت كخيط رفيع. <strong>أبداً دفعة واحدة.</strong></div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Rectifier</div><div class="s-ti">اضبط الطعم</div><div class="s-de">تذوق — أضف ملح، فلفل، أو ليمون حسب الحاجة.</div></div></div>
+</div></div></div>
+<div class="ls">مشتقات المايونيز</div>
+<div class="tw"><table class="t">
+<tr><th>الاسم</th><th>النطق</th><th>الإضافات على المايونيز</th><th>الاستعمال</th></tr>
+<tr><td class="b">Rémoulade</td><td class="q">"ريمولاد"</td><td>+ موتارد + كرنيشون + Câpre + بقدونس</td><td class="r">سلطة الكرفس، بطاطا</td></tr>
+<tr><td class="b">Tartare</td><td class="q">"تارتار"</td><td>+ بصل ناعم + كرنيشون + بقدونس + Câpre</td><td class="r">سمك مقلي، دجاج</td></tr>
+<tr><td class="b">Gribiche</td><td class="q">"غريبيش"</td><td>+ بيض مسلوق مفروم + Câpre + أعشاب</td><td class="r">لسان بقري، مأكولات بحرية</td></tr>
+<tr><td class="b">Cocktail</td><td class="q">"كوكتيل"</td><td>+ ketchup + ويسكي + ليمون + تابسكو</td><td class="r">سلطة الجمبري</td></tr>
+<tr><td class="b">Aïoli</td><td class="q">"آيولي"</td><td>+ ثوم مهروس كثير</td><td class="r">سمك، خضار مسلوق</td></tr>
+</table></div>
+<div class="note re">⚠️ <strong>إذا تقطعت المايونيز:</strong> ابدأ من جديد — صفار + موتارد جديد في طاسة نظيفة، وزيد المايونيز المتقطعة قطرة قطرة عليهم.</div>`},
+
+{t:'Sauce Tomate & Espagnole',s:'الصلصات الأم الحمراء والبنية',tg:['Sauce Tomate','Espagnole','Demi-glace','Bolognaise'],
+g:'linear-gradient(135deg,#5a0a0a,#a02020,#d04040)',sc:'rgba(255,200,180,.85)',
+h:`<div class="ls">Sauce Tomate <span class="pr">"طوماط"</span> — الصلصة الحمراء الأم</div>
+<div class="def">الصلصة الحمراء الأم تعتمد على <strong>الطماطم الطازجة أو المعلبة</strong> وتتكثف بالتقليص الطبيعي <span class="fr">Réduction</span> — لا Roux. كلما طال الطهي كلما تركزت النكهة.</div>
+<div class="tw">
+<div class="tw-hd" style="background:linear-gradient(135deg,#5a0a0a,#a02020)"><div class="tw-hd-t">📋 Sauce Tomate — 4 personnes</div></div>
+<table class="t">
+<tr><th>مكون</th><th>كمية</th><th>دور</th></tr>
+<tr><td class="b">طماطم طازجة أو معلبة ⭐</td><td class="q">800g</td><td class="r">الأساس</td></tr>
+<tr><td class="b">بصل مفروم</td><td class="q">1 حبة</td><td class="r">قاعدة النكهة</td></tr>
+<tr><td class="b">ثوم</td><td class="q">2 فص</td><td class="r">عطر</td></tr>
+<tr><td class="b">معجون طماطم Concentré</td><td class="q">2 م.ك</td><td class="r">⭐ تركيز اللون والطعم</td></tr>
+<tr><td class="b">زيت زيتون</td><td class="q">3 م.ك</td><td class="r">للـ Sauté</td></tr>
+<tr><td class="b">Fond Blanc أو ماء</td><td class="q">200ml</td><td class="r">تمديد</td></tr>
+<tr><td class="b">Bouquet Garni</td><td class="q">1</td><td class="r">العطر</td></tr>
+</table></div>
+<div class="ls">مشتقات Sauce Tomate</div>
+<div class="tw"><table class="t">
+<tr><th>المشتق</th><th>الإضافة</th><th>الاستعمال</th></tr>
+<tr><td class="b">Bolognaise</td><td>+ لحم مفروم + نبيذ أحمر</td><td class="r">باستا</td></tr>
+<tr><td class="b">Arrabbiata</td><td>+ فلفل أحمر حار + ثوم</td><td class="r">باستا حارة</td></tr>
+<tr><td class="b">Pizzaiola</td><td>+ زيتون + أوريغانو</td><td class="r">بيتزا، لحم</td></tr>
+</table></div>
+<div class="ls">Espagnole & Demi-glace</div>
+<div class="def"><span class="fr">Espagnole</span> <span class="pr">"إيسبانيول"</span> = Roux Brun + Fond Brun + معجون طماطم + Mirepoix محمر. هي الصلصة البنية الأم. <strong>Demi-glace</strong> <span class="pr">"دومي غلاس"</span> = Espagnole مقلصة لنصف حجمها — تكثيف مضاعف.</div>
+<div class="tw"><table class="t">
+<tr><th></th><th>Espagnole</th><th>Demi-glace</th></tr>
+<tr><td class="b">القوام</td><td>متوسط</td><td class="r">كثيف جداً</td></tr>
+<tr><td class="b">الطهي</td><td>2-3 ساعات</td><td class="r">4-6 ساعات</td></tr>
+<tr><td class="b">الاستعمال</td><td>قاعدة الصلصات البنية</td><td class="r">صوص اللحم الفاخر</td></tr>
+</table></div>
+<div class="note">💡 <strong>Sauce Américaine</strong> <span class="pr">"أميريكين"</span>: صلصة خاصة من جراد البحر (Homard) + طماطم + كونياك + نبيذ أبيض. تُستعمل مع المأكولات البحرية.</div>`},
+
+{t:'Fiche & Révision — Module 03',s:'ملخص الصلصات الأم + أسئلة الامتحان',tg:['Révision','Fiche','Examen','Sauces Mères'],
+g:'linear-gradient(135deg,#2a1040,#5a2a80,#8a5ab0)',sc:'rgba(220,200,255,.85)',
+h:`<div class="ls">ملخص الصلصات الأم الخمس</div>
+<div class="tw"><table class="t">
+<tr><th>الصلصة</th><th>السائل</th><th>التكثيف</th><th>أهم مشتق</th></tr>
+<tr><td class="b">Béchamel</td><td>حليب</td><td>Roux Blanc</td><td class="r">Mornay (+ جبن)</td></tr>
+<tr><td class="b">Velouté</td><td>Fond Blanc</td><td>Roux Blond</td><td class="r">Suprême (+ كريمة)</td></tr>
+<tr><td class="b">Espagnole</td><td>Fond Brun</td><td>Roux Brun</td><td class="r">Demi-glace (مقلصة)</td></tr>
+<tr><td class="b">Hollandaise</td><td>زبدة مذابة</td><td>صفار Bain-marie</td><td class="r">Béarnaise (+ Estragon)</td></tr>
+<tr><td class="b">Tomate</td><td>طماطم + Fond</td><td>Réduction</td><td class="r">Bolognaise (+ لحم)</td></tr>
+</table></div>
+<div class="ls">ملخص أنواع الرو</div>
+<div class="tw"><table class="t">
+<tr><th>الرو</th><th>الوقت</th><th>اللون</th><th>الصلصة</th></tr>
+<tr><td class="b">Roux Blanc</td><td class="q">2-3 دق</td><td>⬜ أبيض</td><td class="r">Béchamel</td></tr>
+<tr><td class="b">Roux Blond</td><td class="q">4-5 دق</td><td>🟡 ذهبي</td><td class="r">Velouté</td></tr>
+<tr><td class="b">Roux Brun</td><td class="q">8-10 دق</td><td>🟤 بني</td><td class="r">Espagnole</td></tr>
+</table></div>
+<div class="ls">أسئلة الامتحان</div>
+<div class="exams">
+<div class="exam"><div class="eq">ما هي الصلصات الأم الخمس مع القاعدة السائلة لكل واحدة؟</div><div class="ea">Béchamel (حليب) / Velouté (Fond Blanc) / Espagnole (Fond Brun) / Hollandaise (زبدة مذابة + صفار) / Tomate (طماطم + Fond). جميعها من كتاب Escoffier 1903.</div></div>
+<div class="exam"><div class="eq">ما هو الرو وكم نوع؟</div><div class="ea">Roux = زبدة + دقيق بالتساوي يُطهيان معاً. 3 أنواع حسب مدة الطهي: Blanc (2-3دق) للبيشاميل / Blond (4-5دق) للفيلوتي / Brun (8-10دق) للإسبانيولا.</div></div>
+<div class="exam"><div class="eq">لماذا المايونيز تتقطع وكيف نصلحها؟</div><div class="ea">تتقطع: الزيت زُيد بسرعة قبل تشكّل الإيمولسيون، أو المكونات بدرجات حرارة مختلفة. الإصلاح: ابدأ من جديد بصفار + موتارد جديدين وزيد المايونيز المتقطعة قطرة قطرة.</div></div>
+<div class="exam"><div class="eq">ما الفرق بين Hollandaise وBéarnaise؟</div><div class="ea">Hollandaise = صفار + زبدة مذابة + ليمون على Bain-marie. Béarnaise = نفس التقنية لكن بدل الليمون نستعمل Réduction من خل + Échalotes + Estragon (طرخون). Béarnaise تُقدم مع الستيك.</div></div>
+<div class="exam"><div class="eq">ما هو Nappe وكيف نتحقق منه؟</div><div class="ea">Nappe = القوام الصحيح للصوص — يلصق ظهر الملعقة ولا يسقط. طريقة الاختبار: امسح خطاً بإصبعك على ظهر الملعقة — إذا بقي الخط واضحاً الصوص جاهز.</div></div>
+</div>
+<div class="kw"><div class="kw-l">🏆 كلمات مفتاحية</div><div class="kw-ls">
+<span class="kw-i">Sauces Mères</span><span class="kw-i">Roux</span><span class="kw-i">Nappe</span>
+<span class="kw-i">Béchamel</span><span class="kw-i">Velouté</span><span class="kw-i">Espagnole</span>
+<span class="kw-i">Hollandaise</span><span class="kw-i">Béarnaise</span><span class="kw-i">Tomate</span>
+<span class="kw-i">Bain-marie</span><span class="kw-i">Émulsion</span><span class="kw-i">Grumeaux</span>
+<span class="kw-i">Demi-glace</span><span class="kw-i">Mornay</span><span class="kw-i">Rémoulade</span>
+</div></div>`}
+];
+
+// ── MODULE 04 ──
+L[4]=[
+{t:'Types de Cuisson — طرق الطهي',s:'التركيز والتوسع + Sous Vide + الشواء',tg:['Concentration','Expansion','Sous Vide','Sauté','Rôtir'],
+g:'linear-gradient(135deg,#3d1a06,#8B4513,#c8824a)',sc:'rgba(255,210,150,.85)',
+h:`<div class="ls">مبدآن أساسيان في الطهي</div>
+<div class="def">كل طرق الطهي تنقسم لمبدأين: <span class="fr">Concentration</span> <span class="pr">"كونسونتراسيون"</span> — الحرارة تُركّز العصارة داخل الغذاء. <span class="fr">Expansion</span> <span class="pr">"إكسبانسيون"</span> — العصارة تخرج للسائل المحيط.</div>
+<div class="tw"><table class="t">
+<tr><th>المبدأ</th><th>الطريقة</th><th>المثال</th><th>الهدف</th></tr>
+<tr><td class="b">Concentration</td><td>حرارة مباشرة جافة</td><td>Rôtir، Griller، Sauter</td><td class="r">قشرة خارجية — عصارة محبوسة داخل</td></tr>
+<tr><td class="b">Expansion</td><td>طهي في سائل</td><td>Pocher، Braiser، Bouillir</td><td class="r">العصارة تخرج للمرق — تغني الصوص</td></tr>
+</table></div>
+<div class="ls">طرق الطهي الكاملة</div>
+<div class="tw"><table class="t">
+<tr><th>الطريقة</th><th>النطق</th><th>المبدأ</th><th>الحرارة</th><th>الاستعمال</th></tr>
+<tr><td class="b">Rôtir</td><td class="q">"روتير"</td><td>Concentration</td><td>180-220°C فرن</td><td class="r">دواجن، لحم كبير</td></tr>
+<tr><td class="b">Griller</td><td class="q">"غرييي"</td><td>Concentration</td><td>نار مباشرة</td><td class="r">ستيك، دجاج، سمك</td></tr>
+<tr><td class="b">Sauter</td><td class="q">"سوتي"</td><td>Concentration</td><td>عالية + قليل دهن</td><td class="r">قطع صغيرة سريعة</td></tr>
+<tr><td class="b">Frire</td><td class="q">"فرير"</td><td>Concentration</td><td>170-180°C زيت</td><td class="r">بطاطا، دجاج، سمك</td></tr>
+<tr><td class="b">Braiser</td><td class="q">"بريزي"</td><td>Expansion</td><td>هادئة + سائل</td><td class="r">لحم صلب طويل الطهي</td></tr>
+<tr><td class="b">Pocher</td><td class="q">"بوشي"</td><td>Expansion</td><td>80°C ماء/مرق</td><td class="r">بيض، سمك، دجاج</td></tr>
+<tr><td class="b">Bouillir</td><td class="q">"بوييير"</td><td>Expansion</td><td>100°C</td><td class="r">ماكرونة، بطاطا، خضر</td></tr>
+</table></div>
+<div class="ls">Sous Vide <span class="pr">"سو فيد"</span> — الطهي تحت الفراغ</div>
+<div class="def"><span class="fr">Sous Vide</span> = طهي الأطعمة في أكياس محكمة الإغلاق (تحت تفريغ الهواء) في ماء بدرجة حرارة <strong>منخفضة ومضبوطة بدقة</strong> لفترة طويلة.</div>
+<div class="tw"><table class="t">
+<tr><th>الميزة</th><th>الشرح</th></tr>
+<tr><td class="b">الدقة</td><td class="r">درجة حرارة ثابتة ± 0.1°C — نتائج مثالية دائماً</td></tr>
+<tr><td class="b">العصارة</td><td class="r">لا يخسر الغذاء أي عصارة — الكيس يحبس كل شيء</td></tr>
+<tr><td class="b">النكهة</td><td class="r">التوابل تتشرب أعمق مع وقت الطهي الطويل</td></tr>
+<tr><td class="b">المثال</td><td class="r">ستيك 54°C لـ 2 ساعة = دقيق ومثالي دائماً</td></tr>
+</table></div>
+<div class="note bl">ℹ️ <strong>Réaction de Maillard</strong> <span class="pr">"مايار"</span>: التفاعل الكيميائي بين البروتينات والسكريات عند 140°C+ — يُعطي اللون البني الجميل والنكهة المميزة للقشرة. هذا هو سر "القشرة" في الـ Rôtir والـ Griller.</div>`},
+
+{t:'Le Steak & Poulet Rôti',s:'درجات نضج الستيك + الدجاج المشوي + Déglacer',tg:['Steak','Bleu','Saignant','À point','Poulet Rôti','Déglacer'],
+g:'linear-gradient(135deg,#2a0a0a,#6b1010,#a03030)',sc:'rgba(255,190,180,.85)',
+h:`<div class="ls">درجات نضج الستيك</div>
+<div class="def">درجات الستيك تقاس بدرجة الحرارة الداخلية للقطعة — لا بالوقت. كل مطعم احترافي يستعمل <span class="fr">Thermomètre de cuisson</span> <span class="pr">"ترمومتر"</span> للدقة.</div>
+<div class="tw"><table class="t">
+<tr><th>الدرجة</th><th>النطق</th><th>الحرارة الداخلية</th><th>اللون الداخلي</th><th>القوام</th></tr>
+<tr><td class="b">Bleu</td><td class="q">"بلو"</td><td style="color:var(--rd);font-weight:700">45-50°C</td><td>أحمر كامل</td><td class="r">طري جداً — نيء تقريباً</td></tr>
+<tr><td class="b">Saignant</td><td class="q">"سينيون"</td><td style="color:var(--rd);font-weight:700">52-55°C</td><td>أحمر وردي</td><td class="r">طري مع مقاومة خفيفة</td></tr>
+<tr><td class="b">À point ⭐</td><td class="q">"آ بوان"</td><td style="color:#c87000;font-weight:700">60-65°C</td><td>وردي متوسط</td><td class="r">التوازن المثالي</td></tr>
+<tr><td class="b">Bien cuit</td><td class="q">"بيان كوي"</td><td style="color:var(--gn);font-weight:700">75°C+</td><td>بيج / رمادي</td><td class="r">صلب — يفقد العصارة</td></tr>
+</table></div>
+<div class="note gr">💡 <strong>Le Repos</strong> <span class="pr">"لو ربو"</span> — الاستراحة: بعد طهي الستيك، اتركه يرتاح <strong>2-5 دقائق مغطى</strong>. العصارة تعود للتوزيع المتساوي. بدون راحة = كل العصارة تخرج عند القطع.</div>
+<div class="ls">Poulet Rôti <span class="pr">"بوليه روتي"</span> — الدجاج المشوي</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Fiche — Poulet Rôti (4 personnes)</div><div class="tw-hd-s">CUISSON À 180°C — 1H15</div></div>
+<div class="tw-meta">
+<div><div class="twm-l">الحرارة</div><div class="twm-v">180°C</div></div>
+<div><div class="twm-l">الوقت</div><div class="twm-v">1h15</div></div>
+<div><div class="twm-l">الحرارة الداخلية</div><div class="twm-v">82°C</div></div>
+</div>
+<table class="t">
+<tr><th>مكون</th><th>كمية</th><th>الدور</th></tr>
+<tr><td class="b">دجاجة كاملة</td><td class="q">1.5kg</td><td class="r">أساس الطبق</td></tr>
+<tr><td class="b">زبدة طرية</td><td class="q">50g</td><td class="r">تحت الجلد + فوقه</td></tr>
+<tr><td class="b">ثوم</td><td class="q">4 فصوص</td><td class="r">داخل + حول الدجاجة</td></tr>
+<tr><td class="b">أعشاب (طرخون، زعتر)</td><td class="q">1 باقة</td><td class="r">داخل الدجاجة</td></tr>
+<tr><td class="b">ملح + فلفل</td><td class="q">QS</td><td class="r">تتبيل كامل</td></tr>
+</table></div>
+<div class="ls">Déglacer <span class="pr">"ديغلاسي"</span> — السر بعد الشواء</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">أخرج الدجاجة</div><div class="s-ti">احتفظ بكل الترسبات في القدر</div><div class="s-de">الترسبات البنية في قاع القدر = <span class="fr">Sucs de cuisson</span> <span class="pr">"سوك"</span> — مركز النكهة.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Déglacer ⭐</div><div class="s-ti">زيد سائل (نبيذ / مرق) على القدر الساخن</div><div class="s-de">الاحتكاك الحراري يذيب الترسبات — هذا هو مبدأ Déglacer. قلّب بملعقة خشبية بسرعة.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Monter au beurre <span class="pr">"مونتي أو بور"</span></div><div class="s-ti">زبدة باردة في الأخير</div><div class="s-de">قطع زبدة باردة في الصوص الساخن بعيداً عن النار — تعطي <strong>البريق</strong> والقوام الكريمي. هذا التقنية تُسمى أيضاً <span class="fr">Finition</span>.</div></div></div>
+</div>`},
+
+{t:'Émincé & Cordon Bleu',s:'شرائح الدجاج + الكوردون بلو الكامل',tg:['Émincé','Cordon Bleu','Paner','Sauter','Panure'],
+g:'linear-gradient(135deg,#1a2a3a,#2a5a80,#4a80b0)',sc:'rgba(180,220,255,.85)',
+h:`<div class="ls">Émincé de Volaille <span class="pr">"إيمنسي دو فولاي"</span></div>
+<div class="def"><span class="fr">Émincé</span> <span class="pr">"إيمنسي"</span> = شرائح رفيعة 5mm من صدر الدجاج أو اللحم. تُطهى بالـ Sauter (تشحير سريع) لأن رفاعتها تسمح بالطهي السريع بدون تجفيف.</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Fiche — Émincé de Poulet (4 personnes)</div></div>
+<div class="tw-meta">
+<div><div class="twm-l">التقطيع</div><div class="twm-v">5mm</div></div>
+<div><div class="twm-l">الطهي</div><div class="twm-v">Sauter</div></div>
+<div><div class="twm-l">الوقت</div><div class="twm-v">6-8 دق</div></div>
+</div>
+<table class="t">
+<tr><th>مكون</th><th>كمية</th><th>الإعداد</th></tr>
+<tr><td class="b">صدر دجاج</td><td class="q">600g</td><td class="r">شرائح 5mm — Émincé</td></tr>
+<tr><td class="b">زبدة + زيت</td><td class="q">30g + 2م.ك</td><td class="r">نار عالية</td></tr>
+<tr><td class="b">Échalotes</td><td class="q">2 حبة</td><td class="r">مفرومة ناعم</td></tr>
+<tr><td class="b">كريمة سائلة</td><td class="q">150ml</td><td class="r">الصوص</td></tr>
+<tr><td class="b">مشروم <span class="pr">Champignon</span></td><td class="q">200g</td><td class="r">شرائح — Sauter منفرداً</td></tr>
+</table></div>
+<div class="note re">⚠️ <strong>لا تحشن المقلاة!</strong> إذا زدتي قطع كثيرة دفعة واحدة، الحرارة تنخفض والدجاج يطلق ماءه ويسلق بدل التشحير — هذا الخطأ الأشهر في المطبخ.</div>
+<div class="ls">Cordon Bleu <span class="pr">"كوردون بلو"</span> — الكامل</div>
+<div class="def">Cordon Bleu = صدر دجاج مفتوح ومحشو بـ <strong>جبن Gruyère + Jambon</strong> ومغلف بالـ Panure (بانير).</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Fiche — Cordon Bleu (4 personnes)</div></div>
+<table class="t">
+<tr><th>مكون</th><th>كمية</th><th>الدور</th></tr>
+<tr><td class="b">صدر دجاج كامل</td><td class="q">4 قطع 180g</td><td class="r">القاعدة</td></tr>
+<tr><td class="b">Jambon <span class="pr">"جامبون"</span></td><td class="q">4 شرائح</td><td class="r">الحشوة 1</td></tr>
+<tr><td class="b">جبن Gruyère ⭐</td><td class="q">80g</td><td class="r">الحشوة 2 — يذوب بالداخل</td></tr>
+<tr><td class="b">دقيق</td><td class="q">100g</td><td class="r">طبقة 1 (Fariner)</td></tr>
+<tr><td class="b">بيض مخفوق</td><td class="q">2 حبة</td><td class="r">طبقة 2 (Anglaise)</td></tr>
+<tr><td class="b">بقسماط <span class="pr">Chapelure</span></td><td class="q">150g</td><td class="r">طبقة 3 (Chapelure)</td></tr>
+<tr><td class="b">زيت للقلي</td><td class="q">بكفاية</td><td class="r">170°C</td></tr>
+</table></div>
+<div class="ls">Panure à l'Anglaise — تقنية البانير</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Fariner <span class="pr">"فارني"</span></div><div class="s-ti">الطحين أولاً — ينشف السطح</div><div class="s-de">يجفف السطح ويخلي البيض يلصق. افرد قطعة رقيقة، ضع الحشوة، أغلق ودبّس.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Anglaise (بيض) ⭐</div><div class="s-ti">البيض المخفوق — الصمغ</div><div class="s-de">بيض + ملح + قليل زيت مخفوق. يربط الطبقات ويمنع انفصال البقسماط.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Chapelure <span class="pr">"شابلير"</span></div><div class="s-ti">البقسماط — القشرة المقرمشة</div><div class="s-de">اضغط البقسماط بالراحة — لا تفرك. الضغط يثبّت الطبقة.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">Frire à 170°C</div><div class="s-ti">قلي عميق حتى يصير ذهبياً</div><div class="s-de">6-8 دقائق. اختبر بالسكين: إذا خرج بخار والجبن ذاب الداخل — جاهز.</div></div></div>
+</div>`},
+
+{t:'Fiche & Révision — Module 04',s:'ملخص طرق الطهي + درجات الستيك + أسئلة الامتحان',tg:['Révision','Fiche','Examen','Cuisson'],
+g:'linear-gradient(135deg,#2a1006,#5a2a10,#8a5030)',sc:'rgba(255,220,180,.85)',
+h:`<div class="ls">ملخص طرق الطهي</div>
+<div class="tw"><table class="t">
+<tr><th>المبدأ</th><th>الطريقة</th><th>الاستعمال</th><th>الهدف</th></tr>
+<tr><td class="b" rowspan="4">Concentration</td><td>Rôtir</td><td class="r">دجاج/لحم كامل</td><td class="r">قشرة + عصارة محبوسة</td></tr>
+<tr><td>Griller</td><td class="r">ستيك، سمك</td><td class="r">علامات شواء</td></tr>
+<tr><td>Sauter</td><td class="r">قطع صغيرة</td><td class="r">سريع + لون ذهبي</td></tr>
+<tr><td>Frire</td><td class="r">بطاطا، دجاج</td><td class="r">قرمشة خارجية</td></tr>
+<tr><td class="b" rowspan="3">Expansion</td><td>Braiser</td><td class="r">لحم صلب</td><td class="r">طري + صوص غني</td></tr>
+<tr><td>Pocher</td><td class="r">بيض، سمك</td><td class="r">طهي لطيف</td></tr>
+<tr><td>Bouillir</td><td class="r">ماكرونة، بطاطا</td><td class="r">طهي كامل</td></tr>
+</table></div>
+<div class="ls">ملخص درجات الستيك</div>
+<div class="tw"><table class="t">
+<tr><th>الدرجة</th><th>الحرارة</th><th>اللون</th></tr>
+<tr><td class="b">Bleu</td><td class="q">45-50°C</td><td style="color:var(--rd)">أحمر كامل</td></tr>
+<tr><td class="b">Saignant</td><td class="q">52-55°C</td><td style="color:#c84040">أحمر وردي</td></tr>
+<tr><td class="b">À point ⭐</td><td class="q">60-65°C</td><td style="color:#c87000">وردي متوسط</td></tr>
+<tr><td class="b">Bien cuit</td><td class="q">75°C+</td><td style="color:var(--il)">بيج / رمادي</td></tr>
+</table></div>
+<div class="ls">أسئلة الامتحان</div>
+<div class="exams">
+<div class="exam"><div class="eq">ما الفرق بين Concentration وExpansion؟</div><div class="ea">Concentration: حرارة جافة مباشرة — العصارة تبقى داخل الغذاء (Rôtir، Sauter، Griller). Expansion: طهي في سائل — العصارة تخرج وتغني المرق (Braiser، Pocher).</div></div>
+<div class="exam"><div class="eq">ما هو Déglacer ولماذا مهم؟</div><div class="ea">Déglacer = إضافة سائل (نبيذ أو مرق) على قدر الشواء الساخن لرفع الترسبات البنية (Sucs de cuisson). هذه الترسبات = مركز النكهة. بدون Déglacer تضيع أهم عنصر في الصوص.</div></div>
+<div class="exam"><div class="eq">ما هو Le Repos وأهميته للستيك؟</div><div class="ea">Le Repos = راحة اللحم 2-5 دقائق بعد الطهي. العصارة تعود للتوزيع المتساوي في كل القطعة. بدون راحة: كل العصارة تخرج فوراً عند القطع والستيك يصبح جافاً.</div></div>
+<div class="exam"><div class="eq">ما هي تقنية Panure à l'Anglaise بالترتيب؟</div><div class="ea">3 طبقات بالترتيب: (1) Fariner = طحين لتجفيف السطح. (2) Anglaise = بيض مخفوق كصمغ. (3) Chapelure = بقسماط للقشرة المقرمشة. الترتيب ثابت لا يتغير.</div></div>
+<div class="exam"><div class="eq">ما هو Monter au beurre؟</div><div class="ea">إضافة زبدة باردة مقطعة على الصوص الساخن بعيداً عن النار. تعطي بريقاً جميلاً وقواماً كريمياً. تُستعمل دائماً كـ Finition في آخر تحضير الصوص.</div></div>
+</div>
+<div class="kw"><div class="kw-l">🏆 كلمات مفتاحية</div><div class="kw-ls">
+<span class="kw-i">Concentration</span><span class="kw-i">Expansion</span><span class="kw-i">Rôtir</span>
+<span class="kw-i">Sauter</span><span class="kw-i">Déglacer</span><span class="kw-i">Sucs</span>
+<span class="kw-i">Bleu · Saignant · À point</span><span class="kw-i">Le Repos</span>
+<span class="kw-i">Émincé</span><span class="kw-i">Cordon Bleu</span><span class="kw-i">Panure</span>
+<span class="kw-i">Maillard</span><span class="kw-i">Sous Vide</span><span class="kw-i">Monter au beurre</span>
+</div></div>`}
+];
+
+// ── MODULE 05 ──
+L[5]=[
+{t:'Riz Pilaf & Légumes Sautés',s:'الأرز الاحترافي + الخضر المشحرة',tg:['Pilaf','Nacrer','Blanchir','Légumes','Cartouche'],
+g:'linear-gradient(135deg,#1a3a1a,#2e6b2e,#50a050)',sc:'rgba(180,255,180,.85)',
+h:`<div class="ls">Riz Pilaf <span class="pr">"ري بيلاف"</span> — الأرز الاحترافي</div>
+<div class="def">Riz Pilaf هو طريقة الطهي الاحترافية للأرز في المطبخ الفرنسي. السر: الأرز يُلمَّع بالزبدة أولاً ثم يُطهى في الفرن مغطى — النتيجة حبات منفصلة تماماً.</div>
+<div class="ls">المكونات والنسبة الذهبية</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Riz Pilaf (4 personnes)</div><div class="tw-hd-s">FOUR 180°C · 18 MINUTES</div></div>
+<div class="tw-meta">
+<div><div class="twm-l">النسبة</div><div class="twm-v">1 : 1.5</div></div>
+<div><div class="twm-l">الفرن</div><div class="twm-v">180°C</div></div>
+<div><div class="twm-l">الوقت</div><div class="twm-v">18 دق</div></div>
+<div><div class="twm-l">الراحة</div><div class="twm-v">5 دق</div></div>
+</div>
+<table class="t">
+<tr><th>مكون</th><th>كمية</th><th>دور</th></tr>
+<tr><td class="b">أرز طويل</td><td class="q">300g</td><td class="r">الأساس</td></tr>
+<tr><td class="b">Fond Blanc ساخن ⭐</td><td class="q">450ml</td><td class="r">النسبة 1:1.5</td></tr>
+<tr><td class="b">زبدة</td><td class="q">40g</td><td class="r">للـ Nacrer</td></tr>
+<tr><td class="b">بصل مفروم ناعم</td><td class="q">1 حبة</td><td class="r">Suage أولاً</td></tr>
+<tr><td class="b">Bouquet Garni</td><td class="q">1</td><td class="r">عطر</td></tr>
+<tr><td class="b">ملح</td><td class="q">QS</td><td class="r">تتبيل</td></tr>
+</table></div>
+<div class="ls">خطوات Riz Pilaf</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Suage البصل</div><div class="s-ti">دبّل البصل في الزبدة بدون تحمير</div><div class="s-de">زبدة + بصل مفروم على نار هادية حتى يصبح شفافاً. ممنوع التحمير — يغير لون الأرز.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Nacrer <span class="pr">"ناسري"</span> ⭐</div><div class="s-ti">لمّع الأرز في الزبدة</div><div class="s-de">زيد الأرز النيء وقلّب حتى كل حبة تتلمّع وتصبح شفافة كاللؤلؤ. هاد يمنع الحبات من الالتصاق ببعض.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Mouiller بـ Fond Blanc الساخن</div><div class="s-ti">نسبة 1 أرز : 1.5 مرق</div><div class="s-de">الـ Fond يكون ساخناً مسبقاً. زيد Bouquet Garni + ملح. حمّي حتى يبدأ Frémissement.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">Cartouche <span class="pr">"كارتوش"</span> + Fرن 180°C</div><div class="s-ti">غطّ بورق الزبدة ثم الغطاء</div><div class="s-de">Cartouche = دائرة من ورق الزبدة المُثقب فوق الأرز مباشرة — تمنع التبخر الزائد وتوزع الحرارة. 18 دقيقة في الفرن 180°C.</div></div></div>
+<div class="step"><div class="sn">05</div><div><div class="s-fr">Repos + Égrener</div><div class="s-ti">راحة 5 دقائق ثم فك الحبات</div><div class="s-de">أخرج من الفرن، أزل Bouquet Garni، وفك الحبات بشوكة من الحواف للوسط. الحبات يجب أن تكون منفصلة تماماً.</div></div></div>
+</div>
+<div class="ls">Légumes Sautés <span class="pr">"ليغوم سوتي"</span> — الخضر المشحرة</div>
+<div class="tw"><table class="t">
+<tr><th>الخضرة</th><th>التقطيع</th><th>وقت Sauter</th><th>ملاحظة</th></tr>
+<tr><td class="b">كوسة</td><td>Rondelles أو Brunoise</td><td class="q">3-4 دق</td><td class="r">نار عالية — لا ماء</td></tr>
+<tr><td class="b">فلفل</td><td>Julienne</td><td class="q">4-5 دق</td><td class="r">يحتفظ بالقرمشة</td></tr>
+<tr><td class="b">مشروم</td><td>شرائح</td><td class="q">3 دق</td><td class="r">لا تحشن المقلاة!</td></tr>
+<tr><td class="b">جزر</td><td>Julienne</td><td class="q">بعد Blanchir 2 دق</td><td class="r">Blanchir أولاً</td></tr>
+<tr><td class="b">فاصوليا خضراء</td><td>كاملة</td><td class="q">بعد Blanchir 2 دق</td><td class="r">Blanchir أولاً</td></tr>
+</table></div>
+<div class="note">⭐ <strong>Blanchir</strong> <span class="pr">"بلونشير"</span> للخضر الصلبة أولاً: ماء مغلي مملح → 2-3 دقائق → ماء بارد جداً (Choc thermique). الهدف: إيقاف الطهي + الحفاظ على اللون الأخضر الجميل.</div>`},
+
+{t:'Pommes de Terre — البطاطا',s:'5 طرق تحضير البطاطا الاحترافية',tg:['Dauphine','Duchesse','Sautées','Purée','Blanchir'],
+g:'linear-gradient(135deg,#2a3a10,#4a6a10,#80a030)',sc:'rgba(220,255,150,.85)',
+h:`<div class="ls">البطاطا في المطبخ الاحترافي</div>
+<div class="def">البطاطا هي المرافق الأكثر استعمالاً في المطبخ الفرنسي. 5 طرق تحضير رئيسية — كل طريقة تعطي قواماً ومذاقاً مختلفاً.</div>
+<div class="ls">الطرق الخمس</div>
+<div class="tw"><table class="t">
+<tr><th>الاسم</th><th>النطق</th><th>الطريقة</th><th>القوام</th><th>الاستعمال</th></tr>
+<tr><td class="b">Sautées</td><td class="q">"سوتي"</td><td>مسلوق نصفاً + Sauter</td><td>قرمشة خارجية</td><td class="r">مرافق عام</td></tr>
+<tr><td class="b">Purée ⭐</td><td class="q">"بوري"</td><td>مسلوق + هرس + زبدة + حليب</td><td>ناعم كريمي</td><td class="r">مع كل اللحوم</td></tr>
+<tr><td class="b">Duchesse</td><td class="q">"دوشيس"</td><td>Purée + صفار → فرن أو قلي</td><td>هرمي مقرمش</td><td class="r">تقديم فاخر</td></tr>
+<tr><td class="b">Dauphine</td><td class="q">"دوفين"</td><td>Purée + Pâte à Choux → قلي</td><td>هش من الخارج</td><td class="r">مطاعم راقية</td></tr>
+<tr><td class="b">Gratinées</td><td class="q">"غراتيني"</td><td>شرائح + كريمة + جبن + فرن</td><td>دافئ دسم</td><td class="r">Gratin Dauphinois</td></tr>
+</table></div>
+<div class="ls">Purée Parfaite <span class="pr">"بوري بارفي"</span> — الخطوات</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Cuisson dans l'eau salée</div><div class="s-ti">بطاطا بالجلد في ماء بارد مملح</div><div class="s-de">ابدأ بماء بارد — تنضج بالتساوي. لا تسلخ قبل الطهي — الجلد يمنع امتصاص الماء.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Passer au moulin à légumes ⭐</div><div class="s-ti">الطاحونة الخضراء — لا Mixer!</div><div class="s-de">المهروس يعطي قوام ناعم. Mixer = الغلوتين يتنشط → قوام لاصق مطاطي. هذا الخطأ الأشهر في Purée.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Dessécher + Monter</div><div class="s-ti">جفّف على النار ثم زيد الزبدة</div><div class="s-de">ضع الهريسة على نار خفيفة دقيقة لتجفيف الماء الزائد. ثم زيد زبدة باردة + حليب ساخن مع الخفق.</div></div></div>
+</div>
+<div class="ls">Pommes Dauphine — التفاصيل</div>
+<div class="tw"><table class="t">
+<tr><th>المكون</th><th>النسبة</th><th>الدور</th></tr>
+<tr><td class="b">Purée de pommes de terre</td><td class="q">2/3</td><td class="r">القاعدة</td></tr>
+<tr><td class="b">Pâte à Choux ⭐</td><td class="q">1/3</td><td class="r">الهشاشة عند القلي</td></tr>
+</table><div class="tw-nt">تُقلى في زيت 170°C حتى تصبح ذهبية ومنتفخة</div></div>
+<div class="note gr">💡 <strong>Gratin Dauphinois</strong> <span class="pr">"غراتان دوفينوا"</span>: شرائح بطاطا رقيقة + كريمة سائلة + ثوم + جوزة الطيب + جبن Gruyère. فرن 160°C لمدة 1h30. الشهير جداً في المطاعم الفرنسية.</div>`},
+
+{t:'Taillage des Légumes — تقطيع الخضر',s:'التقطيع الاحترافي للمرافقات',tg:['Brunoise','Julienne','Jardinière','Paysanne','Tournée'],
+g:'linear-gradient(135deg,#0d2a10,#1a5a20,#2a8a40)',sc:'rgba(150,255,170,.85)',
+h:`<div class="ls">مراجعة التقطيع + التقطيعات الجديدة</div>
+<div class="tw"><table class="t">
+<tr><th>الاسم</th><th>الحجم</th><th>الخضرة المناسبة</th><th>الاستعمال</th></tr>
+<tr><td class="b">Brunoise</td><td class="q">2×2×2mm</td><td>جزر، كرفس، كراث</td><td class="r">صوص، تزيين</td></tr>
+<tr><td class="b">Macédoine</td><td class="q">5×5×5mm</td><td>جزر، فاصوليا، بطاطا</td><td class="r">سلطات، مرافقات</td></tr>
+<tr><td class="b">Jardinière</td><td class="q">4mm×4cm</td><td>جزر، فاصوليا، بطاطا</td><td class="r">مرافقات كلاسيكية</td></tr>
+<tr><td class="b">Julienne</td><td class="q">3mm×5cm</td><td>جزر، كرفس، فلفل</td><td class="r">تزيين، سلطات</td></tr>
+<tr><td class="b">Paysanne</td><td class="q">1×1×3mm</td><td>جزر، كرفس، بطاطا</td><td class="r">شوربات</td></tr>
+<tr><td class="b">Chiffonade</td><td class="q">خيوط رفيعة</td><td>خس، ملفوف، أعشاب</td><td class="r">تزيين، سلطات</td></tr>
+<tr><td class="b">Tournée ⭐</td><td class="q">بيضاوي 7 أوجه</td><td>جزر، بطاطا، كوسة</td><td class="r">تقديم فاخر فقط</td></tr>
+<tr><td class="b">Ciseler</td><td class="q">خيوط ناعمة</td><td>بصل، Échalotes</td><td class="r">صوص، قاعدة طهي</td></tr>
+</table></div>
+<div class="ls">Tournée <span class="pr">"تورني"</span> — التقطيع الفاخر</div>
+<div class="def">Tournée = شكل بيضاوي ب 7 أوجه متساوية. يُستعمل فقط في المطاعم الراقية للتقديم الجمالي. يحتاج سكين Office خاص وتدريب طويل. <strong>لا يُستعمل أبداً في الطهي اليومي.</strong></div>
+<div class="ls">مبدأ Blanchir للخضر</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Eau bouillante + Sel</div><div class="s-ti">ماء مغلي مملح كثيراً</div><div class="s-de">الملح يحافظ على اللون الأخضر + يرفع درجة الغليان. يجب أن يكون الماء يغلي بشكل عنيف.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Choc thermique ⭐</div><div class="s-ti">ماء بارد جداً + ثلج فوراً</div><div class="s-de">بعد الخضر من ماء الغلي مباشرة في ماء الثلج. <strong>يوقف الطهي فوراً</strong> ويثبت اللون الأخضر الجميل. هذا هو السر.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Égoutter + Sauter</div><div class="s-ti">صفّي ثم شحّر للتقديم</div><div class="s-de">عند التقديم: Sauter سريع بالزبدة — زيد ملح + فلفل. لا تطهي أكثر.</div></div></div>
+</div>
+<div class="note re">⚠️ الخضر الخضراء (فاصوليا، بازلاء، كوسة) = Blanchir ضروري. الخضر البرتقالية والبيضاء (جزر، بطاطا) = Blanchir اختياري حسب الطريقة.</div>`},
+
+{t:'Fiche & Révision — Module 05',s:'ملخص المرافقات + أسئلة الامتحان',tg:['Révision','Fiche','Examen','Garnitures'],
+g:'linear-gradient(135deg,#0d2010,#1a4a20,#2a7040)',sc:'rgba(180,255,200,.85)',
+h:`<div class="ls">ملخص Riz Pilaf</div>
+<div class="tw"><table class="t">
+<tr><th>الخطوة</th><th>التفصيل</th><th>السبب</th></tr>
+<tr><td class="b">Suage البصل</td><td>زبدة + بدون تحمير</td><td class="r">نكهة بدون مرارة</td></tr>
+<tr><td class="b">Nacrer الأرز</td><td>حتى يصبح شفافاً</td><td class="r">منع الالتصاق</td></tr>
+<tr><td class="b">النسبة</td><td>1 أرز : 1.5 Fond</td><td class="r">نضج مثالي</td></tr>
+<tr><td class="b">Cartouche</td><td>ورق الزبدة المثقب</td><td class="r">توزيع الحرارة + تحكم في البخار</td></tr>
+<tr><td class="b">الفرن</td><td>180°C / 18 دق</td><td class="r">طهي متساوٍ</td></tr>
+<tr><td class="b">Égrener</td><td>شوكة من الحواف للوسط</td><td class="r">حبات منفصلة</td></tr>
+</table></div>
+<div class="ls">ملخص طرق البطاطا</div>
+<div class="tw"><table class="t">
+<tr><th>الطريقة</th><th>التقنية</th><th>القوام</th></tr>
+<tr><td class="b">Sautées</td><td>مسلوق نصفاً + Sauter</td><td class="r">قرمش + طري</td></tr>
+<tr><td class="b">Purée</td><td>مسلوق + مهروس + زبدة + حليب</td><td class="r">ناعم كريمي</td></tr>
+<tr><td class="b">Duchesse</td><td>Purée + صفار → شكل هرمي</td><td class="r">هرمي مقرمش</td></tr>
+<tr><td class="b">Dauphine</td><td>Purée + Choux → قلي</td><td class="r">هش منتفخ</td></tr>
+</table></div>
+<div class="ls">أسئلة الامتحان</div>
+<div class="exams">
+<div class="exam"><div class="eq">ما هو Nacrer ولماذا ضروري في Pilaf؟</div><div class="ea">Nacrer = تقليب الأرز النيء في الزبدة الساخنة حتى تصبح كل حبة شفافة كاللؤلؤ. ضروري لأنه يُغلق سطح الحبة بطبقة دهنية تمنع امتصاص الماء الزائد والالتصاق. بدونه الأرز يصبح عجينياً.</div></div>
+<div class="exam"><div class="eq">ما هو Cartouche وما دوره؟</div><div class="ea">Cartouche = دائرة من ورق الزبدة المُثقب توضع فوق الأرز مباشرة في القدر. دوره: يتحكم في البخار (لا يهرب كله ولا يتكثف كله)، ويوزع الحرارة بالتساوي. النتيجة: أرز ناضج بشكل متساوٍ.</div></div>
+<div class="exam"><div class="eq">لماذا لا نستعمل Mixer لعمل Purée؟</div><div class="ea">Mixer يُنشّط الغلوتين في النشا — الـ Purée تصبح لاصقة ومطاطية بدل ناعمة وكريمية. الصح: مهروس يدوي (Moulin à légumes) يُعطي قواماً هشاً وخفيفاً.</div></div>
+<div class="exam"><div class="eq">ما هو Choc thermique في Blanchir؟</div><div class="ea">Choc thermique = تحويل الخضر فوراً من ماء الغليان لماء الثلج. يوقف الطهي فجأة ويثبت اللون الأخضر الجميل. بدونه الخضر تكمل الطهي من الحرارة الداخلية وتصبح مصفرة ورخوة.</div></div>
+</div>
+<div class="kw"><div class="kw-l">🏆 كلمات مفتاحية</div><div class="kw-ls">
+<span class="kw-i">Nacrer</span><span class="kw-i">Cartouche</span><span class="kw-i">Pilaf</span>
+<span class="kw-i">Blanchir</span><span class="kw-i">Choc thermique</span><span class="kw-i">Égrener</span>
+<span class="kw-i">Purée</span><span class="kw-i">Dauphine</span><span class="kw-i">Duchesse</span>
+<span class="kw-i">Tournée</span><span class="kw-i">Jardinière</span><span class="kw-i">Ciseler</span>
+</div></div>`}
+];
+
+// ── MODULE 06 ──
+L[6]=[
+{t:'Pâte Brisée & Sablée',s:'العجائن القصيرة — الهشة والمحلاة',tg:['Brisée','Sablée','Sablage','Fraiser','Repos'],
+g:'linear-gradient(135deg,#2a1a0a,#6b4010,#c8820a)',sc:'rgba(255,220,140,.85)',
+h:`<div class="ls">العجائن القصيرة — Pâtes Courtes</div>
+<div class="def"><span class="fr">Pâtes Courtes</span> <span class="pr">"باط كورط"</span> = عجائن هشة لا مطاطة. السر: <strong>الزبدة تُغلف جزيئات الدقيق</strong> وتمنع تنشيط الغلوتين — الناتج: عجينة تتفتت لا تمتد.</div>
+<div class="tw"><table class="t">
+<tr><th></th><th>Pâte Brisée <span class="pr">"بريزي"</span></th><th>Pâte Sablée <span class="pr">"سابلي"</span></th></tr>
+<tr><td class="b">الاستعمال</td><td>فطائر مالحة (Quiche)</td><td class="r">فطائر حلوة (Tarte)</td></tr>
+<tr><td class="b">الزبدة</td><td>باردة جداً</td><td class="r">طرية Pommade</td></tr>
+<tr><td class="b">السكر</td><td>بدون أو قليل</td><td class="r">سكر بودرة كثير</td></tr>
+<tr><td class="b">البيض</td><td>بيض + ماء بارد</td><td class="r">بيض كامل + صفار</td></tr>
+<tr><td class="b">التقنية</td><td>Sablage + Fraiser</td><td class="r">Crémage Pommade</td></tr>
+<tr><td class="b">القوام</td><td>هش غير محلى</td><td class="r">هش حلو يذوب</td></tr>
+</table></div>
+<div class="ls">Pâte Brisée — الطريقة الكاملة</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Pâte Brisée (1 قالب 26cm)</div></div>
+<table class="t">
+<tr><th>مكون</th><th>كمية</th><th>الحالة</th></tr>
+<tr><td class="b">دقيق T55</td><td class="q">250g</td><td class="r">منخول</td></tr>
+<tr><td class="b">زبدة ⭐</td><td class="q">125g</td><td class="r">باردة جداً — مكعبات</td></tr>
+<tr><td class="b">بيضة</td><td class="q">1</td><td class="r">درجة الغرفة</td></tr>
+<tr><td class="b">ماء بارد</td><td class="q">2-3 م.ك</td><td class="r">إذا لزم</td></tr>
+<tr><td class="b">ملح</td><td class="q">5g</td><td class="r">مذاب في الماء</td></tr>
+</table></div>
+<div class="steps">
+<div class="step"><div class="sn g">01</div><div><div class="s-fr">Sablage <span class="pr">"سابلاج"</span> ⭐</div><div class="s-ti">فرك الزبدة الباردة مع الدقيق</div><div class="s-de">الزبدة الباردة مكعبات + دقيق — افرك بأطراف الأصابع بسرعة حتى يصبح مثل الرمال الخشنة. <strong>السرعة مهمة</strong>: الزبدة لا تذوب من حرارة اليدين.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="s-fr">Incorporer le liquide</div><div class="s-ti">زيد البيض + الماء المملح</div><div class="s-de">اصنع حفرة في الوسط، زيد البيض + الماء المملح. اخلط بسرعة حتى تتجمع العجينة — لا تعجن.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Fraiser <span class="pr">"فريزي"</span> ⭐</div><div class="s-ti">مرة واحدة بكف اليد</div><div class="s-de">ادفع العجينة بكف يدك على الطاولة مرة واحدة فقط — توحّد الزبدة بدون تنشيط الغلوتين. <strong>مرة واحدة فقط</strong> — الزيادة تخرب العجينة.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">Repos 30 min ⭐</div><div class="s-ti">براد مغطى</div><div class="s-de">البراد 30 دقيقة على الأقل. الغلوتين يسترخي — بدون راحة العجينة تنكمش في الفرن وتتشوه.</div></div></div>
+</div>
+<div class="note">💡 <strong>Cuire à blanc</strong> <span class="pr">"كوير أ بلون"</span>: خبز العجينة بدون حشوة مسبقاً. توضع حبوب (أو ورق + أوزان) لمنع الانتفاخ. 15 دقيقة 180°C. ضروري لكل Quiche وTarte حلوة.</div>`},
+
+{t:'Pâte Feuilletée — العجينة الورقية',s:'تقنية Tourage + 729 طبقة',tg:['Feuilletée','Tourage','Détrempe','Beurrage','729 طبقة'],
+g:'linear-gradient(135deg,#3a2a00,#8a6a00,#d4a820)',sc:'rgba(255,235,150,.85)',
+h:`<div class="ls">المعجزة الفرنسية — 729 طبقة</div>
+<div class="def"><span class="fr">Pâte Feuilletée</span> <span class="pr">"باط فوييتي"</span> = العجينة الورقية. 6 طيات بسيطة تعطي <strong>3⁶ = 729 طبقة</strong> رقيقة. كل طبقة زبدة محاصرة بين طبقتي عجين — في الفرن البخار يرفع الطبقات.</div>
+<div class="tw"><table class="t">
+<tr><th>المصطلح</th><th>النطق</th><th>المعنى</th></tr>
+<tr><td class="b">Détrempe</td><td class="q">"ديتروم"</td><td class="r">العجينة الأساسية قبل الزبدة</td></tr>
+<tr><td class="b">Beurrage</td><td class="q">"بوراج"</td><td class="r">كتلة الزبدة المسطحة</td></tr>
+<tr><td class="b">Tourage</td><td class="q">"توراج"</td><td class="r">تقنية الطي — 6 مرات</td></tr>
+<tr><td class="b">Tour Simple</td><td class="q">"تور سيمبل"</td><td class="r">طية واحدة ثلاثية</td></tr>
+<tr><td class="b">Repos</td><td class="q">"ربو"</td><td class="r">راحة 30 دق في البراد بين كل طيتين</td></tr>
+</table></div>
+<div class="ls">خطوات Tourage</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Détrempe — العجينة الأساسية</div><div class="s-ti">دقيق + ماء + ملح + قليل زبدة</div><div class="s-de">لا سكر، لا بيض. عجن حتى تتجمع بدون تطرية. استراحة 30 دقيقة في البراد.</div></div></div>
+<div class="step"><div class="sn">02</div><div><div class="s-fr">Beurrage ⭐</div><div class="s-ti">سطّح كتلة الزبدة الباردة</div><div class="s-de">الزبدة تكون نفس درجة حرارة العجينة (بارد لكن طيّع). اسطحها بالشوبك على شكل مربع 15cm.</div></div></div>
+<div class="step"><div class="sn g">03</div><div><div class="s-fr">Envelopper — لفّ الزبدة</div><div class="s-ti">العجينة تلفّ الزبدة كالظرف</div><div class="s-de">افرد العجينة مربع أكبر، ضع الزبدة في الوسط، اطوِ الأطراف كالظرف. دبّس الحواف جيداً.</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">6 Tours Simples ⭐</div><div class="s-ti">6 طيات بسيطة = 729 طبقة</div><div class="s-de">كل طية: افرد طولياً → طوِ ثلاثاً (كالرسالة) → ادر 90° → افرد → طوِ ثانية → براد 30 دق. كرر 3 مرات (= 6 طيات). <strong>لا تتجاوز 2 طيات بدون راحة.</strong></div></div></div>
+</div>
+<div class="note bl">ℹ️ <strong>سر النجاح:</strong> الزبدة والعجينة يجب أن يكونا <strong>بنفس درجة الصلابة</strong>. إذا الزبدة صلبة جداً = تتكسر وتخرق العجينة. إذا الزبدة طرية جداً = تختلط مع العجين وتضيع الطبقات.</div>
+<div class="ls">استعمالات Feuilletée</div>
+<div class="tw"><table class="t">
+<tr><th>الحلوى/الطبق</th><th>الشكل</th></tr>
+<tr><td class="b">Mille-feuille <span class="pr">"ميل فوي"</span></td><td class="r">طبقات مستطيلة + كريمة</td></tr>
+<tr><td class="b">Vol-au-vent <span class="pr">"فول أو فون"</span></td><td class="r">قوالب دائرية مجوفة</td></tr>
+<tr><td class="b">Feuilletés apéritif</td><td class="r">أعواد صغيرة + جبن/زيتون</td></tr>
+<tr><td class="b">Galette des Rois</td><td class="r">دائرة مع حشوة Frangipane</td></tr>
+</table></div>`},
+
+{t:'Pâte à Choux & Pizza',s:'عجينة الإكلير + عجينة البيتزا + التورتيا',tg:['Choux','Panade','Éclair','Pizza','Tortilla'],
+g:'linear-gradient(135deg,#1a1a3a,#3a3a7a,#6060c0)',sc:'rgba(200,210,255,.85)',
+h:`<div class="ls">Pâte à Choux <span class="pr">"باط أ شو"</span> — عجينة البخار</div>
+<div class="def"><span class="fr">Pâte à Choux</span> ترتفع <strong>بالبخار لا بالخميرة</strong>. الماء في العجينة يتحول لبخار في الفرن ويُنشئ فراغاً داخلياً. المبدأ الفيزيائي: الضغط الداخلي يدفع العجينة للخارج.</div>
+<div class="tw">
+<div class="tw-hd"><div class="tw-hd-t">📋 Pâte à Choux</div><div class="tw-hd-s">ÉCLAIRS · CHOUX · PROFITEROLES</div></div>
+<table class="t">
+<tr><th>مكون</th><th>كمية</th><th>دور</th></tr>
+<tr><td class="b">ماء</td><td class="q">250ml</td><td class="r">مصدر البخار</td></tr>
+<tr><td class="b">زبدة</td><td class="q">100g</td><td class="r">نعومة + لون</td></tr>
+<tr><td class="b">دقيق T45</td><td class="q">150g</td><td class="r">الهيكل</td></tr>
+<tr><td class="b">بيض ⭐</td><td class="q">4-5 بيضات</td><td class="r">البخار الداخلي + الهشاشة</td></tr>
+<tr><td class="b">ملح + سكر</td><td class="q">5g + 5g</td><td class="r">تتبيل + لون</td></tr>
+</table></div>
+<div class="ls">خطوات Choux</div>
+<div class="steps">
+<div class="step"><div class="sn">01</div><div><div class="s-fr">Panade <span class="pr">"بانادا"</span> ⭐</div><div class="s-ti">ماء + زبدة + دقيق على النار</div><div class="s-de">غلي الماء + الزبدة → زيد الدقيق دفعة واحدة → قلّب بقوة على النار حتى تنفصل العجينة عن جدران القدر وتشكّل كرة.</div></div></div>
+<div class="step"><div class="sn g">02</div><div><div class="s-fr">Dessécher ⭐</div><div class="s-ti">جفّف على النار دقيقتين</div><div class="s-de">بعد تكوين الكرة، استمر في التقليب على النار دقيقتين لتجفيف الرطوبة الزائدة. هذا ضروري لاستيعاب البيض.</div></div></div>
+<div class="step"><div class="sn">03</div><div><div class="s-fr">Incorporer les œufs</div><div class="s-ti">بيضة بيضة خارج النار</div><div class="s-de">بعيداً عن النار — زيد بيضة، قلّب حتى تُمتص تماماً، ثم بيضة ثانية. العجينة الجاهزة: تسقط من الملعقة كـ "حرف V".</div></div></div>
+<div class="step"><div class="sn">04</div><div><div class="s-fr">Dresser + Cuire 200°C</div><div class="s-ti">شكّل بكيس الحلواني</div><div class="s-de"><strong>لا تفتح الفرن!</strong> الفرن 200°C لـ 20-25 دقيقة. فتح الفرن = البخار يهرب والـ Choux تنهار فوراً.</div></div></div>
+</div>
+<div class="ls">Pizza & Tortilla — العجائن الشعبية</div>
+<div class="two">
+<div class="tw"><div class="tw-hd"><div class="tw-hd-t">Pizza <span class="pr">"بيتزا"</span></div></div>
+<table class="t">
+<tr><td class="b">دقيق T55</td><td class="q">350g</td></tr>
+<tr><td class="b">ماء دافئ</td><td class="q">210ml</td></tr>
+<tr><td class="b">خميرة بولانجير</td><td class="q">10g</td></tr>
+<tr><td class="b">زيت زيتون</td><td class="q">2 م.ك</td></tr>
+<tr><td class="b">ملح</td><td class="q">7g</td></tr>
+</table>
+<div class="tw-nt">فرن ساخن 250°C — أساس حجر</div></div>
+<div class="tw"><div class="tw-hd"><div class="tw-hd-t">Tortilla <span class="pr">"تورتييا"</span></div></div>
+<table class="t">
+<tr><td class="b">دقيق T55</td><td class="q">300g</td></tr>
+<tr><td class="b">ماء دافئ</td><td class="q">150ml</td></tr>
+<tr><td class="b">زيت</td><td class="q">2 م.ك</td></tr>
+<tr><td class="b">ملح</td><td class="q">5g</td></tr>
+</table>
+<div class="tw-nt">بدون خميرة — مقلاة جافة ساخنة</div></div>
+</div>
+<div class="note gr">💡 <strong>Quiche Lorraine</strong> <span class="pr">"كيش لورين"</span>: Pâte Brisée + Migaine (3 بيض + 300ml كريمة + ملح + فلفل + جوزة الطيب) + Lardons (لحم مقدد) + جبن Gruyère. فرن 180°C لـ 35 دقيقة.</div>`},
+
+{t:'Fiche & Révision — Module 06',s:'ملخص العجائن + أسئلة الامتحان',tg:['Révision','Fiche','Examen','Pâtes'],
+g:'linear-gradient(135deg,#2a1a00,#6b4a10,#c89030)',sc:'rgba(255,235,170,.85)',
+h:`<div class="ls">ملخص العجائن الأربعة</div>
+<div class="tw"><table class="t">
+<tr><th>العجينة</th><th>التقنية</th><th>الخميرة</th><th>الاستعمال</th></tr>
+<tr><td class="b">Brisée</td><td>Sablage + Fraiser</td><td>لا</td><td class="r">Quiche، فطائر مالحة</td></tr>
+<tr><td class="b">Sablée</td><td>Crémage Pommade</td><td>لا</td><td class="r">Tarte حلوة، بسكويت</td></tr>
+<tr><td class="b">Feuilletée</td><td>Tourage × 6</td><td>لا</td><td class="r">Mille-feuille، Vol-au-vent</td></tr>
+<tr><td class="b">Choux</td><td>Panade + بيض</td><td>بخار!</td><td class="r">Éclair، Profiterole</td></tr>
+<tr><td class="b">Pizza</td><td>عجن عادي</td><td>نعم (Levure)</td><td class="r">بيتزا</td></tr>
+<tr><td class="b">Tortilla</td><td>عجن بسيط</td><td>لا</td><td class="r">مقلاة جافة</td></tr>
+</table></div>
+<div class="ls">المقارنة الأساسية</div>
+<div class="tw"><table class="t">
+<tr><th>المعيار</th><th>Brisée</th><th>Sablée</th><th>Feuilletée</th><th>Choux</th></tr>
+<tr><td class="b">الزبدة</td><td>باردة</td><td class="r">Pommade</td><td class="r">باردة صلبة</td><td class="r">مذابة</td></tr>
+<tr><td class="b">الراحة</td><td>30 دق</td><td class="r">30 دق</td><td class="r">30 دق × 3</td><td class="r">لا</td></tr>
+<tr><td class="b">الارتفاع</td><td>لا</td><td class="r">لا</td><td class="r">طبقات</td><td class="r">بخار</td></tr>
+</table></div>
+<div class="ls">أسئلة الامتحان</div>
+<div class="exams">
+<div class="exam"><div class="eq">ما هو Sablage ولماذا الزبدة يجب أن تكون باردة؟</div><div class="ea">Sablage = فرك الزبدة الباردة مع الدقيق بأطراف الأصابع حتى يصبح مثل الرمال. الزبدة الباردة تُغلف جزيئات الدقيق بدون أن تذوب — تمنع تنشيط الغلوتين — النتيجة: عجينة هشة لا مطاطة.</div></div>
+<div class="exam"><div class="eq">ما هو Fraiser وكم مرة؟</div><div class="ea">Fraiser = دفع العجينة بكف اليد على الطاولة لتوحيد الزبدة. مرة واحدة فقط — الزيادة تُنشّط الغلوتين وتجعل العجينة مطاطة صلبة.</div></div>
+<div class="exam"><div class="eq">لماذا Choux ترتفع بدون خميرة؟</div><div class="ea">Choux ترتفع بالبخار: الماء الموجود في العجينة (من البيض والماء) يتحول لبخار في الفرن الساخن — الضغط الداخلي يدفع العجينة للتمدد. لهذا ممنوع فتح الفرن: يُخرج البخار وتنهار.</div></div>
+<div class="exam"><div class="eq">كم طبقة في Feuilletée بعد 6 طيات وكيف؟</div><div class="ea">3⁶ = 729 طبقة. كل طية بسيطة تضاعف الطبقات × 3. بعد طية 1 = 3، بعد 2 = 9، بعد 3 = 27، بعد 4 = 81، بعد 5 = 243، بعد 6 = 729. السر: الزبدة والعجينة بنفس درجة الصلابة.</div></div>
+<div class="exam"><div class="eq">ما هي Migaine في Quiche Lorraine؟</div><div class="ea">Migaine = الخليط السائل للـ Quiche: 3 بيض + 300ml كريمة سائلة + ملح + فلفل + جوزة الطيب. يُسكب فوق الـ Lardons (لحم مقدد) والجبن في عجينة Brisée مخبوزة مسبقاً (Cuire à blanc).</div></div>
+</div>
+<div class="kw"><div class="kw-l">🏆 كلمات مفتاحية — كل Module 06</div><div class="kw-ls">
+<span class="kw-i">Sablage</span><span class="kw-i">Fraiser</span><span class="kw-i">Brisée</span>
+<span class="kw-i">Sablée</span><span class="kw-i">Tourage</span><span class="kw-i">Feuilletée</span>
+<span class="kw-i">Détrempe</span><span class="kw-i">Beurrage</span><span class="kw-i">729 طبقة</span>
+<span class="kw-i">Panade</span><span class="kw-i">Dessécher</span><span class="kw-i">Choux</span>
+<span class="kw-i">Cuire à blanc</span><span class="kw-i">Migaine</span><span class="kw-i">Repos</span>
+</div></div>`}
+];
+
+
+// ══ DATA: AUDIO v2 — فقرات طويلة، شريط يمشي بشكل طبيعي ══
+const AUDIO={
+'1-0':{title:'السلطات الكلاسيكية',parts:[
+  {t:'مرحباً بك في الدرس الأول من دبلوم الطبخ الاحترافي. اليوم نتعلم السلطات الكلاسيكية الفرنسية الثلاث الأساسية. هذه السلطات هي نقطة البداية لكل طاهٍ محترف لأنها تُعلمنا مفهوم التوازن بين الحموضة والدهون، وهو المبدأ الذي يحكم كل صوص بارد في المطبخ.'},
+  {t:'الأولى هي سلطة سيزر. مكوناتها: خس روماني طازج، صدر دجاج مشوي مقطع شرائح، كروتون وهو خبز محمص بالزبدة مكعبات، وجبن بارميزان مبشور. لكن السر الحقيقي هو الصوص. صوص السيزر يحتوي على مايونيز وزيت زيتون وخردل وعصير ليمون، والمكون السري الذي يغير كل شيء هو سمك الأنشوفة المهروس. الأنشوفة تعطي نكهة الأوماني العميقة، النكهة الخامسة التي لا يستطيع أحد أن يتجاهلها لكن لا يعرف سببها.'},
+  {t:'الثانية هي سلطة نيصواز، من مدينة نيس في جنوب فرنسا. تحتوي على تونة مشوية أو معلبة جيدة النوعية، فاصوليا خضراء مسلوقة قليلاً وليس كثيراً، طماطم طازجة، بيض مسلوق مقطع أرباعاً، وزيتون أسود. هذه السلطة تُقدَّم مرتبة وليس مخلوطة، كل مكون في مكانه ليظهر بألوانه الجميلة. الثالثة هي سلطة الشيف، وهي أيضاً مُرتَّبة لا مخلوطة، وتحتوي على بطاطا مطهية وجزر مسلوق وخيار وشمندر وبيض مسلوق.'},
+  {t:'الصوص المشترك لكل هذه السلطات هو الفينيغريت. وهو ما سنتعلمه بالتفصيل في الدرس التالي. الشيء المهم الذي يجب أن تحفظه الآن هو أن الفينيغريت لا يُضاف على السلطة إلا في اللحظة الأخيرة تماماً قبل التقديم. السبب هو ظاهرة الأسمزة، يعني الملح في الصوص يسحب الماء من الخضر فتصبح رخوة وتفقد قوامها المقرمش. هذا الخطأ يدمر السلطة كلها حتى لو كانت مكوناتها ممتازة.'},
+]},
+'1-1':{title:'الفينيغريت والتقنية',parts:[
+  {t:'في هذا الدرس نتعلم أهم قاعدة في المطبخ الفرنسي البارد: نسبة الفينيغريت الصحيحة. القاعدة بسيطة جداً لكن يجب حفظها جيداً. ثلاثة أجزاء زيت مقابل جزء واحد خل. هذه النسبة ثابتة لا تتغير أبداً في أي مطبخ احترافي في العالم. إذا زدت الخل الصوص سيصبح حامضاً جداً، وإذا زدت الزيت سيصبح ثقيلاً ودهنياً بدون توازن.'},
+  {t:'الخطوة الأولى والأهم هي البداية بالخردل دائماً. الخردل هو عامل الاستحلاب، أو بالفرنسية أجون إيموليسيفيون. معنى ذلك أنه يربط الزيت والخل ببعضهما ويمنع انفصالهما. بدون الخردل الصوص ينفصل فوراً إلى طبقتين ولا يمكنك توحيده مهما خلطت. أذب الخردل في الخل أولاً مع الملح والفلفل وقلب حتى يتجانس تماماً.'},
+  {t:'الخطوة الثانية والحاسمة هي إضافة الزيت. لا تضف الزيت دفعة واحدة أبداً. بل أضفه ببطء شديد جداً كخيط رفيع، مع الخفق المستمر. هذه العملية تسمى الإيمولسيون. الزيت يتحول إلى قطرات صغيرة جداً موزعة بالتساوي في الخل. النتيجة صوص كريمي متجانس يلتصق بالخضر. إذا أضفت الزيت بسرعة أو دفعة واحدة، الإيمولسيون لن يتشكل والصوص سيبقى سائلاً.'},
+  {t:'التحذير الأخير والمهم: الصوص دائماً في اللحظة الأخيرة. لا تضع الفينيغريت على السلطة مبكراً حتى لو كانت في البراد. الملح في الصوص يبدأ فوراً بسحب الماء من الخضر بظاهرة الأسمزة، فتصبح الخضر رخوة وتخرج مياهها وتفقد ألوانها. احفظ القاعدة: ثلاثة زيت، واحد خل، خردل أولاً، والصوص في الأخير.'},
+]},
+'1-2':{title:'التقطيع الاحترافي',parts:[
+  {t:'درس اليوم عن التقطيع الاحترافي، أو ما يسميه الفرنسيون التاياج. قبل أن نتعلم الأنواع، لنفهم لماذا التقطيع الموحد مهم جداً. السبب الأول هو الطهي المتساوي: كل قطعة بنفس الحجم تنضج في نفس الوقت بالضبط. القطع المختلفة الحجم تعني أن بعضها سيكون ناضجاً وبعضها نيئاً في نفس الطبق. السبب الثاني هو التقديم الاحترافي: المظهر المنظم والمتساوي يعكس مستوى الطاهي ودقته.'},
+  {t:'النوع الأول هو البروانوا. مكعبات صغيرة جداً، حجمها ملليمتران في ملليمتران في ملليمتران. هو أصغر تقطيع في المطبخ الاحترافي ويحتاج دقة عالية. يُستعمل في الصوص والحشوات والتزيين الدقيق. النوع الثاني هو الجوليين. أعواد رفيعة جداً، ثلاثة ملليمترات عرضاً وخمسة سنتيمترات طولاً. يُستعمل للتزيين وفي السلطات النيئة لأن شكله جميل.'},
+  {t:'النوع الثالث هو الميربوا. مكعبات كبيرة، سنتيمتر في سنتيمتر. لكن انتبه: الميربوا لا يُقدَّم أبداً للزبون. يُستعمل فقط كأساس نكهة للمرق والصوص، ويُصفى ويُرمى في الأخير. لهذا حجمه كبير لأنه لا يهم شكله. النوع الرابع هو الشيفونادا، خيوط رفيعة جداً تُستعمل للخس والأعشاب الخضراء. والنوع الخامس هو البيزان، شرائح رفيعة جداً مخصصة للشوربات.'},
+  {t:'احفظ هذه الأرقام جيداً لأنها ستُسأل في كل امتحان طهي في العالم. البروانوا ملليمتران، الجوليين ثلاثة ملليمترات، والميربوا سنتيمتر واحد. هذه أرقام ثابتة معيارية في كل مطبخ احترافي من باريس إلى طوكيو. الطاهي المحترف لا يخمن الحجم بل يعرفه بالضبط ويطبقه بالسكين مباشرة بدون قياس.'},
+]},
+'1-3':{title:'المراجعة والامتحان',parts:[
+  {t:'درس المراجعة للموديول الأول. نراجع معاً أهم ما تعلمناه عن المقبلات والسلطات الكلاسيكية. السؤال الأول: ما نسبة الفينيغريت الصحيحة؟ الجواب: ثلاثة أجزاء زيت مقابل جزء واحد خل دائماً. السؤال الثاني: ما دور الخردل في الفينيغريت؟ الجواب: الخردل هو عامل الاستحلاب، يربط الزيت والخل ببعضهما ويمنع انفصال الصوص.'},
+  {t:'السؤال الثالث: لماذا لا نضع الصوص على السلطة مبكراً؟ الجواب: بسبب ظاهرة الأسمزة. الملح يسحب الماء من الخضر فتصبح رخوة وتفقد قوامها المقرمش تماماً. السؤال الرابع: ما هو البروانوا؟ الجواب: مكعبات ملليمتران في ملليمتران، أصغر تقطيع في المطبخ الاحترافي. السؤال الخامس: ما المكون السري في صوص السيزر؟ الجواب: سمك الأنشوفة المهروس، يعطي نكهة الأوماني العميقة.'},
+  {t:'أحسنت على إتمام الموديول الأول. لقد تعلمت السلطات الكلاسيكية الثلاث، سيزر ونيصواز وسلطة الشيف. تعلمت قاعدة الفينيغريت الذهبية ثلاثة إلى واحد. تعلمت الإيمولسيون ودور الخردل. وتعلمت خمسة أنواع من التقطيع الاحترافي مع أحجامها الدقيقة. هذه هي الأسس التي يبني عليها كل شيء في المطبخ. استمر مع الموديول الثاني عن الحساء والمرق.'},
+]},
+'2-0':{title:'أنواع الحساء',parts:[
+  {t:'مرحباً بك في الموديول الثاني. اليوم نتعلم الحساء الفرنسي الكلاسيكي، أو ما يسميه الفرنسيون البوتاج. الحساء الفرنسي ليس مجرد ماء مع خضر. إنه فن يقوم على تقنيتين أساسيتين: السواج وهو طهي البصل بالزبدة بدون تحمير، والتصفية بالشينوا للحصول على القوام الحريري الناعم تماماً.'},
+  {t:'الحساء الأول هو كريسي، حساء الجزر. اللون البرتقالي الجميل يأتي من الجزر المطهي بالزبدة ثم المهروس. اسمه يأتي من منطقة كريسي الفرنسية الشهيرة بزراعة الجزر. الثاني هو بارمونتي، حساء البطاطا والكراث، الأكثر شعبية في فرنسا. البطاطا تعطي الكثافة والكراث يعطي العطر المميز. الثالث هو سان جيرمان، حساء البازلاء الخضراء، يجب أن يحافظ على اللون الأخضر بعدم الإفراط في الطهي.'},
+  {t:'التقنية الأساسية التي تبدأ بها كل حساء فرنسي هي السواج. السواج يعني طهي البصل بالزبدة على نار هادية جداً بدون أي تحمير. البصل يصبح شفافاً وطرياً ومحلى بشكل طبيعي دون أن يتلون. هذا يختلف تماماً عن تحمير البصل. إذا تحمر البصل في السواج ستصبح الشوربة مرة وداكنة اللون وتخسر طابعها الفرنسي الناعم. النار الهادية والصبر هما سر السواج الصحيح.'},
+]},
+'2-1':{title:'المرق الأبيض والبني',parts:[
+  {t:'في هذا الدرس نتعلم الفون، وهو المرق الاحترافي الذي هو الأساس السائل لكل الشوربات والصلصات الفرنسية. بدون الفون الجيد لا يوجد مطبخ فرنسي حقيقي. الفون هو ما يميز الطعام الاحترافي عن الطعام العادي في البيت.'},
+  {t:'الفون البلون، المرق الأبيض، يُصنع من عظام الدجاج أو العجل البيضاء مع الماء البارد. الانطلاق من الماء البارد مهم جداً ولا يمكن تجاوزه. لأن الماء البارد يسمح للبروتينات بالخروج من العظام ببطء وتطفو على السطح كرغوة بيضاء يمكن إزالتها. هذه العملية تسمى الإيكوماج. إذا بدأت بالماء الساخن البروتينات تنطبخ مباشرة داخل المرق ويصبح عكراً وثقيلاً.'},
+  {t:'الفون البرون، المرق البني، يستخدم نفس المكونات لكن العظام تُحمَّر في الفرن على مئتين وعشرين درجة أولاً حتى تصبح بنية داكنة. هذا التحمير هو الذي يعطي المرق البني نكهته العميقة واللون الداكن الجميل. نسبة الميروبوا الثابتة هي خمسون بالمئة بصل وخمسة وعشرون جزر وخمسة وعشرون كرفس. هذه النسبة لا تتغير في أي مرق فرنسي.'},
+]},
+'2-2':{title:'شوربة الجزر — الفيش التقنية',parts:[
+  {t:'اليوم نطبق كل ما تعلمناه في فيش تقنية كاملة لشوربة الجزر كريسي. أربعة أشخاص وخمسة وأربعون دقيقة. المكونات بسيطة: خمسمائة غرام جزر، بصلة واحدة، لتر من الفون الأبيض، خمسة وعشرون غرام زبدة، وبوكي غارني. البساطة في المكونات تعني أن الدقة في التنفيذ هي كل شيء.'},
+  {t:'الخطوة الأولى هي السواج: طهي البصل في الزبدة على نار هادية خمس دقائق حتى يصبح شفافاً تماماً. لا تحمير أبداً. الخطوة الثانية: أضف الجزر المقطع مكعبات وقلب دقيقتين، ثم أضف الفون الأبيض الساخن والبوكي غارني. انتظر الغليان ثم خفف النار واطهِ ثلاثين دقيقة حتى يصبح الجزر طرياً جداً.'},
+  {t:'الخطوة الثالثة والحاسمة: أخرج البوكي غارني أولاً ثم خلط بالخلاط حتى تحصل على قوام ناعم تماماً. تذوق وأضف الملح والفلفل. ثم صفِّ بالشينوا للحصول على القوام الحريري الاحترافي. الخطأ الأشهر هو إضافة الفون البارد على الخضر الساخنة. دائماً الفون يكون ساخناً لأن الفون البارد يوقف الطهي فجأة ويغير القوام النهائي للشوربة.'},
+]},
+'2-3':{title:'مراجعة الحساء والمرق',parts:[
+  {t:'مراجعة الموديول الثاني عن الحساء والمرق. السؤال الأول: ما هي الحساءات الكلاسيكية الخمس؟ كريسي بالجزر، بارمونتي بالبطاطا والكراث، سان جيرمان بالبازلاء، ريالوز باللفت، وكولتيفاتور بالخضر المشكلة مع اللحم. السؤال الثاني: ما الفرق بين الفون الأبيض والبني؟ الأبيض بعظام غير محمرة وماء بارد. البني بعظام محمرة في الفرن أولاً.'},
+  {t:'السؤال الثالث: لماذا نبدأ المرق بالماء البارد؟ حتى تخرج البروتينات ببطء وتطفو كرغوة يمكن إزالتها بالإيكوماج. الماء الساخن يطبخها داخل المرق فيصبح عكراً. السؤال الرابع: ما نسبة الميربوا؟ خمسون بالمئة بصل وخمسة وعشرون جزر وخمسة وعشرون كرفس. النسبة ثابتة لا تتغير. أحسنت على إتمام الموديول الثاني. الموديول الثالث هو الأصعب: الصلصات الأم الخمس.'},
+]},
+'3-0':{title:'الصلصات الأم الخمس',parts:[
+  {t:'الموديول الثالث هو قلب المطبخ الفرنسي. الصلصات الأم الخمس. صنّفها أوغست إيسكوفيي في كتابه الشهير عام تسعمائة وثلاثة. كل صلصة في المطبخ الفرنسي هي مشتقة من إحدى هاتين الخمس. الصلصة الأولى هي البيشاميل، قاعدتها الحليب مع الرو الأبيض. الرو هو خليط الزبدة والدقيق بنفس الوزن. البيشاميل بيضاء ناعمة تُستعمل في الكروك مسيو والغراتان.'},
+  {t:'الصلصة الثانية هي الفيلوتي. نفس الرو لكن بدل الحليب نستعمل الفون الأبيض. اللون ذهبي فاتح ناعم. تُستعمل مع الدجاج والسمك. الصلصة الثالثة هي الإسبانيولا، أصعبها. الرو البني مع الفون البني. طهيها يستغرق ساعات طويلة. الصلصة الرابعة هي الأولوندييز ولا يوجد فيها رو. التكثيف يأتي من صفار البيض مع الزبدة المذابة على حرارة البان ماري. تقنية حساسة جداً. والخامسة صلصة الطماطم تتكثف بالتقليص الطبيعي.'},
+  {t:'الرو هو عامل التكثيف الأساسي في ثلاث صلصات من الخمس. الفرق بين أنواعه فقط في وقت الطهي. الرو الأبيض دقيقتان إلى ثلاث، يبقى أبيض اللون. الرو الذهبي من أربع إلى خمس دقائق، يأخذ لوناً ذهبياً فاتحاً ونكهة أغنى. والرو البني من ثماني إلى عشر دقائق، لونه بني ونكهته عميقة. كلما طال الطهي قلت قوة التكثيف لكن زادت النكهة.'},
+]},
+'3-1':{title:'الهولانديز والبيرنيز',parts:[
+  {t:'الهولانديز والبيرنيز هما أصعب صلصتين في المطبخ الفرنسي. كلتاهما تعتمد على إيمولسيون دافئة تجمع صفار البيض مع الزبدة المذابة. لمصنع الهولانديز تحتاج ثلاثة صفارات بيض، مئتي غرام زبدة مذابة دافئة، وعصير ليمون. الأداة الأساسية هي البان ماري.'},
+  {t:'التقنية: اخفق الصفارات مع ملعقة صغيرة ماء بارد على البان ماري. درجة الحرارة يجب أن تكون خمسة وستين درجة بالضبط وليس أكثر. تابع الخفق حتى يصبح الصفار كثيفاً ويسقط من المضرب كشريط بطيء. هذه هي مرحلة الروبان. ثم أضف الزبدة الدافئة قطرة قطرة في البداية مع الخفق المستمر.'},
+  {t:'البان ماري يعني القدر لا يلامس الماء. البخار فقط هو الذي يسخن. إذا الماء كان يغلي بعنف تحت القدر، درجة الحرارة ترتفع والبيض يتخثر ويتقطع الصوص فوراً. البيرنيز هي الهولانديز مع إضافة واحدة فقط: ريدوكسيون من خل الخمر الأبيض مع الإيشالوت والإيستراغون وهو الطرخون. هذا الطرخون هو ما يميز البيرنيز تماماً. تُقدَّم دائماً مع الستيك المشوي في كل مطعم فرنسي راقٍ.'},
+]},
+'3-2':{title:'المايونيز والمشتقات',parts:[
+  {t:'المايونيز هي الإيمولسيون الباردة الأم. نفس مبدأ الهولانديز لكن بدون حرارة. الزيت والبيض يمتزجان بفضل الخردل كعامل استحلاب. سران أساسيان يجب معرفتهما قبل البدء.'},
+  {t:'السر الأول: كل المكونات يجب أن تكون بنفس درجة حرارة الغرفة. البيض البارد مباشرة من الثلاجة مع الزيت الدافئ لا يمتزجان. هذا هو أشهر سبب لفشل المايونيز عند المبتدئين. السر الثاني: الزيت في البداية قطرة قطرة حرفياً، قطرة واحدة ثم أخرى. بعد خمسين مليلتراً تتشكل الإيمولسيون ويمكن تسريع إضافة الزيت كخيط رفيع. قبل ذلك الصبر هو كل شيء.'},
+  {t:'المشتقات كثيرة وكلها تبدأ من المايونيز. الريمولاد هي مايونيز مع خردل وكرنيشون مفروم وبقدونس، تُقدَّم مع سلطة الكرفس. التارتار هي مايونيز مع بصل صغير وكرنيشون، الكلاسيكية مع السمك المقلي. الغريبيش هي مايونيز مع بيض مسلوق مفروم وكابر وأعشاب متعددة. والآيولي هو مايونيز بالثوم الطازج المهروس، شائع جداً في جنوب فرنسا مع السمك المسلوق.'},
+]},
+'3-3':{title:'مراجعة الصلصات الأم',parts:[
+  {t:'مراجعة الموديول الثالث. الصلصات الأم الخمس وأهم المشتقات. احفظ هذا الجدول: البيشاميل تساوي رو أبيض مع حليب. الفيلوتي تساوي رو ذهبي مع فون أبيض. الإسبانيولا تساوي رو بني مع فون بني. الهولانديز تساوي صفار مع زبدة مذابة على البان ماري. والطماطم تتكثف بالتقليص فقط.'},
+  {t:'ناب هي الكلمة التي تعني قوام الصوص الصحيح. اختبار بسيط: اغمس ملعقة في الصوص وامسح خطاً بإصبعك على ظهرها. إذا بقي الخط واضحاً لا يسيل الصوص فوقه فالصوص جاهز. دومي غلاس هو الإسبانيولا المقلصة لنصف حجمها. يحتاج من أربع إلى ست ساعات طهي. النتيجة صوص بني مركز جداً هو قمة الطبخ الفرنسي الكلاسيكي.'},
+]},
+'4-0':{title:'طرق الطهي الأساسية',parts:[
+  {t:'الموديول الرابع عن الأطباق الرئيسية. نبدأ بمبدأين أساسيين يصنفان كل طرق الطهي في العالم. المبدأ الأول هو التركيز أو الكونسونتراسيون: الحرارة الجافة المباشرة تشكل قشرة خارجية تحبس العصارة داخل الطعام. الشواء في الفرن والغريل والسوتيه كلها طرق تركيز.'},
+  {t:'المبدأ الثاني هو التوسع أو الإكسبانسيون: الطهي في سائل يسمح للعصارة بالخروج وإثراء المرق. البريزيه للحوم الصلبة والبوشيه للبيض والسمك والغليان للمعكرونة والبطاطا. ثم يوجد السو فيد، الطهي الحديث تحت الفراغ في ماء بدرجة حرارة منخفضة ومضبوطة بدقة. الستيك على أربعة وخمسين درجة لساعتين يعطي نتيجة مثالية دائماً.'},
+  {t:'تفاعل مايار هو أهم تفاعل كيميائي في الطبخ. عند مئة وأربعين درجة البروتينات والسكريات تتفاعل وتنتج اللون البني الجميل والنكهة المميزة للقشرة. هذا ليس احتراقاً، هذا تحمير احترافي. لتحقيق مايار يجب أن يكون سطح اللحم جافاً تماماً. أي رطوبة على السطح ستؤدي إلى التبخر بدل التحمير وستحصل على لحم مسلوق لا مشوي.'},
+]},
+'4-1':{title:'الستيك والدجاج المشوي',parts:[
+  {t:'درجات نضج الستيك هي أهم معلومة يجب أن يعرفها كل طاهٍ محترف. الدرجات تُقاس بالحرارة الداخلية للقطعة بالمسبار الحراري، لا بالوقت ولا بالضغط باليد. بلو هو من خمسة وأربعين إلى خمسين درجة، اللون أحمر كامل من الداخل، نيء تقريباً.'},
+  {t:'سينيون هو من اثنتين وخمسين إلى خمسة وخمسين درجة. أحمر وردي داخلياً، طري مع مقاومة خفيفة. هذا هو المفضل في فرنسا. آ بوان هو من ستين إلى خمسة وستين درجة. وردي متوسط. التوازن المثالي بين الطراوة والنضج وهو الذي يطلبه أغلب الزبائن في المطاعم الراقية. بيان كوي هو فوق خمسة وسبعين درجة. بيج من الداخل ويفقد معظم عصارته.'},
+  {t:'لو ربو، أي الراحة، هي خطوة ضرورية لا يمكن تجاهلها. بعد الطهي غطِّ الستيك بالألمنيوم واتركه يرتاح من دقيقتين إلى خمس دقائق. خلال الطهي العصارة تتركز في المركز. الراحة تسمح لها بإعادة التوزيع بالتساوي في كل أنحاء القطعة. بدون راحة كل العصارة تخرج عند أول قطعة بالسكين وتصبح القطعة جافة.'},
+]},
+'4-2':{title:'الإيمنسيه والكوردون بلو',parts:[
+  {t:'الإيمنسيه تعني الشرائح الرفيعة. خمسة ملليمترات من صدر الدجاج أو اللحم. الرفاعة تسمح بالطهي السريع جداً على نار عالية بدون تجفيف اللحم. التحذير الأكبر في السوتيه: لا تحشن المقلاة أبداً. إذا وضعت قطعاً كثيرة دفعة واحدة تنخفض درجة الحرارة فجأة والدجاج يطلق ماءه ويسلق بدل التحمير. اطهِ على دفعتين إذا لزم.'},
+  {t:'الكوردون بلو هو صدر دجاج مفتوح ومحشو بالجبن والجامبون ومغلف بالبانير الثلاثي. البانير الثلاثي يعني: طحين أولاً لتجفيف السطح، ثم بيض مخفوق كصمغ، ثم بقسماط كقشرة. الترتيب ثابت لا يتغير أبداً. إذا بدأت بالبيض بدون طحين البقسماط لن يلتصق وسيسقط في الزيت.'},
+  {t:'درجة القلي مئة وسبعون درجة. ست إلى ثماني دقائق. اختبار النضج: أدخل سكيناً صغيراً في المنتصف وانتظر ثانيتين ثم ضعه تحت شفتك. إذا كان دافئاً الجبن ذاب والدجاج جاهز. ديغلاسيه هو تقنية لا غنى عنها: بعد شواء اللحم أضف نبيذاً أو مرقاً على القدر الساخن لرفع الترسبات البنية من القاع. هذه الترسبات هي مركز النكهة ولا تتركها تضيع أبداً.'},
+]},
+'4-3':{title:'مراجعة الأطباق الرئيسية',parts:[
+  {t:'مراجعة الموديول الرابع. طرق الطهي ودرجات الستيك والتقنيات الأساسية. التركيز يشمل الروتير والغريل والسوتيه والفري. التوسع يشمل البريزيه والبوشيه والغليان. ديغلاسيه: بعد الشواء أضف سائلاً على القدر الساخن لرفع الترسبات البنية التي هي مركز النكهة.'},
+  {t:'مونتيه أو بور: أضف مكعبات الزبدة الباردة على الصوص الساخن بعيداً عن النار مع التحريك المستمر. تعطي البريق الجميل والقوام الكريمي. هذه التقنية تُسمى الفينيسيون أو التشطيب. درجات الستيك: سينيون خمسة وخمسون، آ بوان خمسة وستون، بيان كوي فوق خمسة وسبعين. لو ربو بعد كل طهي لإعادة توزيع العصارة.'},
+]},
+'5-0':{title:'الأرز بيلاف والخضر',parts:[
+  {t:'الموديول الخامس عن المرافقات الاحترافية. نبدأ بالأرز بيلاف، أعظم طريقة لطهي الأرز في المطبخ الفرنسي. الخطوة الأولى هي السواج: طهي البصل بالزبدة بدون تحمير. ثم تأتي الناسريه: تقليب الأرز النيء في الزبدة حتى تتلمع كل حبة كاللؤلؤ وتصبح شفافة. هذا يمنع الالتصاق ويعطي الحبات قوامها المنفصل.'},
+  {t:'النسبة الذهبية: جزء أرز مقابل جزء ونصف فون أبيض ساخن. مهم جداً أن يكون الفون ساخناً. أضف بوكي غارني وملح وغلِّ حتى الفريميسمون وهو الاحترار الخفيف فقط. ثم ضع الكارتوش، وهو دائرة من ورق الزبدة المثقب مباشرة فوق الأرز. يتحكم في البخار ويوزع الحرارة. ثم الغطاء. الفرن مئة وثمانون درجة لثمانية عشر دقيقة بالضبط.'},
+  {t:'بعد الفرن خمس دقائق راحة. أزل البوكي غارني وفك الحبات بشوكة من الحواف نحو الوسط بهدوء. هذه العملية تسمى الإيغريني. الهدف حبات منفصلة تماماً، كل حبة مستقلة. الخضر المشحرة: نار عالية وكمية صغيرة في المقلاة وحركة سريعة. لا ماء ولا غطاء. القرمشة الخارجية مع الحفاظ على عصارة الخضر ولونها هو الهدف.'},
+]},
+'5-1':{title:'البطاطا خمس طرق',parts:[
+  {t:'البطاطا في المطبخ الاحترافي تُقدَّم بخمس طرق مختلفة لخمسة قوامات مختلفة وخمسة استعمالات مختلفة. البطاطا سوتيه تُسلق أولاً نصف نضج ثم تُشحَّر بالزبدة على نار عالية حتى تصبح ذهبية مقرمشة من الخارج وطرية من الداخل.'},
+  {t:'البوري أو الهريسة: البطاطا تُسلق بالجلد في ماء بارد مملح. تُقشر وهي ساخنة وتُهرس بالمهروس اليدوي لا بالخلاط أبداً. الخلاط ممنوع تماماً في البوري لأنه يُنشط الغلوتين في نشا البطاطا بالحرارة الاحتكاكية فتصبح الهريسة لاصقة ومطاطية مثل الغراء. المهروس اليدوي يعطي قواماً هشاً خفيفاً.'},
+  {t:'الدوشيس هي بوري مع صفار بيض تُشكَّل بكيس الحلواني على شكل هرمي ثم تُدخَّل الفرن أو تُقلى. تُستعمل في التقديم الفاخر. الدوفين هي الأصعب: بوري مع ثلث حجمه من عجينة الشو تُقلى في زيت مئة وسبعين درجة. تخرج هشة منتفخة ومذهلة. هذا المستوى يُستعمل في المطاعم الراقية جداً.'},
+]},
+'5-2':{title:'التقطيع والمرافقات',parts:[
+  {t:'في المرافقات الاحترافية يوجد تقطيع خاص اسمه الجاردينيير. أعواد أربعة ملليمترات عرضاً وأربعة سنتيمترات طولاً من الجزر والفاصوليا والبطاطا. هذا هو التقطيع الكلاسيكي للمرافقات في المطاعم الفرنسية المتوسطة والراقية.'},
+  {t:'التورني هو أصعب تقطيع في المطبخ الفرنسي. شكل بيضاوي بسبعة أوجه متساوية. يحتاج سنوات من التدريب ويُستعمل فقط في المطاعم ذات النجوم. البلونشير للخضر الخضراء: ماء يغلي بعنف مع الكثير من الملح لدقيقتين أو ثلاث، ثم ماء الثلج فوراً. الملح يحافظ على اللون الأخضر والتبريد الفوري يوقف الطهي.'},
+  {t:'قاعدة مهمة جداً: كل الخضر الخضراء دون استثناء تحتاج البلونشير قبل التشحير. الفاصوليا والبازلاء والكوسة والبروكلي. بدون البلونشير تفقد لونها الأخضر الجميل عند التشحير وتصبح بنية وغير جذابة. ماء الثلج الفوري هو ما يثبت اللون ويوقف الطهي في ثوانٍ.'},
+]},
+'5-3':{title:'مراجعة المرافقات',parts:[
+  {t:'مراجعة الموديول الخامس. خطوات بيلاف بالترتيب: سواج بدون تحمير، ثم ناسريه الأرز، ثم فون ساخن بنسبة واحد لواحد ونصف، ثم كارتوش، ثم فرن مئة وثمانون لثمانية عشر دقيقة، ثم راحة خمس دقائق، ثم إيغريني. كل خطوة ضرورية ولا يمكن تخطيها.'},
+  {t:'لماذا الناسريه مهم؟ الزبدة تغلف كل حبة أرز بطبقة دهنية تمنع دخول الماء الزائد وتمنع الالتصاق. بدون ناسريه الأرز يصبح عجينياً. لماذا الخلاط ممنوع في البوري؟ الاحتكاك يسخن نشا البطاطا ويُنشط غلوتينه فتصبح الهريسة مطاطة. المهروس اليدوي لا يسخن ولا يحدث احتكاكاً. الموديول السادس عن العجائن ينتظرك.'},
+]},
+'6-0':{title:'العجينة البريزي والسابلي',parts:[
+  {t:'الموديول السادس والأخير: العجائن الفرنسية. هذا هو عالم الحلويات والمعجنات. نبدأ بالعجائن القصيرة وهي العجائن التي تتفتت ولا تمتد. السر الجوهري في كل العجائن القصيرة هو أن الزبدة تغلف جزيئات الدقيق وتمنع تنشيط الغلوتين. إذا نشط الغلوتين العجينة تصبح مطاطة وصلبة كعجينة الخبز لا كعجينة الكيك.'},
+  {t:'البريزي: زبدة باردة جداً مكعبات مع الدقيق. التقنية تسمى السابلاج وتعني الفرك بأطراف الأصابع بسرعة حتى يصبح المزيج مثل الرمال الخشنة. السرعة ضرورية لأن الزبدة لا تذوب من حرارة اليدين. ثم الفريزيه: دفع العجينة مرة واحدة فقط بكف اليد على الطاولة. مرة واحدة فقط لا أكثر. هذا يوحد الزبدة دون تنشيط الغلوتين.'},
+  {t:'الراحة في البراد ثلاثون دقيقة واجبة لا يمكن تجاوزها. الغلوتين يسترخي والعجينة تصبح سهلة الفرد دون أن تنكمش. بدون راحة العجينة تنكمش في الفرن وتتشوه وتخسر شكلها. السابلي هو نفس الفكرة لكن بزبدة طرية مثل الكريمة وسكر بودرة كثير. يُستعمل للحلويات والتارت الحلوة وهو أطرى وأهش من البريزي.'},
+]},
+'6-1':{title:'العجينة الفوييتي — 729 طبقة',parts:[
+  {t:'العجينة الورقية هي إعجازة المطبخ الفرنسي. ست طيات بسيطة تعطي ثلاثمائة وتسعة وعشرين طبقة. الحساب هو ثلاثة أس ستة. الديتروم هو العجينة الأساسية: دقيق وماء وملح وقليل زبدة. لا سكر ولا بيض. تُعجن حتى تتجمع فقط وتُترك في البراد.'},
+  {t:'البوراج هو كتلة الزبدة الباردة مُسطَّحة بالشوبك على شكل مربع. الزبدة والعجينة يجب أن يكونا بنفس درجة الصلابة بالضبط. إذا الزبدة أصلب من العجينة ستكسرها عند الطي. وإذا أطرى ستختلط بها وتختفي الطبقات. التوراج هو العملية كاملة: افرد العجينة، ضع الزبدة في الوسط كالظرف، أغلق الحواف. ثم سلسلة من الطيات مع راحات في البراد.'},
+  {t:'الطي الصحيح: افرد طولياً، اطوِ ثلاثاً كالرسالة، دُر تسعين درجة، افرد ثانية، اطوِ ثانية. هذا جولة واحدة تحتوي على طيتين. ثم البراد ثلاثين دقيقة. كرر ثلاث مرات لتحصل على ست طيات. في الفرن الماء في الزبدة يتحول لبخار ويرفع الطبقات للأعلى. كل طبقة منفصلة ومقرمشة وهذه هي الفوييتي الحقيقية.'},
+]},
+'6-2':{title:'عجينة الشو والكيش',parts:[
+  {t:'عجينة الشو هي عجينة الإكلير والبروفيترول. لا تحتاج خميرة لأنها ترتفع بالبخار فقط. البانادا هي أول خطوة: اغلِ الماء مع الزبدة والملح والسكر. أضف الدقيق دفعة واحدة كاملة وقلب بقوة على النار حتى تتكور العجينة وتنفصل عن جدران القدر. هذا الطهي الأول للعجينة هو ما يعطيها قدرتها على رفع البيض.'},
+  {t:'ديسيشيه تعني التجفيف: بعد تكوين الكرة استمر بالتقليب على النار دقيقتين لتجفيف الرطوبة الزائدة. هذا ضروري لأنه يسمح للعجينة باستيعاب كميات أكبر من البيض. البيض يُضاف بيضة واحدة كل مرة بعيداً عن النار مع الخلط الجيد حتى تُمتص كل بيضة قبل التالية. العجينة الجاهزة تسقط من الملعقة كحرف V.'},
+  {t:'التحذير الأكبر: لا تفتح الفرن أبداً خلال الطهي. فتح الفرن يُخرج البخار الذي يرفع العجينة وتنهار فوراً. الفرن مئتا درجة لعشرين إلى خمسة وعشرين دقيقة. الكيش لورين: عجينة بريزي مخبوزة فارغة أولاً، ثم تُملأ بالميغين. الميغين هو ثلاث بيضات مع ثلاثمائة مليلتر كريمة وملح وفلفل وجوزة الطيب وقطع لحم مقدد وجبن غريير.'},
+]},
+'6-3':{title:'مراجعة العجائن والتخرج',parts:[
+  {t:'المراجعة النهائية للموديول السادس والأخير. البريزي: زبدة باردة، سابلاج وفريزيه، راحة ثلاثون دقيقة، للكيش والفطائر المالحة. السابلي: زبدة طرية، كريماج، راحة، للتارت الحلوة. الفوييتي: زبدة باردة صلبة، ست طيات مع ثلاث راحات، للميل فوي. الشو: ماء وزبدة ودقيق وبيض، ترتفع بالبخار لا بالخميرة.'},
+  {t:'كوير أ بلون يعني الخبز بدون حشوة: لكل عجينة تستعمل في الكيش والتارت. خمس عشرة دقيقة في مئة وثمانين درجة مع حبوب أو أوزان لمنع الانتفاخ. مبروك على إتمام دبلوم الطبخ الاحترافي كاملاً. ستة موديولات: السلطات والحساء والصلصات الأم والأطباق الرئيسية والمرافقات والعجائن. أنت الآن تملك الأسس الكاملة للمطبخ الفرنسي الاحترافي.'},
+]},
+};
+
+// ══ DATA: VOCAB ══
+const V=[
+  {f:'Vinaigrette',p:'"فينيغريت"',a:'صوص الخل والزيت',d:'نسبة 3 زيت : 1 خل',m:'01'},
+  {f:'Émulsifiant',p:'"إيموليسيفيون"',a:'عامل الاستحلاب',d:'يربط الزيت والماء',m:'01'},
+  {f:'Croûton',p:'"كروتون"',a:'خبز محمص',d:'مكعبات خبز بالزبدة',m:'01'},
+  {f:'Anchois',p:'"أونشوا"',a:'الأنشوفة',d:'سمك مملح — نكهة Umami',m:'01'},
+  {f:'Parmesan',p:'"بارميزان"',a:'جبن إيطالي مبشور',d:'نكهة قوية ومالحة',m:'01'},
+  {f:'Câpre',p:'"كابر"',a:'الكبار',d:'حبيبات مخللة — حامض مالح',m:'01'},
+  {f:'Moutarde',p:'"موتارد"',a:'الخردل',d:'عامل مستحلب — ضروري في Vinaigrette',m:'01'},
+  {f:'Osmose',p:'"أوسموز"',a:'الأسمزة',d:'الملح يسحب ماء الخضر',m:'01'},
+  {f:'Brunoise',p:'"بروانوا"',a:'مكعبات 2mm',d:'أصغر تقطيع — صوص وحشوات',m:'01'},
+  {f:'Julienne',p:'"جوليين"',a:'أعواد رفيعة',d:'3mm×5cm — تزيين وسلطات',m:'01'},
+  {f:'Mirepoix',p:'"ميربوا"',a:'مكعبات 1cm',d:'بصل + جزر + كرفس للمرق',m:'01'},
+  {f:'Chiffonade',p:'"شيفونادا"',a:'خيوط رفيعة',d:'للخس والأعشاب',m:'01'},
+  {f:'Paysanne',p:'"بيزان"',a:'شرائح رفيفة 1×1×3mm',d:'للشوربات',m:'01'},
+  {f:'Taillage',p:'"تاياج"',a:'التقطيع الاحترافي',d:'توحيد القطع لطهي متساوٍ',m:'01'},
+  {f:'Fond',p:'"فون"',a:'المرق الأساسي',d:'قاعدة الصلصات والحساء — عمود المطبخ',m:'02'},
+  {f:'Fond Blanc',p:'"فون بلون"',a:'مرق أبيض',d:'عظام دجاج/عجل بدون تحمير — 3-4 ساعات',m:'02'},
+  {f:'Fond Brun',p:'"فون برون"',a:'مرق بني',d:'عظام بقر مع تحمير في الفرن 220°C',m:'02'},
+  {f:'Suage',p:'"سواج"',a:'التدبال بالزبدة',d:'طهي بدون تحمير على نار هادية — أول خطوة الحساء',m:'02'},
+  {f:'Potage',p:'"بوتاج"',a:'حساء مكثف',d:'خضر مطحونة ومصفاة — قوام حريري',m:'02'},
+  {f:'Frémissement',p:'"فريميسمون"',a:'نار هادية 80-85°C',d:'فقاعات صغيرة — ممنوع الغليان العنيف',m:'02'},
+  {f:'Écumage',p:'"إيكيماج"',a:'إزالة الرغوة',d:'أهم مرحلة لصفاء المرق — بالمغرفة المثقبة',m:'02'},
+  {f:'Bouquet Garni',p:'"بوكي غارني"',a:'الباقة العطرية',d:'Laurier + Thym + Persil — يُزال قبل التقديم',m:'02'},
+  {f:'Chinois',p:'"شينوا"',a:'المصفاة المخروطية',d:'للحصول على القوام الحريري الاحترافي',m:'02'},
+  {f:'Mouiller',p:'"موييي"',a:'إضافة السائل',d:'إضافة المرق على الخضر في الحساء',m:'02'},
+  {f:'Liaison',p:'"ليازون"',a:'عامل التكثيف',d:'كريمة أو صفار — يُضاف في الأخير دائماً',m:'02'},
+  {f:'Départ à froid',p:'"ديبار أ فروا"',a:'البداية بماء بارد',d:'لإعطاء مرق صافٍ — البروتينات تخرج ببطء',m:'02'},
+  {f:'Roux',p:'"رو"',a:'عامل التكثيف',d:'زبدة + دقيق بالتساوي — 3 أنواع',m:'03'},
+  {f:'Béchamel',p:'"بيشاميل"',a:'الصلصة البيضاء الأم',d:'Roux Blanc + حليب',m:'03'},
+  {f:'Velouté',p:'"فيلوتي"',a:'الصلصة الذهبية الأم',d:'Roux Blond + Fond Blanc',m:'03'},
+  {f:'Espagnole',p:'"إيسبانيول"',a:'الصلصة البنية الأم',d:'Roux Brun + Fond Brun',m:'03'},
+  {f:'Hollandaise',p:'"أولوندييز"',a:'الصلصة الهولندية الأم',d:'صفار + زبدة مذابة + Bain-marie',m:'03'},
+  {f:'Béarnaise',p:'"بيرنيز"',a:'صلصة الطرخون',d:'Hollandaise + Réduction خل + Estragon',m:'03'},
+  {f:'Nappe',p:'"ناب"',a:'يلصق الملعقة',d:'القوام الصحيح للصوص — اختبار الإصبع',m:'03'},
+  {f:'Bain-marie',p:'"بان ماري"',a:'طهي على بخار الماء',d:'65°C — للصلصات الحساسة كالهولنديز',m:'03'},
+  {f:'Grumeaux',p:'"غرومو"',a:'كتل في الصوص',d:'تتشكل إذا زُيد السائل الساخن على الرو الساخن',m:'03'},
+  {f:'Demi-glace',p:'"دومي غلاس"',a:'Espagnole مقلصة',d:'تقليص لنصف الحجم — كثافة مضاعفة',m:'03'},
+  {f:'Mornay',p:'"مورني"',a:'Béchamel + جبن',d:'Gruyère مبشور — للـ Croque-monsieur',m:'03'},
+  {f:'Rémoulade',p:'"ريمولاد"',a:'مايونيز + موتارد + كرنيشون',d:'مع سلطة الكرفس والبطاطا',m:'03'},
+  {f:'Tartare',p:'"تارتار"',a:'مايونيز + بصل + كرنيشون',d:'مع السمك المقلي',m:'03'},
+  {f:'Émulsion',p:'"إيموليسيون"',a:'خلط الزيت والماء',d:'ممكن فقط مع عامل مستحلب',m:'03'},
+  {f:'Liaison',p:'"ليازون"',a:'عامل الربط',d:'Roux أو كريمة أو بيض أو صفار',m:'03'},
+  {f:'Sauter',p:'"سوتي"',a:'تشحير سريع',d:'نار عالية + قليل دهن — قطع صغيرة',m:'04'},
+  {f:'Déglacer',p:'"ديغلاسي"',a:'رفع ترسبات الشواء',d:'سائل على قدر ساخن — يستخرج مركز النكهة',m:'04'},
+  {f:'Réduire',p:'"ريدوير"',a:'التركيز بالغلي',d:'تبخير السائل لتركيز النكهة',m:'04'},
+  {f:'Émincé',p:'"إيمنسي"',a:'شرائح رفيعة 5mm',d:'دجاج أو لحم — طهي Sauter',m:'04'},
+  {f:'Rôtir',p:'"روتير"',a:'الشواء في الفرن',d:'حرارة جافة 180-220°C — Concentration',m:'04'},
+  {f:'Le Repos',p:'"لو ربو"',a:'استراحة اللحم',d:'2-5 دقائق بعد الطهي — العصارة تعود للتوزيع',m:'04'},
+  {f:'Maillard',p:'"مايار"',a:'تفاعل التحمير',d:'140°C+ — بروتينات + سكريات = لون + نكهة القشرة',m:'04'},
+  {f:'Sous Vide',p:'"سو فيد"',a:'طهي تحت الفراغ',d:'كيس محكم + حرارة منخفضة مضبوطة بدقة',m:'04'},
+  {f:'Panure Anglaise',p:'"بانير أونغليز"',a:'تقنية البانير الثلاثية',d:'Fariner → Anglaise → Chapelure',m:'04'},
+  {f:'Monter au beurre',p:'"مونتي أو بور"',a:'زبدة باردة في الصوص',d:'بريق + قوام كريمي — تقنية Finition',m:'04'},
+  {f:'Concentration',p:'"كونسونتراسيون"',a:'مبدأ الطهي الجاف',d:'حرارة مباشرة — عصارة تبقى داخل الغذاء',m:'04'},
+  {f:'Expansion',p:'"إكسبانسيون"',a:'مبدأ الطهي في سائل',d:'العصارة تخرج وتغني المرق',m:'04'},
+  {f:'Nacrer',p:'"ناسري"',a:'تلميع الأرز بالزبدة',d:'حتى يصبح شفافاً — أول خطوة في Pilaf',m:'05'},
+  {f:'Blanchir',p:'"بلونشير"',a:'سلق سريع + تبريد فوري',d:'حفاظ على اللون والقوام — Choc thermique',m:'05'},
+  {f:'Pilaf',p:'"بيلاف"',a:'طريقة الأرز الاحترافية',d:'نسبة 1:1.5 — فرن 180°C / 18 دق',m:'05'},
+  {f:'Cartouche',p:'"كارتوش"',a:'دائرة ورق الزبدة',d:'فوق الأرز في الفرن — تتحكم في البخار',m:'05'},
+  {f:'Choc thermique',p:'"شوك ترميك"',a:'صدمة حرارية',d:'من ماء الغليان لماء الثلج — يوقف الطهي فوراً',m:'05'},
+  {f:'Égrener',p:'"إيغريني"',a:'فك حبات الأرز',d:'بشوكة من الحواف للوسط بعد الفرن',m:'05'},
+  {f:'Dauphine',p:'"دوفين"',a:'بطاطا هشة مقلية',d:'Purée + Pâte à Choux — مقلية 170°C',m:'05'},
+  {f:'Duchesse',p:'"دوشيس"',a:'بطاطا هرمية',d:'Purée + صفار — شكل هرمي بالكيس',m:'05'},
+  {f:'Tournée',p:'"تورني"',a:'تقطيع بيضاوي 7 أوجه',d:'فقط للتقديم الفاخر — سكين Office',m:'05'},
+  {f:'Jardinière',p:'"جاردينيير"',a:'أعواد 4mm×4cm',d:'جزر + فاصوليا + بطاطا — مرافقات',m:'05'},
+  {f:'Feuilletée',p:'"فوييتي"',a:'عجينة ورقية 729 طبقة',d:'6 طيات بسيطة = 3⁶ طبقة',m:'06'},
+  {f:'Tourage',p:'"توراج"',a:'تقنية طي Feuilletée',d:'6 مرات — راحة 30 دق بين كل طيتين',m:'06'},
+  {f:'Sablage',p:'"سابلاج"',a:'فرك الزبدة الباردة مع الدقيق',d:'حتى يصبح مثل الرمال — لـ Brisée',m:'06'},
+  {f:'Brisée',p:'"بريزي"',a:'عجينة فطائر مالحة',d:'Sablage + Fraiser + Repos 30 دق',m:'06'},
+  {f:'Sablée',p:'"سابلي"',a:'عجينة حلوة هشة',d:'زبدة Pommade + سكر بودرة — للـ Tarte',m:'06'},
+  {f:'Choux',p:'"شو"',a:'عجينة البخار',d:'ترتفع بالبخار لا بالخميرة — Éclair',m:'06'},
+  {f:'Panade',p:'"بانادا"',a:'أول خطوة في Choux',d:'ماء + زبدة + دقيق على النار حتى تتكور',m:'06'},
+  {f:'Détrempe',p:'"ديتروم"',a:'العجينة الأساسية قبل الزبدة',d:'في Feuilletée — دقيق + ماء + ملح',m:'06'},
+  {f:'Fraiser',p:'"فريزي"',a:'دفع العجينة بكف اليد',d:'مرة واحدة فقط — لـ Brisée',m:'06'},
+  {f:'Cuire à blanc',p:'"كوير أ بلون"',a:'خبز العجينة بدون حشوة',d:'15 دق 180°C — لكل Quiche وTarte',m:'06'},
+  {f:'Migaine',p:'"ميغين"',a:'خليط Quiche',d:'3 بيض + 300ml كريمة + جوزة الطيب',m:'06'},
+  {f:'Dessécher',p:'"ديسيشي"',a:'تجفيف عجينة Choux على النار',d:'دقيقتان بعد تكوين الكرة — لاستيعاب البيض',m:'06'},
+];
+
+// ══ DATA: QUIZ ══
+const QD={
+1:[
+  {q:'ما نسبة Vinaigrette الصحيحة؟',o:['1:3','3:1','2:2','4:1'],a:1,e:'النسبة الذهبية: 3 زيت : 1 خل دائماً.'},
+  {q:'ما دور الموتارد في Vinaigrette؟',o:['إضافة نكهة حارة','عامل مستحلب يربط الزيت والخل','تكثيف الصوص','تلوين الصوص'],a:1,e:'الموتارد = Agent émulsifiant يخلي الزيت والخل يتوحدوا.'},
+  {q:'ما هو المكون السري في صوص السيزر؟',o:['الثوم','الليمون','الأنشوفة','البارميزان'],a:2,e:'الأنشوفة تعطي نكهة Umami عميقة — هي السر الحقيقي.'},
+  {q:'من أي مدينة Niçoise؟',o:['باريس','ليون','نيس','بوردو'],a:2,e:'Niçoise مشتقة من Nice في جنوب فرنسا.'},
+  {q:'لماذا لا نخلط الصوص مبكراً؟',o:['الصوص يسخن','الملح يسحب ماء الخضر','الألوان تتغير','لا سبب'],a:1,e:'ظاهرة Osmose — الملح يسحب الماء من الخضر فتولي رخوة.'},
+  {q:'ما هو Croûton؟',o:['نوع جبن','خبز محمص مكعبات','نوع خس','صوص فرنسي'],a:1,e:'Croûton = مكعبات خبز محمصة بالزبدة.'},
+  {q:'ما حجم Brunoise؟',o:['1cm','5mm','2mm','3mm×5cm'],a:2,e:'Brunoise = مكعبات 2×2×2mm.'},
+  {q:'ما هو Julienne؟',o:['مكعبات كبيرة','أعواد 3mm×5cm','شرائح دائرية','خيوط رفيعة'],a:1,e:'Julienne = أعواد رفيعة 3mm عرض × 5cm طول.'},
+  {q:'ما هو Mirepoix؟',o:['مكعبات 2mm','أعواد رفيعة','مكعبات 1cm للمرق','شرائح دائرية'],a:2,e:'Mirepoix = مكعبات 1cm — بصل + جزر + كرفس للمرق.'},
+  {q:'ما هو Chiffonade؟',o:['مكعبات صغيرة','أعواد قصيرة','خيوط رفيعة للخس والأعشاب','شرائح سميكة'],a:2,e:'Chiffonade = تقطيع خيوط رفيعة للخس والأعشاب.'},
+],
+2:[
+  {q:'ما هو Suage؟',o:['تحمير الخضر','تدبيل بالزبدة بدون تحمير','طهي في الفرن','سلق في الماء'],a:1,e:'Suage = طهي الخضر في الزبدة على نار هادية بدون تحمير.'},
+  {q:'ما الحساء المصنوع من البازلاء؟',o:['Crécy','Parmentier','Saint-Germain','Cultivateur'],a:2,e:'Saint-Germain = حساء البازلاء.'},
+  {q:'ما هو Frémissement؟',o:['غليان عنيف','نار هادية 80-85°C','طهي بالبخار','تحمير سريع'],a:1,e:'Frémissement = فقاعات صغيرة، نار هادية 80-85°C.'},
+  {q:'ما هو Fond Blanc؟',o:['مرق بني','مرق أبيض من الدجاج/العجل','ماء مملح','حليب مغلي'],a:1,e:'Fond Blanc = مرق أبيض من عظام الدجاج أو العجل بدون تحمير.'},
+  {q:'لماذا نبدأ المرق بماء بارد؟',o:['توفير الوقت','البروتينات تخرج ببطء وتعطي صفاء','الماء الساخن يحرق','لا سبب'],a:1,e:'الماء البارد يخلي البروتينات تخرج تدريجياً للحصول على مرق صافٍ.'},
+  {q:'ما هو Bouquet Garni؟',o:['تقطيع خاص','باقة أعشاب عطرية','نوع خل','صلصة فرنسية'],a:1,e:'Bouquet Garni = Laurier + Thym + Persil.'},
+  {q:'ما هو Écumage؟',o:['إزالة الدسم','إزالة الرغوة من المرق','تصفية الصوص','تبريد المرق'],a:1,e:'Écumage = إزالة الرغوة — أهم مرحلة لصفاء المرق.'},
+  {q:'ما أداة التصفية الدقيقة؟',o:['Passoire','Chinois','Tamis','Écumoire'],a:1,e:'Chinois = المصفاة المخروطية الدقيقة.'},
+  {q:'ما الحساء المصنوع من الجزر؟',o:['Parmentier','Saint-Germain','Crécy','Rialouse'],a:2,e:'Crécy = حساء الجزر — اللون البرتقالي.'},
+  {q:'لماذا نصفي الحساء بعد الطحن؟',o:['لإزالة الدسم','للحصول على قوام حريري','لإزالة الملح','للتبريد'],a:1,e:'التصفية في Chinois تعطي القوام الحريري الاحترافي.'},
+],
+3:[
+  {q:'ما هو الرو Roux؟',o:['صوص جاهز','زبدة + دقيق بالتساوي','حليب مثخّن','بيض مخفوق'],a:1,e:'Roux = زبدة + دقيق بنفس الوزن يُطهيان معاً.'},
+  {q:'كم نوع من الرو؟',o:['نوعان','3 أنواع','4 أنواع','نوع واحد'],a:1,e:'3 أنواع: Blanc (2-3دق) / Blond (4-5دق) / Brun (8-10دق).'},
+  {q:'ما السائل في Béchamel؟',o:['Fond Blanc','ماء','حليب','كريمة'],a:2,e:'Béchamel = Roux Blanc + حليب.'},
+  {q:'ما الفرق بين Béchamel وVelouté؟',o:['لا فرق','Velouté بـ Fond Blanc','Velouté أحلى','Béchamel بدون رو'],a:1,e:'Velouté = Roux Blond + Fond Blanc. Béchamel = Roux Blanc + حليب.'},
+  {q:'ما هو Nappe؟',o:['نوع صلصة','القوام الصحيح — يلصق الملعقة','درجة حرارة','تقنية تزيين'],a:1,e:'Nappe = الصوص يغطي ظهر الملعقة ويبقى عليها.'},
+  {q:'ما المكون الأساسي في Hollandaise؟',o:['Roux Blanc','صفار + زبدة + Bain-marie','كريمة','حليب'],a:1,e:'Hollandaise = صفار مخفوق + زبدة مذابة على Bain-marie.'},
+  {q:'ما هو Béarnaise؟',o:['Hollandaise + طماطم','Hollandaise + Estragon','Béchamel + أعشاب','Velouté + كريمة'],a:1,e:'Béarnaise = Hollandaise + Réduction خل + Échalotes + Estragon.'},
+  {q:'كم عدد الصلصات الأم؟',o:['3','4','5','6'],a:2,e:'5 صلصات أم: Béchamel · Velouté · Espagnole · Hollandaise · Tomate.'},
+  {q:'لماذا نضيف السائل البارد على الرو الساخن؟',o:['لتسريع الطهي','لتجنب الكتل Grumeaux','للون أفضل','لا سبب'],a:1,e:'السائل البارد على الرو الساخن = بدون كتل Grumeaux.'},
+  {q:'ما هو مشتق Béchamel الأشهر؟',o:['Béarnaise','Mornay (+ جبن)','Velouté','Espagnole'],a:1,e:'Mornay = Béchamel + جبن Gruyère مبشور.'},
+],
+4:[
+  {q:'ما هو Sauter؟',o:['طهي في الماء','تشحير سريع نار عالية','فرن','قلي عميق'],a:1,e:'Sauter = طهي سريع على نار عالية بقليل دهن.'},
+  {q:'ما هو Déglacer؟',o:['تبريد القدر','رفع الترسبات بسائل','غسل القدر','تقطيع اللحم'],a:1,e:'Déglacer = إضافة سائل للقدر الساخن لرفع الترسبات البنية.'},
+  {q:'ما هو Émincé؟',o:['طريقة طهي','شرائح رفيعة 5mm','نوع صوص','تقنية تزيين'],a:1,e:'Émincé = شرائح رفيعة 5mm من اللحم أو الدجاج.'},
+  {q:'ما درجة Saignant؟',o:['45-50°C','52-55°C','60-65°C','70°C+'],a:1,e:'Saignant = 52-55°C — نيء داخلياً مع اللون الأحمر.'},
+  {q:'ما هو Cordon Bleu؟',o:['صوص فرنسي','دجاج محشو بجبن وجامبون','حساء','عجينة'],a:1,e:'Cordon Bleu = صدر دجاج محشو بجبن + جامبون مغطى بالبانير.'},
+  {q:'ما معنى Bien Cuit؟',o:['نيء','متوسط','مطهو جيداً 75°C+','محمر فقط'],a:2,e:'Bien Cuit = مطهو كاملاً 75°C+.'},
+  {q:'ما هو Monter au beurre؟',o:['إذابة الزبدة','زبدة باردة في الأخير للبريق','تحمير الزبدة','خفق الزبدة'],a:1,e:'Monter au beurre = زبدة باردة مقطعة في الصوص الساخن للبريق.'},
+  {q:'ما هو Sous Vide؟',o:['فرن عادي','طهي تحت تفريغ الهواء','قلي عميق','شواء'],a:1,e:'Sous Vide = طهي في أكياس محكمة بدرجات منخفضة مضبوطة.'},
+  {q:'لماذا لا نحشن القدر عند Sauter؟',o:['توفير وقت','الحرارة تنخفض والدجاج يسلق','خوفاً من الحريق','لا سبب'],a:1,e:'كثرة القطع تخفض الحرارة والدجاج يطلق ماءه ويسلق بدل التشحير.'},
+  {q:'ما درجة À point للحم؟',o:['45°C','55°C','60-65°C','75°C'],a:2,e:'À point = 60-65°C — نضج متوسط مثالي.'},
+],
+5:[
+  {q:'ما هو Nacrer؟',o:['طهي الأرز في الماء','تلميع الأرز بالزبدة','تصفية الأرز','تبهير الأرز'],a:1,e:'Nacrer = تقليب الأرز في الزبدة حتى يصير شفافاً لامعاً — أول خطوة في Pilaf.'},
+  {q:'ما نسبة Riz Pilaf؟',o:['1:1','1:1.5','1:2','2:1'],a:1,e:'النسبة الذهبية: 1 أرز : 1.5 مرق.'},
+  {q:'ما هو Blanchir؟',o:['تحمير الخضر','سلق سريع + تبريد فوري','طهي بالبخار','تتبيل الخضر'],a:1,e:'Blanchir = سلق قصير في ماء مملح + تبريد فوري للحفاظ على اللون والقوام.'},
+  {q:'لماذا نبرد الخضر فوراً بعد Blanchir؟',o:['تسريع التقديم','وقف الطهي + الحفاظ على اللون الأخضر','إزالة الملح','لا سبب'],a:1,e:'التبريد الفوري يوقف الطهي ويحافظ على اللون الأخضر الجميل.'},
+  {q:'كم درجة فرن Riz Pilaf؟',o:['150°C','180°C','220°C','100°C'],a:1,e:'Riz Pilaf يُطهى في الفرن على 180°C مغطى 18 دقيقة.'},
+  {q:'ما هو Brunoise في المرافقات؟',o:['شرائح رفيعة','مكعبات 2mm','أعواد رفيعة','شرائح دائرية'],a:1,e:'Brunoise = مكعبات 2×2×2mm — أصغر تقطيع احترافي.'},
+  {q:'ما هي Pommes Dauphine؟',o:['بطاطا مقلية عادية','بطاطا مهروسة + Pâte à Choux مقلية','بطاطا فرن','بطاطا مسلوقة'],a:1,e:'Pommes Dauphine = بطاطا مهروسة + Pâte à Choux تُقلى — هشة من الخارج.'},
+  {q:'ما هو Cartouche في Pilaf؟',o:['صوص جانبي','ورقة زبدة فوق الأرز','نوع أرز','طريقة تقديم'],a:1,e:'Cartouche = دائرة من ورق الزبدة لمنع التبخر الزائد في الفرن.'},
+  {q:'ما هو Julienne في المرافقات؟',o:['مكعبات كبيرة','أعواد 3mm×5cm','شرائح دائرية','مثلثات'],a:1,e:'Julienne = أعواد رفيعة 3mm × 5cm.'},
+  {q:'ما دور ماء الملح في Blanchir؟',o:['التلوين','يزيد درجة الغليان + يحافظ على اللون','تليين الخضر','لا دور'],a:1,e:'الملح يرفع درجة الغليان ويساعد على الحفاظ على اللون الأخضر للخضر.'},
+],
+6:[
+  {q:'ما هو Sablage؟',o:['تزيين بالرمل','فرك الزبدة الباردة مع الدقيق','طريقة طهي','خبز بالرمل'],a:1,e:'Sablage = فرك الزبدة الباردة مع الدقيق بالأصابع حتى يصير مثل الرمل.'},
+  {q:'كم طبقة بعد 6 طيات في Feuilletée؟',o:['216','512','729','1000'],a:2,e:'3⁶ = 729 طبقة بعد 6 طيات بسيطة.'},
+  {q:'ما هو Détrempe؟',o:['العجينة النهائية','العجينة قبل إدخال الزبدة','كتلة الزبدة','طريقة الخبز'],a:1,e:'Détrempe = العجينة الأولى من دقيق + ماء + ملح قبل Tourage.'},
+  {q:'لماذا لا نفتح الفرن أثناء طهي Choux؟',o:['توفير الكهرباء','البخار يهرب والعجينة تنهار','لمنع الاحتراق','لا سبب'],a:1,e:'الـ Choux ترتفع بالبخار — فتح الفرن يخرج البخار وتنهار.'},
+  {q:'ما الفرق بين Brisée وSablée؟',o:['لا فرق','Sablée بسكر + زبدة طرية Pommade','Brisée بالحليب','Sablée بدون دهن'],a:1,e:'Sablée = زبدة طرية Pommade + سكر بودرة + بيض. Brisée = زبدة باردة + ماء.'},
+  {q:'ما هو Fraiser في Pâte Brisée؟',o:['ضرب العجينة','فرك العجينة مرة بكف اليد','خبز العجينة','تبريد العجينة'],a:1,e:'Fraiser = دفع العجينة بكف اليد مرة واحدة لتوحيد الزبدة.'},
+  {q:'ما هو Tourage؟',o:['تزيين العجينة','تقنية طي Feuilletée 6 مرات','طريقة قطع','نوع فرن'],a:1,e:'Tourage = إدخال كتلة الزبدة في Détrempe وطيها 6 مرات.'},
+  {q:'ما هو Cuire à blanc؟',o:['خبز بدون حشوة مسبقاً','فرن أبيض','صوص أبيض','تبريد العجينة'],a:0,e:'Cuire à blanc = خبز العجينة مسبقاً بدون حشوة لمنع الترطيب.'},
+  {q:'لماذا نريح Pâte Brisée في البراد؟',o:['للتبريد فقط','الغلوتين يسترخي ولا تنكمش في الفرن','للتصلب','لا سبب'],a:1,e:'Repos = يخلي الغلوتين يسترخي — بدونه العجينة تنكمش في الفرن.'},
+  {q:'كم خميرة خبز في عجينة البيتزا 350g دقيق؟',o:['5g','10g','20g','لا خميرة'],a:1,e:'10g خميرة خبز (Levure boulangère) لـ 350g دقيق.'},
+],
+};
+// ══ STATE ══
+const S={
+  page:'home', mod:1, les:0,
+  prog:JSON.parse(localStorage.getItem('cp')||'{}'),
+  scores:JSON.parse(localStorage.getItem('cs')||'{}'),
+  qMod:1, qQs:[], qIdx:0, qScore:0, qSel:null, qAns:false
+};
+
+// total lessons
+const TL=Object.keys(L).reduce((a,m)=>a+L[m].length,0);
+
+// ══ INIT ══
+function togSB(){
+  const sb=document.getElementById('sb');
+  const main=document.getElementById('main');
+  const ov=document.getElementById('overlay');
+  const tog=document.getElementById('tog');
+  const hidden=sb.classList.toggle('hidden');
+  main.classList.toggle('full',hidden);
+  // overlay shows when sidebar is OPEN (not hidden)
+  if(hidden){ov.classList.remove('on');}else{ov.classList.add('on');}
+  tog.textContent=hidden?'☰':'✕';
+}
+function init(){
+  buildSidebar();
+  buildHomeCards();
+  document.getElementById('h-tl').textContent=TL;
+  renderVocab('');
+  buildQuizSel();
+  updateProg();
+}
+
+// ══ SIDEBAR ══
+function buildSidebar(){
+  let h='';
+  for(let m=1;m<=6;m++){
+    h+=`<div class="sb-mod">
+    <div class="sb-mh" id="sbmh-${m}" onclick="togMod(${m})">
+      <span class="sb-mn">0${m}</span>
+      <span>${M[m].e} ${M[m].n}</span>
+      <span class="sb-ma">▼</span>
+    </div>
+    <div class="sb-mb" id="sbmb-${m}">`;
+    L[m].forEach((ls,i)=>{
+      h+=`<div class="sb-ls" id="sbl-${m}-${i}" onclick="gL(${m},${i})">
+        <span class="sb-dot"></span>${ls.t}
+      </div>`;
+    });
+    h+='</div></div>';
+  }
+  document.getElementById('sb-mods').innerHTML=h;
+}
+
+function togMod(m,force){
+  const hd=document.getElementById(`sbmh-${m}`);
+  const bd=document.getElementById(`sbmb-${m}`);
+  if(!hd||!bd)return;
+  const op=bd.classList.contains('op');
+  if(force||!op){bd.classList.add('op');hd.classList.add('op');}
+  else{bd.classList.remove('op');hd.classList.remove('op');}
+}
+
+// ══ HOME CARDS ══
+function buildHomeCards(){
+  let h='';
+  for(let m=1;m<=6;m++){
+    const md=M[m]; const ls=L[m];
+    const done=ls.filter((_,i)=>S.prog[`${m}-${i}`]).length;
+    const pct=Math.round(done/ls.length*100);
+    const st=pct===100?'done':pct>0?'wip':'new';
+    const stl=pct===100?'منجز ✓':pct>0?`${pct}%`:'جديد';
+    h+=`<div class="card" onclick="gL(${m},0)" style="border-top:3px solid ${md.c}">
+      <div class="c-top"><div class="c-em">${md.e}</div><div class="c-nm">MODULE 0${m}</div></div>
+      <div class="c-ti">${md.n}</div>
+      <div class="c-su">${md.f}</div>
+      <div class="c-bt"><div class="c-bf" id="hcf-${m}" style="width:${pct}%;background:${md.c}"></div></div>
+      <div class="c-ft"><span class="c-ct">${ls.length} دروس</span><span class="badge ${st}" id="hcs-${m}">${stl}</span></div>
+    </div>`;
+  }
+  document.getElementById('home-cards').innerHTML=h;
+}
+
+// ══ NAVIGATION ══
+function gP(p){
+  ['home','lesson','search','quiz','progress'].forEach(x=>{
+    const el=document.getElementById(`page-${x}`);
+    if(el){el.className='page'+(x===p?' on':'');}
+  });
+  S.page=p;
+  ['home','progress','search','quiz'].forEach(x=>{
+    document.getElementById(`nav-${x}`)?.classList.toggle('on',x===p);
+  });
+  const bc=document.getElementById('tb-bc');
+  if(p==='home')bc.innerHTML='🏠 <span>الرئيسية</span>';
+  else if(p==='search'){bc.innerHTML='🔍 <span>المصطلحات</span>';renderVocab('');}
+  else if(p==='quiz'){bc.innerHTML='🧠 <span>Quiz</span>';resetQuiz();}
+  else if(p==='progress'){bc.innerHTML='📈 <span>تقدمي</span>';renderProg();}
+  window.scrollTo(0,0);
+}
+
+function gL(mod,les){
+  S.mod=mod; S.les=les;
+  const key=`${mod}-${les}`;
+  const ls=L[mod][les];
+  if(!ls)return;
+  if(!S.prog[key]){S.prog[key]=true;localStorage.setItem('cp',JSON.stringify(S.prog));updateProg();}
+
+  // header
+  document.getElementById('l-hd').style.background=ls.g;
+  document.getElementById('l-hd').innerHTML=`
+    <div class="l-hi">
+      <div class="l-em">${M[mod].e}</div>
+      <div>
+        <div class="l-nm" style="color:${ls.sc}">MODULE 0${mod} · LEÇON ${les+1}</div>
+        <div class="l-ti">${ls.t}</div>
+        <div class="l-su" style="color:${ls.sc}">${ls.s}</div>
+        <div class="l-tgs">${ls.tg.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  document.getElementById('l-body').innerHTML=ls.h;
+  // nav
+  const hasPrev=les>0||(mod>1);
+  const hasNext=les<L[mod].length-1||(mod<6);
+  let nav='';
+  if(hasPrev){
+    const pm=les>0?mod:mod-1;
+    const pl=les>0?les-1:L[mod-1].length-1;
+    nav+=`<button class="ln" onclick="gL(${pm},${pl})">→ السابق</button>`;
+  }else nav+='<div></div>';
+  if(hasNext){
+    const nm=les<L[mod].length-1?mod:mod+1;
+    const nl=les<L[mod].length-1?les+1:0;
+    nav+=`<button class="ln p" onclick="gL(${nm},${nl})">التالي ←</button>`;
+  }else nav+=`<button class="ln p" onclick="gP('home')">🏠 الرئيسية</button>`;
+  document.getElementById('l-nav').innerHTML=nav;
+
+  // breadcrumb
+  document.getElementById('tb-bc').innerHTML=`Module 0${mod} · <span>${ls.t}</span>`;
+  togMod(mod,true);
+
+  // sidebar active
+  document.querySelectorAll('.sb-ls').forEach(el=>el.classList.remove('on'));
+  document.getElementById(`sbl-${mod}-${les}`)?.classList.add('on');
+
+  gP('lesson');
+  document.getElementById('page-lesson').classList.add('on');
+  apInit(mod, les);
+}
+
+// ══ VOCAB ══
+// ══ AUDIO PLAYER ══
+
+function renderVocab(q){
+  const ql=q.toLowerCase().trim();
+  const res=ql?V.filter(v=>v.f.toLowerCase().includes(ql)||v.a.includes(q)||v.d.includes(q)):V;
+  const el=document.getElementById('s-res');
+  if(!res.length){el.innerHTML=`<div style="text-align:center;padding:44px;color:var(--il)"><div style="font-size:44px;margin-bottom:12px">🔍</div>ما لقيناش نتائج لـ "${q}"</div>`;return;}
+  el.innerHTML=res.map((v,i)=>`<div class="vr">
+    <button class="speak-btn" data-speak="${v.f}" data-lang="fr" title="استمع للنطق">🔊</button>
+    <div class="vr-fr">${v.f}</div>
+    <div class="vr-pr">${v.p}</div>
+    <div class="vr-ar">${v.a}</div>
+    <div class="vr-de">${v.d}</div>
+    <div class="vr-m">M${v.m}</div>
+  </div>`).join('');
+}
+function fV(val){renderVocab(val);}
+function tbS(val){if(val.length>1){gP('search');document.getElementById('s-in').value=val;renderVocab(val);}}
+
+// ══ QUIZ ══
+function buildQuizSel(){
+  let h='<div class="q-grid">';
+  for(let m=1;m<=6;m++){
+    const best=S.scores[m]!==undefined?`<div class="qm-bs">أحسن نتيجة: ${S.scores[m]}%</div>`:'';
+    h+=`<div class="qm" onclick="startQ(${m})" style="border-top:3px solid ${M[m].c}">
+      <div class="qm-top"><div class="qm-em">${M[m].e}</div><div class="qm-nm">MODULE 0${m}</div></div>
+      <div class="qm-na">${M[m].n}</div>
+      <div class="qm-su">10 أسئلة</div>${best}
+    </div>`;
+  }
+  h+='</div>';
+  document.getElementById('q-sel').innerHTML=h;
+}
+function resetQuiz(){
+  document.getElementById('q-sel').style.display='block';
+  document.getElementById('q-act').style.display='none';
+  document.getElementById('q-res').style.display='none';
+}
+function startQ(mod){
+  S.qMod=mod; S.qQs=[...QD[mod]].sort(()=>Math.random()-.5).slice(0,10);
+  S.qIdx=0; S.qScore=0; S.qSel=null; S.qAns=false;
+  document.getElementById('qt-t').textContent=`Quiz Module 0${mod}`;
+  document.getElementById('qt-s').textContent=M[mod].n;
+  document.getElementById('q-sel').style.display='none';
+  document.getElementById('q-act').style.display='block';
+  document.getElementById('q-res').style.display='none';
+  renderQ();
+}
+function renderQ(){
+  const q=S.qQs[S.qIdx]; const tot=S.qQs.length;
+  S.qSel=null; S.qAns=false;
+  document.getElementById('qt-pf').style.width=`${S.qIdx/tot*100}%`;
+  document.getElementById('qt-c').textContent=`${S.qIdx+1}/${tot}`;
+  const lt=['أ','ب','ج','د'];
+  document.getElementById('q-cd').innerHTML=`
+    <div class="q-nl">السؤال ${S.qIdx+1} من ${tot}</div>
+    <div class="q-txt" style="display:flex;align-items:flex-start;gap:10px">
+      <span style="flex:1">${q.q}</span>    </div>
+    <div class="q-opts">${q.o.map((op,i)=>`
+      <div class="qo" id="qo-${i}" onclick="selO(${i})">
+        <span class="ql">${lt[i]}</span>${op}
+      </div>`).join('')}
+    </div>
+    <div class="q-fb" id="q-fb"></div>`;
+  document.getElementById('q-sub').disabled=true;
+  document.getElementById('q-sub').style.display='inline-block';
+  document.getElementById('q-nxt').style.display='none';
+}
+function selO(i){
+  if(S.qAns)return;
+  S.qSel=i;
+  document.querySelectorAll('.qo').forEach(el=>el.classList.remove('sl'));
+  document.getElementById(`qo-${i}`)?.classList.add('sl');
+  document.getElementById('q-sub').disabled=false;
+}
+function subA(){
+  if(S.qSel===null||S.qAns)return;
+  S.qAns=true;
+  const q=S.qQs[S.qIdx]; const ok=q.a; const sel=S.qSel;
+  if(sel===ok)S.qScore++;
+  document.querySelectorAll('.qo').forEach((el,i)=>{
+    if(i===ok)el.classList.add('ok');
+    else if(i===sel&&sel!==ok)el.classList.add('no');
+  });
+  const fb=document.getElementById('q-fb');
+  fb.className=`q-fb ${sel===ok?'ok':'no'}`;
+  fb.textContent=`${sel===ok?'✅ صح!':'❌ غلط!'} — ${q.e}`;
+  document.getElementById('q-sub').style.display='none';
+  document.getElementById('q-nxt').style.display='inline-block';
+  document.getElementById('q-nxt').textContent=S.qIdx<S.qQs.length-1?'التالي →':'🏁 النتائج';
+}
+function nxtQ(){
+  S.qIdx++;
+  if(S.qIdx>=S.qQs.length)showRes();
+  else renderQ();
+}
+function showRes(){
+  const sc=S.qScore; const tot=S.qQs.length; const pct=Math.round(sc/tot*100);
+  if(S.scores[S.qMod]===undefined||pct>S.scores[S.qMod]){
+    S.scores[S.qMod]=pct; localStorage.setItem('cs',JSON.stringify(S.scores));
+  }
+  document.getElementById('q-act').style.display='none';
+  const res=document.getElementById('q-res');
+  res.style.display='block';
+  const em=pct>=90?'🏆':pct>=70?'🎉':pct>=50?'💪':'😅';
+  const msg=pct>=90?'ممتاز!':pct>=70?'مزيان بزاف!':pct>=50?'مقبول — كمل تذاكر':'راجع الدرس مرة أخرى';
+  res.innerHTML=`<div class="qr-em">${em}</div>
+    <div class="qr-t">${msg}</div>
+    <div class="qr-s">${sc}/${tot}</div>
+    <div class="qr-sub">${pct}% — ${pct>=70?'ناجح ✅':'ما زالش 📖'}</div>
+    <div class="qr-ac">
+      <button class="qb p" onclick="startQ(${S.qMod})">إعادة</button>
+      <button class="qb s" onclick="resetQuiz()">Quiz آخر</button>
+    </div>`;
+  buildQuizSel();
+}
+
+// ══ PROGRESS ══
+function updateProg(){
+  const done=Object.keys(S.prog).length;
+  const pct=Math.round(done/TL*100);
+  document.getElementById('sb-pct').textContent=`${pct}%`;
+  document.getElementById('sb-bar').style.width=`${pct}%`;
+  for(let m=1;m<=6;m++){
+    const ls=L[m]; const md=ls.filter((_,i)=>S.prog[`${m}-${i}`]).length;
+    const mp=Math.round(md/ls.length*100);
+    const fi=document.getElementById(`hcf-${m}`); const st=document.getElementById(`hcs-${m}`);
+    if(fi)fi.style.width=`${mp}%`;
+    if(st){
+      if(mp===100){st.textContent='منجز ✓';st.className='badge done';}
+      else if(mp>0){st.textContent=`${mp}%`;st.className='badge wip';}
+    }
+  }
+}
+function showResetConfirm(){
+  document.getElementById('reset-confirm').style.display='none';
+  document.getElementById('reset-ask').style.display='flex';
+}
+function cancelReset(){
+  document.getElementById('reset-ask').style.display='none';
+  document.getElementById('reset-confirm').style.display='flex';
+}
+function doReset(){
+  S.prog={}; S.scores={};
+  localStorage.removeItem('cp'); localStorage.removeItem('cs');
+  cancelReset();
+  updateProg(); renderProg(); buildQuizSel();
+  // update sidebar dots
+  document.querySelectorAll('.sb-ls').forEach(el=>el.classList.remove('dn'));
+}
+function resetProg(){}
+function renderProg(){
+  const done=Object.keys(S.prog).length;
+  const pct=Math.round(done/TL*100);
+  document.getElementById('pg-d').textContent=done;
+  document.getElementById('pg-p').textContent=`${pct}%`;
+  const sc=Object.values(S.scores);
+  document.getElementById('pg-a').textContent=sc.length?`${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)}%`:'—';
+  let h='';
+  for(let m=1;m<=6;m++){
+    const ls=L[m]; const md_done=ls.filter((_,i)=>S.prog[`${m}-${i}`]).length;
+    const mp=Math.round(md_done/ls.length*100); const best=S.scores[m];
+    h+=`<div class="pgm" onclick="gL(${m},0)">
+      <div class="pgm-em">${M[m].e}</div>
+      <div class="pgm-i">
+        <div class="pgm-t">Module 0${m} · ${M[m].n}</div>
+        <div class="pgm-tr"><div class="pgm-f" style="width:${mp}%;background:${M[m].c}"></div></div>
+        <div class="pgm-m"><span>${md_done}/${ls.length} دروس</span><span>${best!==undefined?`Quiz: ${best}%`:'Quiz: لم يُجرَ'}</span></div>
+      </div>
+      <div class="pgm-p">${mp}%</div>
+    </div>`;
+  }
+  document.getElementById('pg-list').innerHTML=h;
+}
+
+document.addEventListener('DOMContentLoaded',init);
+
+// ══════════════════════════════════════════
+// AUDIO PLAYER v2 — نظيف من الصفر
+// ══════════════════════════════════════════
+const AP2 = {
+  parts: [],
+  idx: 0,
+  playing: false,
+  _wd: null,
+};
+
+// ══ ElevenLabs TTS ══
+const EL_KEY = 'sk_8c677b741ab940f1d98675d433d6e1a56f3e3a7c0b2d7faf';
+const EL_VOICE = 'A9ATTqUUQ6GHu0coCz8t'; // Hamid
+const EL_CACHE = {}; // نخزن الـ audio URLs لتفادي طلبات مكررة
+
+async function elSpeak(text, onEnd) {
+  // استعمل الـ cache
+  if (EL_CACHE[text]) {
+    return elPlayUrl(EL_CACHE[text], onEnd);
+  }
+  try {
+    const PROXY = 'https://dark-hall-591c.sfyanaltymy.workers.dev';
+    const res = await fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        voice_id: EL_VOICE,
+        api_key: EL_KEY,
+        payload: {
+          text: text,
+          model_id: 'eleven_multilingual_v2',
+          voice_settings: { stability: 0.5, similarity_boost: 0.75 }
+        }
+      })
+    });
+    if (!res.ok) throw new Error('EL error ' + res.status);
+    // نحفظ كـ blob URL مع type صريح
+    const blob = new Blob([await res.arrayBuffer()], { type: 'audio/mpeg' });
+    const url = URL.createObjectURL(blob);
+    EL_CACHE[text] = url;
+    return elPlayUrl(url, onEnd);
+  } catch(e) {
+    console.error('ElevenLabs error:', e);
+    if (onEnd) onEnd();
+  }
+}
+
+function elPlayUrl(url, onEnd) {
+  const audio = new Audio();
+  audio.src = url;
+  audio.onended = onEnd;
+  audio.onerror = (e) => { console.error('audio error', e); if(onEnd) onEnd(); };
+  audio.play().catch(e => { console.error('play error', e); if(onEnd) onEnd(); });
+  return audio;
+}
+
+// زر speak للمصطلحات
+async function elSpeakBtn(txt, btn) {
+  if (btn.classList.contains('speaking')) {
+    if (AP2._btnAudio) { try { AP2._btnAudio.pause(); } catch(e){} }
+    AP2._btnAudio = null;
+    btn.classList.remove('speaking');
+    return;
+  }
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  btn.classList.add('speaking');
+  btn.textContent = '⏳';
+  AP2._btnAudio = await elSpeak(txt, () => {
+    btn.classList.remove('speaking');
+    btn.textContent = '🔊';
+  });
+}
+
+function apInit(mod, les) {
+  apHalt();
+  const key = `${mod}-${les}`;
+  const sc = typeof AUDIO !== 'undefined' ? AUDIO[key] : null;
+  const el = document.getElementById('ap');
+  if (!sc || !sc.parts || !sc.parts.length) { el.classList.remove('on'); return; }
+
+  AP2.parts = sc.parts;
+  AP2.idx = 0;
+  AP2.playing = false;
+
+  // بناء الواجهة
+  el.innerHTML = `
+    <div class="ap-row1">
+      <div class="ap-icon">🎙</div>
+      <div class="ap-title">${sc.title}</div>
+      <div class="ap-status idle" id="ap-st">جاهز</div>
+    </div>
+    <div class="ap-track"><div class="ap-fill" id="ap-fl"></div></div>
+    <div class="ap-ctrls">
+      <button class="ap-btn main" id="ap-play" onclick="apToggle()">▶ تشغيل</button>
+      <button class="ap-btn" id="ap-prev" onclick="apJump(-1)" disabled>⟵ السابق</button>
+      <button class="ap-btn" id="ap-next" onclick="apJump(+1)">التالي ⟶</button>
+      <button class="ap-btn" onclick="apHalt()">■</button>
+      <span class="ap-counter" id="ap-ct">1 / ${AP2.parts.length}</span>
+    </div>
+    <div class="ap-txt" id="ap-tx">اضغط تشغيل للبدء</div>`;
+  el.classList.add('on');
+}
+
+function apRender() {
+  const p = AP2.parts[AP2.idx];
+  if (!p) return;
+  const pct = Math.round(AP2.idx / AP2.parts.length * 100);
+  const fl = document.getElementById('ap-fl');
+  const ct = document.getElementById('ap-ct');
+  const tx = document.getElementById('ap-tx');
+  const st = document.getElementById('ap-st');
+  const pb = document.getElementById('ap-play');
+  const pv = document.getElementById('ap-prev');
+  const nx = document.getElementById('ap-next');
+  if (fl) fl.style.width = pct + '%';
+  if (ct) ct.textContent = `${AP2.idx + 1} / ${AP2.parts.length}`;
+  if (tx) tx.textContent = p.t;
+  if (pb) pb.textContent = AP2.playing ? '⏸ إيقاف' : '▶ تشغيل';
+  if (pv) pv.disabled = AP2.idx === 0;
+  if (nx) nx.disabled = AP2.idx >= AP2.parts.length - 1;
+  if (st) {
+    st.className = 'ap-status ' + (AP2.playing ? 'playing' : 'idle');
+    st.textContent = AP2.playing ? '● يشتغل' : 'جاهز';
+  }
+}
+
+function apToggle() {
+  if (AP2.playing) {
+    apHalt();
+  } else {
+    AP2.playing = true;
+    apRender();
+    apSpeak2(AP2.idx);
+  }
+}
+
+// iOS Safari: لا يدعم chaining من onend — نستعمل utterance واحد لكل فقرة
+// Chrome/Android: يدعم chaining لكن يقطع النصوص الطويلة
+// الحل: نكشف iOS ونتعامل مع كل حالة
+
+async function apSpeak2(idx) {
+  if (!AP2.playing || idx >= AP2.parts.length) {
+    AP2.playing = false; apRender(); return;
+  }
+  AP2.idx = idx;
+  apRender();
+
+  const p = AP2.parts[idx];
+
+  // تحديث الواجهة
+  const tx = document.getElementById('ap-tx');
+  if (tx) tx.textContent = '⏳ جاري التحميل...';
+  const fl = document.getElementById('ap-fl');
+  if (fl) fl.style.width = Math.round(idx / AP2.parts.length * 100) + '%';
+  const st = document.getElementById('ap-st');
+  if (st) { st.className = 'ap-status loading'; st.textContent = '⏳ تحميل'; }
+
+  AP2._audio = await elSpeak(p.t, () => {
+    if (tx) tx.textContent = p.t;
+    if (!AP2.playing) return;
+    if (idx + 1 < AP2.parts.length) apSpeak2(idx + 1);
+    else { AP2.playing = false; AP2.idx = 0; apRender(); }
+  });
+
+  if (tx) tx.textContent = p.t;
+  if (st && AP2.playing) { st.className = 'ap-status playing'; st.textContent = '● يشتغل'; }
+}
+
+function apJump(dir) {
+  if (AP2._audio) { try { AP2._audio.pause(); } catch(e){} }
+  AP2._audio = null;
+  const next = AP2.idx + dir;
+  if (next < 0 || next >= AP2.parts.length) return;
+  AP2.idx = next;
+  if (AP2.playing) apSpeak2(next);
+  else {
+    apRender();
+    const tx = document.getElementById('ap-tx');
+    if (tx) tx.textContent = AP2.parts[next].t.substring(0, 100) + '...';
+  }
+}
+
+function apHalt() {
+  if (AP2._audio) { try { AP2._audio.pause(); } catch(e){} }
+  AP2._audio = null;
+  clearInterval(AP2._wd);
+  AP2.playing = false;
+  AP2.idx = 0;
+  apRender();
+}
+
+
+// أزرار نطق المصطلحات — ElevenLabs
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('.speak-btn[data-speak]');
+  if (!btn) return;
+  elSpeakBtn(btn.dataset.speak, btn);
+});
+
+// ══════════════════════════════════════════
+</script>
+</body>
+</html>
